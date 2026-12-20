@@ -37,11 +37,11 @@ const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJA
   }
   const ok = (c, msg) => { console.log(c ? '  ✔' : '  ✘', msg); if (!c) errs.push('ECHEC: ' + msg); };
   const txt = p => p.innerText('body');
-  const openAdd = async pg => { await pg.click('nav button:nth-child(4)'); await pg.click('text=Ajouter un élément'); };
+  const openAdd = async pg => { await pg.click('nav button:nth-child(2)'); await pg.click('text=Ajouter un élément'); };
 
   console.log('Alice – première ouverture');
   const a = await ouvre('alice@gmail.com');
-  await a.waitForSelector('#res .card h2', { timeout: 8000 });
+  await a.waitForSelector('#res h2', { timeout: 8000 });
   ok((await txt(a)).includes('Ma base perso'), 'base perso affichée');
   ok((await txt(a)).includes('Rien de classé'), 'accueil vide');
   await a.screenshot({ path: OUT + '/01-accueil-vide.png' });
@@ -71,7 +71,7 @@ const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJA
   await openAdd(a);
   await a.fill('#f_titre', 'Facture EDF');
   await a.click('.pickbtn >> nth=0');
-  await a.click('text=＋ Ajouter ici >> nth=0');
+  await a.click('text=Ajouter ici >> nth=0');
   await a.fill('#pn', 'Factures test');
   await a.click('text=Créer et choisir');
   await a.waitForSelector('#f_titre');
@@ -96,7 +96,7 @@ const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJA
   await a.click('button[title="Fermer"] >> nth=0');
 
   console.log('Autres vues');
-  for (const [k, n] of [['dash', 2], ['infos', 3], ['manage', 4], ['bases', 5]]) {
+  for (const [k, n] of [['dash', 4], ['infos', 3], ['manage', 2], ['bases', 5]]) {
     await a.click(`nav button:nth-child(${n})`); await a.waitForTimeout(200);
     await a.screenshot({ path: OUT + `/04-${k}.png` });
   }
@@ -104,7 +104,7 @@ const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJA
 
   console.log('Icônes et rubrique Aide');
   await a.click('nav button:nth-child(1)'); await a.click('text=Effacer');
-  ok((await a.innerHTML('#res')).includes('#i-photo'), 'icône photo sur la ligne');
+  ok((await a.innerHTML('#res')).includes('-photo"'), 'icône photo sur la ligne');
   await a.click('nav button:nth-child(6)'); await a.waitForTimeout(150);
   ok((await txt(a)).includes('Le problème que résout'), 'Aide : à quoi ça sert');
   await a.screenshot({ path: OUT + '/10-aide.png' });
@@ -113,20 +113,20 @@ const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJA
   await a.click('nav button:nth-child(5)');
 
   console.log('Icônes / photos des emplacements, sous-emplacements');
-  await a.click('nav button:nth-child(4)'); await a.waitForSelector('text=Emplacements');
-  await a.click('.pr:has-text("Garage") button[title="Ajouter dedans"]');
+  await a.click('nav button:nth-child(2)'); await a.waitForSelector('text=Emplacements');
+  await a.click('.pr:has-text("Garage") button[title="Actions"]'); await a.click('.mbtn:has-text("Ajouter dedans")');
   ok(await a.isVisible('.fc:has-text("Armoire")'), 'suggestions Armoire / Placard / Tiroir / Étagère');
   await a.click('.fc:has-text("Armoire")'); ok((await a.inputValue('#nm')) === 'Armoire', 'la suggestion remplit le nom');
   await a.click('text=OK'); await a.waitForSelector('.pr:has-text("Armoire")');
-  await a.click('.pr:has-text("Armoire") button[title="Ajouter dedans"]');
+  await a.click('.pr:has-text("Armoire") button[title="Actions"]'); await a.click('.mbtn:has-text("Ajouter dedans")');
   ok(!(await a.isVisible('.fc:has-text("Tiroir")')), 'pas de suggestion sous une armoire (nom libre)');
   await a.fill('#nm', 'Près du frigo'); await a.click('text=OK'); await a.waitForSelector('.pr:has-text("Près du frigo")');
-  await a.click('.pr:has-text("Près du frigo") button[title="Nom, icône, photo"]');
-  await a.click('.fc:has-text("🗄️")');
+  await a.click('.pr:has-text("Près du frigo") button[title="Actions"]'); await a.click('.mbtn:has-text("Nom, icône, photo")');
+  await a.fill('#en_q', 'armoire'); ok(!(await a.isVisible('#icPal button[aria-label="Voiture"]')), 'recherche d’icône : filtre la bibliothèque'); await a.click('#icPal button[aria-label="Armoire"]');
   await a.setInputFiles('.sheet input[type=file]', require('path').join(OUT, 'p.png'));
   await a.waitForFunction(() => !document.querySelector('.sheet .up'), null, { timeout: 8000 });
   await a.click('#enSave'); await a.waitForSelector('#enSave', { state: 'detached', timeout: 8000 });
-  ok((await a.innerText('.pr:has-text("Près du frigo")')).includes('🗄️'), 'icône visible dans la gestion');
+  ok((await a.innerHTML('.pr:has-text("Près du frigo")')).includes('#k-armoire'), 'icône visible dans la gestion');
   await a.waitForSelector('.pr:has-text("Près du frigo") .thumb img', { timeout: 6000 }).then(() => ok(true, 'miniature de la photo visible'), () => ok(false, 'miniature de la photo visible'));
   await a.click('text=Suggérer des icônes >> nth=0'); await a.waitForTimeout(400);
   await a.screenshot({ path: OUT + '/11-gestion.png' });
@@ -170,14 +170,13 @@ const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJA
   await a.reload(); await a.waitForSelector('#f_titre', { timeout: 8000 }).catch(() => { });
   ok((await a.inputValue('#f_titre').catch(() => '')) === 'Brouillon test', 'formulaire rouvert avec le brouillon après rechargement');
 
-  console.log('Thèmes et chartes (PC)');
+  console.log('Thèmes (PC)');
   const pc = await ouvre('alice@gmail.com', 1200, 800);
-  await pc.waitForSelector('#res .card h2');
-  for (const c of ['azur', 'ocean', 'indigo']) {
-    await pc.click(`.sw[data-c=${c}]`);
-    await pc.screenshot({ path: OUT + `/07-pc-${c}-clair.png` });
-  }
-  await pc.click('#themeBtn'); await pc.screenshot({ path: OUT + '/08-pc-indigo-sombre.png' });
+  await pc.waitForSelector('#res h2');
+  ok(!(await pc.$('.sw')), 'plus de pastilles de charte');
+  await pc.screenshot({ path: OUT + '/07-pc-ocean-clair.png' });
+  await pc.click('#themeBtn'); await pc.screenshot({ path: OUT + '/08-pc-ocean-sombre.png' });
+  ok((await pc.getAttribute('html', 'data-theme')) === 'dark', 'mode sombre');
   await pc.click('nav button:nth-child(3)'); await pc.click('#mT'); await pc.screenshot({ path: OUT + '/09-pc-tableau.png' });
 
   console.log(errs.length ? '\nERREURS :\n' + errs.join('\n') : '\nAucune erreur console / page.');

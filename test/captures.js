@@ -19,7 +19,7 @@ function semer() {
   const photo = k => call('envoyerPhoto', bid, durl(k + '.png'), durl(k + '-m.png')).id;
   const arm = call('creerNoeud', bid, 'E', 'Armoire métallique', E('Garage'));
   const haut = call('creerNoeud', bid, 'E', 'Étagère du haut', arm.id);
-  call('definirNoeud', bid, 'E', arm.id, { icone: '🗄️', photo: photo('armoire') });
+  call('definirNoeud', bid, 'E', arm.id, { icone: 'armoire', photo: photo('armoire') });
   call('definirNoeud', bid, 'E', E('Garage'), { photo: photo('garage') });
   const add = el => call('ajouterElement', bid, Object.assign({ t2: '', e2: '', ph: [], pret: false, sens: false, tags: '', desc: '' }, el));
   add({ titre: 'Perceuse-visseuse 18 V', desc: 'Dans la caisse bleue, avec 2 batteries et le chargeur.', t: T('Outils bricolage'), e: haut.id, tags: 'perceuse bosch visseuse', ph: [photo('perceuse')], pret: true, pa: 'Marc', dp: '2026-10-28' });
@@ -54,7 +54,7 @@ function semer() {
   };
   const snap = async (p, n) => { await p.waitForTimeout(350); await p.screenshot({ path: path.join(OUT, n + '.png') }); console.log('  ' + n); };
   const nav = (p, k) => p.click(`nav button:nth-child(${k})`);
-  const theme = (p, c, t) => p.evaluate(([c, t]) => { S.charte = c; S.theme = t; applyTheme(); }, [c, t]);
+  const theme = (p, t) => p.evaluate(t => { S.theme = t; applyTheme(); }, t);
 
   const p = await ouvre(390, 844, 2);
   await snap(p, '01-accueil');
@@ -62,15 +62,15 @@ function semer() {
   await p.click('.item >> nth=0'); await p.waitForTimeout(500); await snap(p, '03-fiche');
   await p.click('#modalRoot button:has-text("Modifier")'); await p.waitForSelector('#f_titre'); await snap(p, '04-formulaire');
   await p.evaluate(() => closeM());
-  await nav(p, 4); await snap(p, '05-ajouter-modifier');
-  await nav(p, 3); await snap(p, '06-mes-infos');
-  await nav(p, 2); await snap(p, '07-tableaux-de-bord');
+  await nav(p, 2); await snap(p, '05-ajouter-modifier');
+  await nav(p, 3); await snap(p, '06-mes-fiches');
+  await nav(p, 4); await snap(p, '07-synthese');
   await nav(p, 5); await snap(p, '08-bases');
   await nav(p, 6); await p.click('text=Tutos >> nth=-1'); await p.waitForTimeout(200); await snap(p, '09-aide-tutos');
   await nav(p, 1);
-  await theme(p, 'ocean', 'dark'); await p.fill('#qs', 'facture'); await p.press('#qs', 'Enter'); await snap(p, '10-ocean-sombre');
-  await theme(p, 'azur', 'light'); await snap(p, '11-azur-clair');
-  await theme(p, 'indigo', 'dark'); await snap(p, '12-indigo-sombre');
+  await theme(p, 'dark'); await snap(p, '10-accueil-sombre');
+  await p.fill('#qs', 'facture'); await p.press('#qs', 'Enter'); await snap(p, '11-recherche-sombre');
+  await nav(p, 2); await snap(p, '12-ajouter-sombre'); await theme(p, 'light');
   const pc = await ouvre(1200, 760, 1);
   await nav(pc, 3); await pc.click('#mT'); await snap(pc, '13-ordinateur-tableau');
   await b.close();

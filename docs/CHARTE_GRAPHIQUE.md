@@ -15,23 +15,36 @@ Un **repère de carte** contenant une **loupe** : *où se trouve… ?* Fichiers 
 | `favicon.svg` (+ `favicon-64.png` dans `docs/`) | Icône d'onglet : traits de la loupe épaissis pour rester lisible en petit |
 | `logo-monochrome.svg` | Usages en une couleur |
 
-## Trois chartes, chacune en clair et en sombre
-Style **épuré** : 7 rôles de couleur (fond, surface, encre, texte secondaire, filet, accent, accent doux), **un seul accent par écran**, quatre pastels de groupe atténués en rotation, l'orange réservé au badge « prêté ».
+## Couleurs : charte Océan, en clair et en sombre (v11)
+Une seule charte. Les couleurs sont des variables CSS portées par `data-theme` (clair / sombre) sur `<html>`.
 
-| | Accent clair | Accent sombre | Fond sombre |
+| Rôle | Variable | Clair | Sombre |
 |---|---|---|---|
-| **Océan** (par défaut) | `#0E7C86` | `#4FD1D9` | `#0A1A1D` |
-| **Azur** | `#1F6FD1` | `#5AA3FF` | `#0C1624` |
-| **Indigo** | `#4338CA` | `#9A93FF` | `#0F0F24` |
+| Fond de page | `--bg` | `#F3F7F7` | `#0A1A1D` |
+| Surface (cartes, fiches) | `--card` | `#FFFFFF` | `#10272B` |
+| Texte | `--ink` | `#0E2A2D` | `#E4F1F2` |
+| Texte secondaire | `--mute` | `#52696C` | `#94ADB0` |
+| Filets | `--line` | `#DDE7E8` | `#1F4247` |
+| Accent | `--acc` | `#0E7C86` | `#4FD1D9` |
+| Accent doux | `--acc2` | `#E2F2F3` | `#12363A` |
+| Prêté (fond / texte) | `--pret-bg` / `--pret-ink` | `#FDEBDD` / `#A33F08` | `#43230F` / `#F4A261` |
 
-Les chartes sont des variables CSS (`--bg`, `--card`, `--ink`, `--mute`, `--line`, `--acc`, `--acc2`, `--acc-ink`, `--warn`, `--g0`…`--g3`, `--soft`, `--field`, `--pret-bg`, `--pret-ink`) portées par les attributs `data-theme` (clair / sombre) et `data-charte` (ocean / azur / indigo) de l'élément `<html>`. Océan est la valeur de base de `:root`.
+**6 pastels de groupe** (`--g0`…`--g5`) avec leur teinte foncée (`--d0`…`--d5`) pour les icônes : turquoise, pêche, sauge, lavande, beurre, rose. Chaque groupe racine (Physique, Immatériel, Maison, Ordinateur…) reçoit un pastel ; la rotation est partagée entre catégories et emplacements, donc deux groupes n'ont jamais la même couleur avant le 7ᵉ. Les sous-niveaux reprennent la teinte de leur groupe, avec un liseré foncé à gauche.
+
+**Cartes** : fond blanc ; les fiches, indicateurs et cartes de l'Accueil, de Mes fiches, de la Synthèse, des Bases et de l'Aide ont un **cadre pastel de 2 px** dont la couleur alterne (classe `.tint` + `data-t="0…5"`). La grande vignette d'une fiche prend la couleur de son cadre ; une photo y est posée avec une marge de 5 px. Les étiquettes gardent le pastel de leur groupe. L'orange reste réservé au « prêté ».
 
 ## Icônes
-Jeu d'icônes SVG au trait fin : 24 px, trait 1,8, extrémités et jonctions arrondies, couleur `currentColor`. Elles sont définies une fois dans un **sprite** (`<symbol id="i-…">`) au début de `index.html` et utilisées par `<use href="#i-…">`.
+- **Interface et catégories** : Material Symbols Rounded, version pleine (Google, licence Apache 2.0), `fill: currentColor`.
+- **Accueil** : vignettes des fiches en Phosphor duotone (licence MIT, seconde couche à 30 %), autres icônes de la ligne en Material Rounded contour.
+- Sprite unique au début de `index.html` : `i-…` (interface), `k-…` (catégories pleines), `ko-…` (accueil, contour), `kd-…` (vignettes duotone).
+- **Bibliothèque de 47 icônes de catégories**, classées par thème : Maison, Outils & bricolage, Papiers, Numérique, Véhicules & voyages, Souvenirs & loisirs (constante `ICS`). Une catégorie enregistre l'identifiant (`outil`, `facture`, `maison`…), plus aucun emoji ; les anciens emojis sont convertis (table `EMO`).
+- Étiquette : pastille ronde de la teinte foncée du groupe avec l'icône claire, puis le libellé, sur le pastel du groupe.
 
-Accueil, tableau de bord, infos, couches, plus, personnes, aide, outil, document, photo, micro, cadenas, prêt, repère, étiquette, loupe, calendrier, crayon, corbeille, partage, lune, soleil, fermer, valider, actualiser, alerte, télécharger, logo.
-
-Les émojis ne servent plus que de **contenu choisi par l'utilisateur** (icône d'une catégorie ou d'un emplacement).
+## Composants
+- Barre du bas : Accueil · Ajouter · Mes fiches · Synthèse · Bases · Aide ; pastille claire sur la rubrique active, « Ajouter » dans une pastille verte de même taille.
+- En-tête allégé : logo, logotype, Actualiser, clair / sombre. Le nom de la base est affiché sur l'accueil.
+- Rayons : cartes 18 px, boutons 14 px, champs 12 px, étiquettes en gélule, fenêtres du bas 26 px. Ombre douce en clair, filet en sombre.
+- Texte aligné à gauche, sans césure.
 
 ## Typographie
-Polices système pour l'interface (rapide, aucun téléchargement). Manrope 800 pour le logotype hors application.
+Polices système pour l'interface (rapide, aucun téléchargement). Titres de page 24 px graisse 800, corps 16 px. Manrope 800 pour le logotype hors application.
