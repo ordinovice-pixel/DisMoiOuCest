@@ -1,5 +1,5 @@
 # MEMORY BANK — Projet « Dis moi où c'est ! » (ex « Où est-ce ? »)
-Synthèse du projet — état au 08/11/2026 (étape 4 terminée : outil déployé et fonctionnel, code sur GitHub ; étape 6 : identité visuelle VALIDÉE et INTÉGRÉE dans index.html v10).
+Synthèse du projet — état au 20/12/2026 (outil déployé en v10 ; refonte de la charte v11 validée, intégrée et testée).
 À lire en premier dans toute nouvelle conversation du projet.
 
 ## 1. En une phrase
@@ -28,6 +28,9 @@ Sélecteur avec création à la volée ; 2ᵉ catégorie / 2ᵉ emplacement ; ph
 Listes : icônes 📝 description / 📷 photo / 🎙️ son ; description visible dans les listes sauf si l'élément est sensible.
 Catégories & emplacements : icône et photo pour chaque niveau (aide un inconnu à retrouver l'endroit) ; sous-emplacements proposés Armoire / Placard / Tiroir / Étagère + nom libre (ex. Garage › Armoire › Près du frigo) ; bouton « Suggérer des icônes ».
 Partage : e-mails Google Drive personnalisés (lien d'invitation + explication bases perso/partagée) via le service Drive avancé activé dans appsscript.json ; repli sur l'e-mail standard si indisponible.
+
+### Refonte charte v11 (VALIDÉE le 20/12/2026)
+- Une seule charte Océan (clair + sombre) ; plus aucun emoji : 47 icônes de catégories par thème, stockées par identifiant, conversion automatique des emojis existants ; icônes Material Symbols Rounded (accueil : vignettes Phosphor duotone + contour) ; 6 pastels de groupe ; barre du bas Accueil · Ajouter · Mes fiches · Synthèse · Bases · Aide ; en-tête allégé, grande recherche, bouton « … » unique dans l'arbre ; cartes blanches à cadre pastel alterné, vignette assortie au cadre ; texte aligné à gauche. Détail : `CHARTE_GRAPHIQUE.md` et `CHANGELOG.md`.
 
 ### Identité visuelle (VALIDÉE le 08/11/2026)
 - Nom conservé : « Dis moi où c'est ! » (avec le point d'exclamation). Logotype en minuscules, « où » en couleur d'accent. Alternatives écartées : Trouvetou, Mémorange, Tout-Retrouvé, Casa Range, Ça se range où ?, Le Retrouvoir.

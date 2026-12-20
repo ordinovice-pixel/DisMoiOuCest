@@ -22,7 +22,7 @@ Les affaires physiques (outils, papiers, factures) et les choses immatérielles 
 
 ### 🔎 Retrouver
 - **Recherche multi-mots** depuis l'accueil : les accents et les majuscules sont ignorés, titre, description et mots-clés sont fouillés.
-- **Filtres multicritères** dans « Mes Infos » : catégories, emplacements, prêté ou non, sensible, avec photo, avec son, dates.
+- **Filtres multicritères** dans « Mes fiches » : catégories, emplacements, prêté ou non, sensible, avec photo, avec son, dates.
 - Affichage en **liste** ou en **tableau**, export **CSV** (protégé contre l'injection de formules).
 - Chaque ligne montre le chemin complet (*Maison › Garage › Armoire métallique › Étagère du haut*), une photo miniature et des icônes (description, photo, enregistrement audio).
 
@@ -49,7 +49,7 @@ Les affaires physiques (outils, papiers, factures) et les choses immatérielles 
 - Chaque utilisateur garde ses données dans **son propre Drive** ; les comptes sont totalement isolés.
 
 ### 🎨 Confort
-- Trois **chartes de couleurs** — Océan (par défaut), Azur, Indigo — chacune en **mode clair et sombre**.
+- Charte **Océan** en **mode clair et sombre**, 6 pastels de groupe, icônes sans emoji (bibliothèque classée par thème).
 - Dernières données affichées tout de suite (cache local), mises à jour en arrière-plan.
 - Aide intégrée avec **8 tutos pas à pas**.
 
@@ -74,26 +74,26 @@ La fiche donne le chemin complet, les photos des lieux (pour reconnaître l'endr
 | ![Fiche](captures/03-fiche.png) | ![Formulaire](captures/04-formulaire.png) |
 
 ### Ajouter, classer, retrouver
-« Ajouter & Modifier » réunit le bouton d'ajout et l'arbre des catégories et emplacements. « Mes Infos » propose liste, tableau, filtres et export CSV.
+« Ajouter » (page « Ajouter & Modifier ») réunit le bouton d'ajout et l'arbre des catégories et emplacements. « Mes fiches » propose liste, tableau, filtres et export CSV.
 
-| Ajouter & Modifier | Mes Infos |
+| Ajouter & Modifier | Mes fiches |
 |:--:|:--:|
-| ![Ajouter et modifier](captures/05-ajouter-modifier.png) | ![Mes Infos](captures/06-mes-infos.png) |
+| ![Ajouter et modifier](captures/05-ajouter-modifier.png) | ![Mes fiches](captures/06-mes-fiches.png) |
 
-### Tableaux de bord, bases et aide
+### Synthèse, bases et aide
 
-| Tableaux de bord | Bases et partage | Tutos |
+| Synthèse | Bases et partage | Tutos |
 |:--:|:--:|:--:|
-| ![Tableaux de bord](captures/07-tableaux-de-bord.png) | ![Bases](captures/08-bases.png) | ![Tutos](captures/09-aide-tutos.png) |
+| ![Synthèse](captures/07-synthese.png) | ![Bases](captures/08-bases.png) | ![Tutos](captures/09-aide-tutos.png) |
 
-### 6 chartes, 3 couleurs, 2 modes : clair et sombre
+### Mode sombre
 
-| Océan sombre | Azur clair | Indigo sombre |
+| Accueil | Recherche | Ajouter & Modifier |
 |:--:|:--:|:--:|
-| ![Océan sombre](captures/10-ocean-sombre.png) | ![Azur clair](captures/11-azur-clair.png) | ![Indigo sombre](captures/12-indigo-sombre.png) |
+| ![Accueil sombre](captures/10-accueil-sombre.png) | ![Recherche sombre](captures/11-recherche-sombre.png) | ![Ajouter sombre](captures/12-ajouter-sombre.png) |
 
 ### Sur ordinateur
-![Mes Infos en tableau sur ordinateur](captures/13-ordinateur-tableau.png)
+![Mes fiches en tableau sur ordinateur](captures/13-ordinateur-tableau.png)
 
 ---
 
@@ -106,7 +106,7 @@ La fiche donne le chemin complet, les photos des lieux (pour reconnaître l'endr
 | **Google Sheets** | Une base = un classeur (onglets Elements, Categories, Emplacements, Config, Journal, Miniatures) |
 | **Google Drive** | Un dossier par base pour les photos et les sons ; partage des droits ; e-mails d'invitation |
 | **UserProperties / CacheService** | Liste des bases de l'utilisateur, cache serveur, préférences |
-| **localStorage** | Cache local de l'interface, préférences de charte et brouillon |
+| **localStorage** | Cache local de l'interface, préférence clair / sombre et brouillon |
 
 **Pourquoi ce choix ?**
 - **Gratuit** : tout tient dans un compte Google classique.
@@ -191,6 +191,7 @@ npm run captures                  # régénère les captures du README dans capt
 - [x] Photos, sons, prêts, informations sensibles, export CSV
 - [x] Catégories et emplacements en arbre avec icônes et photos
 - [x] Identité visuelle : logo, trois chartes clair / sombre, jeu d'icônes
+- [x] Refonte v11 : charte Océan clair / sombre, 6 pastels, icônes Material / Phosphor sans emoji, barre du bas Accueil · Ajouter · Mes fiches · Synthèse · Bases · Aide
 - [x] Aide intégrée et 8 tutos
 - [ ] Test avec un second compte, puis avec des amis testeurs
 - [ ] Vérification sur iPhone

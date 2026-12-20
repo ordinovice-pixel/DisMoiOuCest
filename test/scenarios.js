@@ -195,7 +195,7 @@ test('créer des emplacements imbriqués (Garage › Armoire › Près du frigo)
 });
 test('graines : catégories avec icônes', () => {
   const d = call(A, 'chargerBase', BASE);
-  assert.strictEqual(d.types.find(n => n.nom === 'Factures').ic, '🧾');
+  assert.strictEqual(d.types.find(n => n.nom === 'Factures').ic, 'facture');
 });
 test('définir icône et photo', () => {
   PH1 = call(A, 'envoyerPhoto', BASE, 'data:image/jpeg;base64,' + Buffer.from('un').toString('base64'), 'data:image/jpeg;base64,AAAA').id;

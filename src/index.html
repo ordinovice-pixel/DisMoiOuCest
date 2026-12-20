@@ -6,156 +6,408 @@
 <base target="_top">
 <title>Dis moi où c'est !</title>
 <style>
-:root{--bg:#f6f9f9;--card:#ffffff;--ink:#0e2a2d;--mute:#52696c;--line:#dde7e8;--acc:#0e7c86;--acc2:#e2f2f3;--acc-ink:#ffffff;--warn:#a33f08;--r:14px;
- --g0:#e2f2f3;--g1:#fbe9de;--g2:#e6efe9;--g3:#ece9f6;--soft:#eef5f5;--field:#e4eeef;--pret-bg:#fdebdd;--pret-ink:#a33f08}
-:root[data-theme=dark]{--bg:#0a1a1d;--card:#10272b;--ink:#e4f1f2;--mute:#8faaad;--line:#1f4247;--acc:#4fd1d9;--acc2:#12363a;--acc-ink:#0a1a1d;--warn:#f4a261;
- --g0:#12363a;--g1:#47281f;--g2:#1c3a30;--g3:#2a2650;--soft:#112d31;--field:#183d43;--pret-bg:#43230f;--pret-ink:#f4a261}
-/* Charte Azur */
-:root[data-charte=azur]{--bg:#f7f9fc;--ink:#0f2740;--mute:#4f6682;--line:#d9e2ec;--acc:#1f6fd1;--acc2:#e8f1fc;--g0:#e8f1fc;--g1:#fbe9e9;--g2:#e4f3ea;--g3:#fbf1d8;--soft:#edf3fa;--field:#e1eaf5}
-:root[data-charte=azur][data-theme=dark]{--bg:#0c1624;--card:#142238;--ink:#e6eefa;--mute:#93a9c4;--line:#243a58;--acc:#5aa3ff;--acc2:#1b3252;--acc-ink:#0c1624;--g0:#1b3252;--g1:#4a2326;--g2:#1d3d2b;--g3:#4a3f1a;--soft:#172a45;--field:#1f375a}
-/* Charte Indigo */
-:root[data-charte=indigo]{--bg:#f7f7fd;--ink:#17163a;--mute:#5e5c82;--line:#e4e3f4;--acc:#4338ca;--acc2:#ecebfb;--g0:#ecebfb;--g1:#fbe9f0;--g2:#e3f2ea;--g3:#fdefd9;--soft:#eeeefa;--field:#e4e5f6}
-:root[data-charte=indigo][data-theme=dark]{--bg:#0f0f24;--card:#18183a;--ink:#e9e8fa;--mute:#a29fc9;--line:#2e2e60;--acc:#9a93ff;--acc2:#25235a;--acc-ink:#0f0f24;--g0:#25235a;--g1:#4d2140;--g2:#1f4234;--g3:#4a3320;--soft:#1d1d45;--field:#29295c}
+/* ===== Charte v11 : Océan seule, clair + sombre, 6 pastels de groupe ===== */
+:root{--bg:#f3f7f7;--card:#ffffff;--ink:#0e2a2d;--mute:#52696c;--line:#dde7e8;--acc:#0e7c86;--acc2:#e2f2f3;--acc-ink:#ffffff;--warn:#a33f08;--r:18px;
+ --field:#eaf2f2;--soft:#ffffff;--pret-bg:#fdebdd;--pret-ink:#a33f08;--veil:#0e2a2d66;--sh:0 1px 2px #0e2a2d12,0 6px 18px #0e2a2d0f;
+ --g0:#dcf0f1;--d0:#0b6c75;--g1:#fbe6da;--d1:#a4471f;--g2:#e1efe4;--d2:#2f6d45;--g3:#ebe6f7;--d3:#5b47a8;--g4:#faefcf;--d4:#86600a;--g5:#f8e2eb;--d5:#a2335f}
+:root[data-theme=dark]{--bg:#0a1a1d;--card:#10272b;--ink:#e4f1f2;--mute:#94adb0;--line:#1f4247;--acc:#4fd1d9;--acc2:#12363a;--acc-ink:#0a1a1d;--warn:#f4a261;
+ --field:#163a3f;--soft:#10272b;--pret-bg:#43230f;--pret-ink:#f4a261;--veil:#000000a0;--sh:none;
+ --g0:#123a3e;--d0:#7fdde3;--g1:#47291d;--d1:#f6ab88;--g2:#1c3a2a;--d2:#93d6a8;--g3:#2b2652;--d3:#bcadff;--g4:#41351a;--d4:#ebc66b;--g5:#46223a;--d5:#f4a2c4}
+[data-t="0"]{--t:var(--g0);--td:var(--d0)}[data-t="1"]{--t:var(--g1);--td:var(--d1)}[data-t="2"]{--t:var(--g2);--td:var(--d2)}
+[data-t="3"]{--t:var(--g3);--td:var(--d3)}[data-t="4"]{--t:var(--g4);--td:var(--d4)}[data-t="5"]{--t:var(--g5);--td:var(--d5)}
 *{box-sizing:border-box}
-body{overflow-wrap:anywhere}
-p,li,.desc,.meta{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
-.item .meta:not(.desc),.tb .meta,.kpi span,.bar,.base,.toast,.thumb,.gh .meta,.node .meta{text-align:left;hyphens:manual}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(90px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+p,li,.desc,.meta{text-align:left;hyphens:manual}
 .tb th,.tb td,.btn{overflow-wrap:normal}
-.node>span:last-child,.pr>span,.gh>.node{min-width:0}
-body{margin:0;font:16px/1.4 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:88px}
 body.busy::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,transparent,var(--acc),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:bz 1s linear infinite}
 @keyframes bz{from{background-position:-50% 0}to{background-position:150% 0}}
-header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:8px 10px;display:flex;align-items:center;gap:6px}
-header h1{font-size:15.5px;white-space:nowrap;font-weight:800;letter-spacing:-.02em;margin:0;flex:1;line-height:1.1;min-width:0;display:flex;align-items:center;gap:8px}
-header h1 svg{width:28px;height:28px;flex:none}
+@media (prefers-reduced-motion:reduce){body.busy::before{animation:none;background-size:100% 100%}}
+
+/* icônes : jeu plein (Material Symbols Rounded), currentColor */
+.ic{width:24px;height:24px;fill:currentColor;flex:none;vertical-align:middle}
+.ic.sm{width:17px;height:17px;vertical-align:-3px}
+.ic.lg{width:32px;height:32px}
+
+/* en-tête allégé */
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 12px 6px 16px;display:flex;align-items:center;gap:4px}
+header h1{font-size:16px;white-space:nowrap;font-weight:800;letter-spacing:-.02em;margin:0;flex:1;line-height:1.1;min-width:0;display:flex;align-items:center;gap:8px}
+header h1 svg{width:30px;height:30px;flex:none}
 header h1 .nm{min-width:0;overflow:hidden}
 header h1 .o{color:var(--acc)}
-header .base{font-size:12px;color:var(--mute);display:block;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sw{width:26px;height:26px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);padding:0;cursor:pointer;flex:none}
-.sw.on{box-shadow:0 0 0 2px var(--ink)}
-@media(max-width:400px){header h1{font-size:14px;gap:6px}header h1 svg{width:24px;height:24px}.sw{width:22px;height:22px}header .btn{padding:6px 8px!important}}
-main{max-width:960px;margin:0 auto;padding:16px}
-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:5}
-nav button{flex:1;border:0;background:none;color:var(--mute);padding:6px 0;font-size:9.5px;min-width:0;cursor:pointer;line-height:1.1}
-nav button b{display:grid;place-items:center;height:24px;margin-bottom:2px}
-nav button .ic{width:22px;height:22px}
+header .base{display:block;font-weight:400;margin-top:2px}
+header .base:empty{display:none}
+.hbtn{width:42px;height:42px;border:0;border-radius:12px;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.hbtn:hover{background:var(--acc2);color:var(--acc)}
+main{max-width:960px;margin:0 auto;padding:6px 16px 20px}
+.ttl{font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:6px 0 14px}
+h2{font-size:17px;line-height:1.25;margin:2px 0 10px}
+
+/* barre du bas : pastille sur la rubrique active, « Ajouter » en pastille verte */
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);box-shadow:0 -1px 0 var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));z-index:5;padding:6px 2px calc(10px + env(safe-area-inset-bottom))}
+nav button{border:0;background:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:inherit;font-size:11.5px;line-height:1.1;min-height:56px;min-width:0;white-space:nowrap;cursor:pointer;padding:4px 0}
+nav .pill{width:54px;height:32px;border-radius:16px;display:grid;place-items:center}
+nav .ic{width:22px;height:22px}
 nav button.on{color:var(--acc);font-weight:700}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+nav button.on .pill{background:var(--acc2)}
+nav button.add{color:var(--ink);font-weight:600}
+nav button.add .pill{background:var(--acc);color:var(--acc-ink);width:32px;border-radius:10px}
+nav button.add.on{color:var(--acc)}
+@media(max-width:380px){nav button{font-size:10.5px}nav .pill{width:46px}}
+
+/* cartes : fond blanc, cadre pastel alterné quand .tint */
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:14px;box-shadow:var(--sh)}
+:root[data-theme=dark] .card{border:1px solid var(--line)}
+.tint{background:var(--card);border:2px solid color-mix(in srgb,var(--td) 30%,var(--t))!important;box-shadow:none!important}
+:root[data-theme=dark] .tint{border-color:color-mix(in srgb,var(--td) 45%,var(--t))!important}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
-.kpi b{font-size:28px;color:var(--acc);display:block}.kpi span{color:var(--mute);font-size:13px}
-h2{font-size:16px;margin:4px 0 10px}
-.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}
-.bar i{display:block;height:10px;background:var(--acc);border-radius:6px;min-width:4px}
-.bar span:first-child{width:150px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 8px;border-radius:8px}
-input,select,textarea,.pickbtn{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
-textarea{min-height:70px}
-label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
-.btn{font:inherit;cursor:pointer;display:inline-block;text-align:center;padding:10px 14px;border-radius:10px;background:var(--acc);color:var(--acc-ink);border:0;font-weight:600}
+.kpi{background:var(--card);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;box-shadow:var(--sh)}
+.kpi .ic{width:22px;height:22px;padding:7px;box-sizing:content-box;background:var(--t,var(--acc2));color:var(--td,var(--acc));border-radius:10px;margin-bottom:4px}
+.kpi b{font-size:28px;line-height:1.1;display:block}
+.kpi span{color:var(--mute);font-size:13px;line-height:1.25}
+.bar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;align-items:center;gap:8px;margin:8px 0;font-size:13px}
+.bar .tag{margin:0;white-space:nowrap;overflow:hidden;max-width:100%}
+.bar .tag>span:last-child{overflow:hidden;text-overflow:ellipsis}
+.bar .track{height:10px;border-radius:9px;background:var(--field);overflow:hidden}
+.bar .track i{display:block;height:100%;border-radius:9px;background:var(--d,var(--acc));min-width:4px}
+
+/* formulaires et boutons */
+input,select,textarea,.pickbtn{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
+textarea{min-height:76px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:12px 0 5px}
+.btn{font:inherit;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-align:center;padding:10px 16px;min-height:46px;border-radius:14px;background:var(--acc);color:var(--acc-ink);border:0;font-weight:600}
 .btn.sec{background:var(--acc2);color:var(--acc)}
-.btn.del{background:none;color:var(--warn);border:1px solid var(--warn)}
+.btn.del{background:none;color:var(--warn);border:1.5px solid var(--warn)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:130px}
 .row>.btn{flex:0 0 auto;min-width:0}
-.item{display:flex;gap:12px;padding:10px;border-bottom:1px solid var(--line);cursor:pointer;align-items:center}
-.item:last-child{border:0}
-.thumb{width:52px;height:52px;border-radius:10px;background:var(--acc2);display:grid;place-items:center;font-size:24px;flex:none;overflow:hidden}
+.chk{display:flex;gap:10px;align-items:center;margin-top:12px;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.pickbtn{display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer;min-height:48px;padding:6px 10px}
+.pickbtn .tag{margin:0;border-radius:14px}
+.row>div:has(>.pickbtn){min-width:240px}
+
+/* accueil */
+.hero{display:flex;flex-direction:column;gap:12px;margin:4px 0 20px}
+.hero .bl{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sbox{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--acc);border-radius:18px;padding:4px 4px 4px 14px;min-height:60px;box-shadow:var(--sh)}
+.sbox input{border:0;background:none;outline:0;padding:0;font-size:17px;min-height:50px;flex:1;min-width:0}
+.sbox .btn{width:50px;height:50px;min-height:50px;padding:0;flex:none}
+.hero .meta{margin-top:-4px}
+.sec-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.sec-h h2{margin:0}
+
+/* ligne d'élément (fiche) */
+.item{display:flex;gap:12px;padding:12px;margin-bottom:10px;border-radius:var(--r);background:var(--card);box-shadow:var(--sh);cursor:pointer;align-items:flex-start}
+:root[data-theme=dark] .item{border:1px solid var(--line)}
+.card .item,.sheet .item{box-shadow:none;border:0;border-radius:0;margin:0;padding:12px 0;background:none;border-top:1px solid var(--line);align-items:center}
+.card .item:first-of-type,.sheet .item:first-of-type{border-top:0}
+.thumb{width:60px;height:60px;border-radius:14px;background:var(--g,var(--acc2));color:var(--d,var(--acc));display:grid;place-items:center;flex:none;overflow:hidden}
+.thumb .ic{width:30px;height:30px;--duo:.3}
 .thumb img{width:100%;height:100%;object-fit:cover}
+.tint .thumb{--g:var(--t)!important;--d:var(--td)!important}
+.tint .thumb img{width:calc(100% - 10px);height:calc(100% - 10px);border-radius:10px}
+.item b{line-height:1.25}
+.ico{margin-left:6px;font-size:13px;white-space:nowrap;color:var(--mute)}
 .meta{font-size:13px;color:var(--mute)}
-.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;margin:2px 4px 2px 0}
-.tag.pret{background:var(--pret-bg);color:var(--pret-ink)}
-.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.ic.sm{width:16px;height:16px;stroke-width:2;vertical-align:-3px}
-.ic.lg{width:32px;height:32px}
-.thumb{color:var(--acc)}
-.empty{text-align:center;padding:22px 12px;color:var(--mute)}
-.empty .ic{width:44px;height:44px;color:var(--acc);margin-bottom:6px}
-.empty p{margin:4px 0;text-align:center}
+.desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0;font-size:14px;color:var(--mute)}
+.tags{margin-top:5px}
+
+/* étiquettes : pastille d'icône + libellé, pastel du groupe */
+.tag{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:2px 10px 2px 3px;border-radius:99px;background:var(--g,var(--acc2));color:var(--ink);font-size:13px;line-height:1.25;margin:3px 4px 3px 0;vertical-align:middle}
+.tag .path{opacity:.75}
+.tag.pret{background:var(--pret-bg);color:var(--pret-ink);font-weight:600}
+.gi{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;flex:none;background:var(--d,var(--acc));color:var(--card)}
+.gi .ic{width:15px;height:15px;vertical-align:0}
+.gi.big{width:34px;height:34px;border-radius:10px}.gi.big .ic{width:21px;height:21px}
+.hm .gi,.tag.pret .gi{background:var(--card);color:var(--d,var(--acc))}
+.tag.pret .gi{color:var(--pret-ink)}
+
+/* arbres (catégories et emplacements) */
+.grp{border-radius:18px;padding:8px;margin-bottom:10px;background:var(--g,var(--acc2))}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:46px;padding-left:4px}
+.pr{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 8px;margin-top:4px;border-radius:12px;min-height:46px;background:color-mix(in srgb,var(--card) 70%,var(--g,var(--acc2)));box-shadow:inset 3px 0 0 var(--d,var(--acc))}
+.node{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.node .thumb{width:30px;height:30px;border-radius:8px}
+.acts{display:flex;gap:2px;flex:none}
+.mini{border:0;background:none;color:var(--ink);border-radius:10px;min-width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;font:inherit;font-size:13px;padding:0 6px}
+.mini:hover{background:color-mix(in srgb,var(--card) 60%,transparent)}
+.mini.t{background:var(--card);color:var(--acc);font-weight:600;padding:0 10px}
+.mini[disabled]{opacity:.4}
+.pk .pr>span{flex:1;cursor:pointer;padding:6px 8px;border-radius:10px;display:flex;align-items:center;gap:8px;min-width:0}
+.pk .pr>span.sel{background:var(--card);font-weight:700;outline:2px solid var(--acc)}
+.pk .gh b{display:flex;align-items:center;gap:8px}
+.addhero{display:flex;gap:14px;align-items:center;background:var(--acc);color:var(--acc-ink);border-radius:20px;padding:16px;border:0;text-align:left;width:100%;cursor:pointer;font:inherit}
+.addhero .ib{width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--acc-ink) 18%,transparent);display:grid;place-items:center;flex:none}
+.addhero b{font-size:18px;display:block}
+.addhero span span{font-size:13.5px;opacity:.9}
+.mbtn{display:flex;align-items:center;gap:10px;width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--card);min-height:52px;padding:0 12px;font:inherit;color:var(--ink);cursor:pointer;margin-top:10px;text-align:left}
+.shd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:4px}
+
+/* sélecteur d'icône par thème */
+.prev{display:flex;align-items:center;gap:12px;background:var(--g,var(--acc2));border-radius:14px;padding:10px 12px}
+.prev .tile{width:52px;height:52px;border-radius:14px;background:var(--d,var(--acc));color:var(--card);display:grid;place-items:center;flex:none}
+.prev .tile .ic{width:30px;height:30px}
+.theme{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:14px 0 6px}
+.icg{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+.icg button{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;background:var(--field);color:var(--ink);border:0;cursor:pointer;padding:0}
+.icg button.on{background:var(--g,var(--acc2));color:var(--d,var(--acc));box-shadow:inset 0 0 0 2px var(--d,var(--acc))}
+
+/* filtres de « Mes fiches » */
+.fc{display:inline-flex;align-items:center;gap:6px;padding:3px 12px 3px 4px;min-height:34px;border-radius:99px;margin:3px;cursor:pointer;border:1.5px solid var(--line);font-size:13.5px;background:var(--card)}
+.fc.on{background:var(--g,var(--acc2));border-color:var(--d,var(--acc));font-weight:700}
+.fc.s{padding:3px 12px}
+details summary{cursor:pointer;font-weight:700;padding:6px 0;display:flex;align-items:center;gap:8px;min-height:36px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin-right:6px}
+details[open]>summary::after{transform:rotate(-135deg)}
+.tools{display:flex;gap:6px;flex-wrap:wrap;width:100%;margin:8px 0 14px}
+.tools .btn{flex:none;min-height:40px;padding:0 14px;border-radius:99px;font-size:14px;background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.tools .btn.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.tbw{overflow-x:auto;background:var(--card);border-radius:var(--r);padding:4px 10px;box-shadow:var(--sh)}
+table.tb{width:100%;border-collapse:collapse;font-size:14px}
+.tb th{text-align:left;color:var(--mute);font-weight:600;padding:8px;border-bottom:2px solid var(--line);white-space:nowrap}
+.tb td .tag{border-radius:12px}
+.tb td:nth-child(4){min-width:170px}
+.tb td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.tb tr.r{cursor:pointer}.tb tr.r:hover{background:var(--acc2)}
+
+/* aide */
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs .btn{flex:1;min-width:0;padding:8px 6px;font-size:14px;border-radius:99px}
 .tuto{border-top:1px solid var(--line);padding:2px 0}
+.tuto:first-of-type{border-top:0}
 .tuto summary{padding:10px 0;font-weight:600}
 .tuto ol{margin:0 0 6px;padding-left:22px}.tuto li{margin:6px 0}
-.astuce{background:var(--acc2);border-radius:10px;padding:8px 12px;margin:8px 0 10px;font-size:14px}
-.modal{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px}
-@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:20px}}
+.astuce{background:var(--acc2);border-radius:12px;padding:10px 12px;margin:8px 0 10px;font-size:14px}
+
+/* états vides */
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:24px 12px;color:var(--mute)}
+.empty .ill{position:relative;width:120px;height:96px;margin-bottom:6px}
+.empty .ill span{position:absolute;border-radius:50%;display:grid;place-items:center;background:var(--g);color:var(--d)}
+.empty p{margin:2px 0;text-align:center}
+.empty b{color:var(--ink)}
+
+/* fenêtres du bas, visionneuse, divers */
+.modal{position:fixed;inset:0;background:var(--veil);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px 24px}
+.sheet::before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sheet .card{box-shadow:none;border:1.5px solid var(--line)}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:26px}}
 .photos{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.slot{width:84px;height:84px;border-radius:10px;background:var(--acc2);color:var(--mute);display:grid;place-items:center;overflow:hidden;cursor:pointer;position:relative}
+.slot{width:84px;height:84px;border-radius:12px;background:var(--field);color:var(--mute);display:grid;place-items:center;overflow:hidden;cursor:pointer;position:relative}
 .slot img{width:100%;height:100%;object-fit:cover}
-.slot .up{position:absolute;inset:0;display:grid;place-items:center;background:#000a;color:#fff;font-size:12px;text-align:center}
-.sens{background:var(--acc2);padding:8px 12px;border-radius:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
-.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:18px;z-index:70;font-size:14px;max-width:90%;text-align:center}
-.chk{display:flex;gap:8px;align-items:center;margin-top:10px}.chk input{width:auto}
-.badge-ro{background:var(--warn);color:#fff;border-radius:6px;padding:1px 6px;font-size:11px;margin-left:6px}
-.grp{border-radius:12px;padding:10px;margin-bottom:10px}
-.gh{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.pr{display:flex;align-items:center;gap:6px;padding:3px 4px}
-.pr>span{flex:1;cursor:pointer;padding:7px 10px;border-radius:8px;background:color-mix(in srgb,var(--card) 70%,transparent)}
-.pr>span.sel{background:var(--card);font-weight:700;outline:2px solid var(--acc)}
-.mini{border:0;background:var(--card);color:var(--acc);border-radius:8px;padding:5px 9px;cursor:pointer;font-size:13px}
-.mini[disabled]{opacity:.4}
-.pickbtn{text-align:left;cursor:pointer;min-height:44px}
-.fc{display:inline-block;padding:5px 11px;border-radius:99px;margin:3px;cursor:pointer;border:2px solid transparent;font-size:13px;background:var(--card)}
-.fc.on{border-color:var(--acc);font-weight:700}
-details summary{cursor:pointer;font-weight:600;padding:6px 0}
-main.soft .card,main.soft .kpi{background:var(--soft)}
-main.soft input,main.soft select,main.soft textarea{background:var(--field);border-color:transparent}
-main.soft .fc{background:var(--field)}
-.tools{display:flex;gap:6px;flex-wrap:wrap;width:100%}
-.tools .btn{flex:1;min-width:0;padding:8px 6px;white-space:nowrap;font-size:14px}
-.tbw{overflow-x:auto}table.tb{width:100%;border-collapse:collapse;font-size:14px}
-.tb th{text-align:left;color:var(--mute);font-weight:600;padding:8px;border-bottom:2px solid var(--line);white-space:nowrap}
-.tb td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.tb tr.r{cursor:pointer}.tb tr.r:hover{background:var(--acc2)}
+.slot .up{position:absolute;inset:0;display:grid;place-items:center;background:var(--veil);color:#fff;font-size:12px;text-align:center}
+.sens{background:var(--acc2);padding:10px 12px;border-radius:12px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;z-index:70;font-size:14px;max-width:90%;text-align:center}
+.badge-ro{background:var(--warn);color:var(--card);border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:6px}
 .viewer{position:fixed;inset:0;background:#000d;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
 .viewer img{max-width:100%;max-height:78vh;border-radius:10px;object-fit:contain}
 .viewer .bar2{display:flex;gap:10px;margin-top:12px;align-items:center;color:#fff}
-.banner{background:var(--g3);border-radius:var(--r);padding:10px 12px;margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.banner{background:var(--card);border:2px solid color-mix(in srgb,var(--d4) 30%,var(--g4));border-radius:var(--r);padding:10px 12px;margin-bottom:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .banner span{flex:1;min-width:160px}
 .linkbox{word-break:break-all;font-size:13px;background:var(--field);border-radius:10px;padding:8px;margin:6px 0;user-select:all}
-.desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0;color:var(--ink);opacity:.8}
-.node{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
-.node .thumb{width:30px;height:30px;font-size:15px;border-radius:8px}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
- <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></symbol>
- <symbol id="i-dash" viewBox="0 0 24 24"><path d="M5 20v-9M12 20V5M19 20v-7"/></symbol>
- <symbol id="i-infos" viewBox="0 0 24 24"><path d="M4 7h16v12H4zM4 12h16M10 15.5h4"/></symbol>
- <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/></symbol>
- <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
- <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5M16 5.2a3 3 0 0 1 0 5.6M17.5 14.2c1.7.6 2.7 2.3 3 4.8"/></symbol>
- <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1.1.9-1.1 1.7M12 16.8v.1"/></symbol>
- <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
- <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9.5 13h6M9.5 17h6"/></symbol>
- <symbol id="i-photo" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></symbol>
- <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 4a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V7a3 3 0 0 0-3-3zM6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></symbol>
- <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
- <symbol id="i-loan" viewBox="0 0 24 24"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></symbol>
- <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></symbol>
- <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.2" cy="8.2" r="1.2"/></symbol>
- <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol>
- <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.5h16M8 3.5v4M16 3.5v4"/></symbol>
- <symbol id="i-edit" viewBox="0 0 24 24"><path d="M5 19l1-4 10-10a2 2 0 0 1 3 3L9 18zM14.5 6.5l3 3"/></symbol>
- <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13M10.5 11v5M13.5 11v5"/></symbol>
- <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v7h14v-7"/></symbol>
- <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
- <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></symbol>
- <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
- <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
- <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 8a7.5 7.5 0 0 0-13.5 1.5M5 4v5.5h5.5M5 16a7.5 7.5 0 0 0 13.5-1.5M19 20v-5.5h-5.5"/></symbol>
- <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4.5M12 17.4v.1"/></symbol>
- <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></symbol>
  <symbol id="i-logo" viewBox="0 0 64 64"><path d="M32 4C20.4 4 11 13 11 24.4 11 38.6 27 53.6 30.2 56.4a2.7 2.7 0 0 0 3.6 0C37 53.6 53 38.6 53 24.4 53 13 43.6 4 32 4Z" fill="var(--acc)" stroke="none"/><circle cx="30" cy="23" r="7.5" fill="none" stroke="var(--acc-ink)" stroke-width="4"/><path d="M35.6 28.6 41 34" fill="none" stroke="var(--acc-ink)" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="i-home" viewBox="0 -960 960 960"><path d="M160-180v-390q0-14 6-27 6-13 18-21l260-195q16-12 36-12Q500-825 516-813l260 195q11 8 18 21 6 13 6 27v390q0 25-18 42Q765-120 740-120H590q-13 0-21-9Q560-137 560-150v-220q0-13-9-21Q543-400 530-400H430q-13 0-21 9Q400-383 400-370v220q0 13-9 21Q383-120 370-120H220q-25 0-42-18Q160-155 160-180Z"/></symbol>
+<symbol id="i-layers" viewBox="0 -960 960 960"><path d="M151-386q-12-9-12-23T152-433q8-6 18-6 10 0 18 6l292 227 292-227q8-6 18-6t18 6q12 9 12 23Q821-395 809-386L517-159q-17 13-37 13T443-159L151-386Zm292 75L181-515q-23-18-23-47T181-609l262-204q17-13 37-13T517-813l262 204q23 18 23 47T779-515L517-311q-17 13-37 13T443-311Z"/></symbol>
+<symbol id="i-tool" viewBox="0 -960 960 960"><path d="M354-370q-97 0-165-68T121-602q0-20 3-38t11-37q3-8 9-12t13-6q7-2 14 0t13 8l113 113 92-86-118-118q-6-6-8-13t0-14q2-7 6-13t12-9q19-8 36-12t37-4q99 0 169 70T592-602q0 24-5 47t-13 46l221 221q27 26 27 64T793-161q-26 24-62 24T670-164L447-388q-23 8-46 13t-47 5Z"/></symbol>
+<symbol id="i-dash" viewBox="0 -960 960 960"><path d="M690-160q-13 0-21-9Q660-177 660-190v-220q0-13 9-21Q677-440 690-440h80q13 0 21 9Q800-423 800-410v220q0 13-9 21Q783-160 770-160h-80Zm-250 0q-13 0-21-9Q410-177 410-190v-580q0-13 9-21Q427-800 440-800h80q13 0 21 9Q550-783 550-770v580q0 13-9 21Q533-160 520-160h-80Zm-250 0q-13 0-21-9Q160-177 160-190v-380q0-13 9-21Q177-600 190-600h80q13 0 21 9Q300-583 300-570v380q0 13-9 21Q283-160 270-160h-80Z"/></symbol>
+<symbol id="i-infos" viewBox="0 -960 960 960"><path d="M512-250q50-25 98-38T712-300q38 0 79 6t70 16v-429q-34-17-72-25t-76-8q-54 0-105 17T512-677v427Zm-45 78Q461-174 456-178q-47-29-100-45t-108-16q-37 0-72 9t-70 22q-23 11-45-3T40-251v-463q0-15 7-28T68-761q42-20 88-30T248-800q63 0 123 17T482-731q51-35 110-52T712-800q47 0 92 10t87 30q14 7 22 20T920-714v463q0 28-23 43t-45 1q-34-14-69-23t-72-9q-54 0-106 16t-98 45q-5 4-12 6T482-171q-8 0-15-2ZM560-608q0-6 4-12t9-8q30-11 62-17t66-6q22 0 43 3t41 8q6 2 11 8t5 13q0 11-8 17t-19 3q-17-5-36-8T700-610q-29 0-56 6T591-588q-14 5-23-1T560-608Zm0 220q0-6 4-12t9-8q30-11 62-17T700-430q22 0 43 3t41 8q6 2 11 8t5 13q0 11-8 17t-19 3q-17-5-36-8T700-390q-29 0-56 5t-53 16q-14 5-23 0t-9-19Zm0-110q0-6 4-12t9-8q30-11 62-17t66-6q22 0 43 3t41 8q6 2 11 8t5 13q0 11-8 17t-19 3q-17-5-36-8T700-500q-29 0-56 6T591-478q-14 5-23-1T560-498Z"/></symbol>
+<symbol id="i-bases" viewBox="0 -960 960 960"><path d="M741-569Q840-618 840-680q0-63-100-112T480-840q-161 0-261 49T120-680q0 62 100 111T480-520q161 0 261-49ZM592-429q62-9 118-27t93-47Q840-530 840-570v100q0 40-38 69t-93 47Q654-337 592-329T481-320q-50 0-112-9t-118-27q-56-19-93-47T120-470v-100q0 39 38 68t93 47q56 19 118 27t112 9q50 0 112-9Zm0 200q62-9 118-27t93-47Q840-330 840-370v100q0 40-38 69t-93 47Q654-137 592-129T481-120q-50 0-112-9t-118-27q-56-19-93-47T120-270v-100q0 39 38 68t93 47q56 19 118 27t112 9q50 0 112-9Z"/></symbol>
+<symbol id="i-plus" viewBox="0 -960 960 960"><path d="M450-450H230q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h220v-220q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v220h220q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H510v220q0 13-9 21-9 9-22 9-13 0-21-9-9-9-9-21v-220Z"/></symbol>
+<symbol id="i-users" viewBox="0 -960 960 960"><path d="M38-254q0-35 18-64t50-43q73-32 132-46T358-420q62 0 120 14t131 46q32 14 51 43T678-254v34q0 25-18 43T618-160H98q-25 0-43-18T38-220v-34Zm686 94q5-15 10-30T738-220v-34q0-63-29-102T622-420q69 8 130 22t99 34q33 19 52 47t19 63v34q0 25-18 43T862-160H724ZM250-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42Zm426 0q-42 42-108 42-11 0-25-2T519-488q24-25 37-62T568-631q0-45-13-80T519-774q11-3 25-5t25-2q66 0 108 42t42 108q0 66-42 108Z"/></symbol>
+<symbol id="i-help" viewBox="0 -960 960 960"><path d="M511-258q11-11 11-27T511-312q-11-11-27-11T457-312q-11 11-11 27T457-258q11 11 27 11T511-258ZM480-80q-83 0-156-32Q252-143 198-198t-86-127Q80-398 80-481t32-156Q143-709 198-763t127-86Q398-880 481-880t156 32Q709-817 763-763t86 127Q880-563 880-480q0 83-32 156Q817-252 763-198q-54 54-127 86Q563-80 480-80Zm3-580Q513-660 536-642q23 19 23 47 0 26-16 46Q528-529 508-512q-23 19-40 42-17 23-17 53 0 11 8 18T479-393q12 0 20-8 8-8 10-20 3-21 16-38t30-31Q580-510 596-537q16-27 16-59 0-50-38-84T486-713Q450-713 417-698t-54 44q-7 10-7 22t9 19q11 8 24 5 12-3 20-14 13-18 32-27Q461-660 483-660Z"/></symbol>
+<symbol id="i-doc" viewBox="0 -960 960 960"><path d="M349-250h262q13 0 22-9T641-280q0-13-9-22T611-310H349q-13 0-22 9T319-280q0 13 9 22T349-250Zm0-170h262q13 0 22-9T641-450q0-13-9-22T611-480H349q-13 0-22 9T319-450q0 13 9 22T349-420ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12 0 24 5t20 13l183 183q8 8 13 20t5 24v496q0 24-18 42t-42 18H220Zm331-584q0 13 9 22T581-634h159L551-820v156Z"/></symbol>
+<symbol id="i-photo" viewBox="0 -960 960 960"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm86-157h429q9 0 13-8t-1-16L590-457q-5-6-12-6t-12 6L446-302l-81-111q-5-6-12-6t-12 6l-86 112q-6 8-2 16t13 8Z"/></symbol>
+<symbol id="i-mic" viewBox="0 -960 960 960"><path d="M408-454q-29-31-29-75v-251q0-42 29-71Q438-880 480-880t72 29Q581-822 581-780v251q0 44-29 75Q523-423 480-423t-72-31ZM450-150v-106q-96-11-167-78T202-498q-2-13 7-22 9-9 22-9 13 0 21 9t11 22q12 81 75 133Q399-314 480-314q81 0 144-52T698-498q2-13 11-22 9-9 22-9 13 0 21 9 9 9 7 22-11 97-81 164t-167 78v106q0 13-9 21-9 9-22 9-13 0-21-9-9-9-9-21Z"/></symbol>
+<symbol id="i-lock" viewBox="0 -960 960 960"><path d="M220-80q-25 0-42-18Q160-115 160-140v-434q0-25 18-42Q195-634 220-634h70v-96q0-79 56-134Q401-920 480-920q79 0 134 56Q670-809 670-730v96h70q25 0 42 18Q800-599 800-574v434q0 25-18 42Q765-80 740-80H220Zm315-222Q557-324 557-355q0-30-23-55t-55-25q-32 0-54 25t-23 55q0 31 23 53t55 22q32 0 54-22ZM350-634h260v-96q0-54-38-92-38-38-92-38T388-822q-38 38-38 92v96Z"/></symbol>
+<symbol id="i-eye" viewBox="0 -960 960 960"><path d="M601-380q50-50 50-121T600-621Q551-670 480-670T360-620Q310-571 310-500t50 120q50 50 121 50t120-50Zm-200-41q-33-33-33-80 0-47 33-79 33-33 80-33 47 0 79 33 33 33 33 80 0 47-33 79-33 33-80 33-47 0-79-33ZM235-276Q124-352 57-470q-4-7-6-15-2-8-2-15 0-8 2-15 2-7 6-15 67-118 178-194T480-800q135 0 246 76T903-530q4 7 6 15 2 8 2 15 0 8-2 15-2 7-6 15-67 118-178 194T480-200q-135 0-246-76Z"/></symbol>
+<symbol id="i-loan" viewBox="0 -960 960 960"><path d="M484-120q-17 0-29-12t-12-29q0-7 3-15t9-14l175-175q5-5 5-11t-5-11q-5-5-11-5t-11 5L434-210q-6 6-13 9t-15 3q-17 0-29-12T366-238q0-10 3-17t8-12l175-175q5-5 5-11t-5-11q-5-5-11-5t-11 5L356-288q-6 6-13 9t-16 3q-16 0-28-12t-12-28q0-8 3-15t9-13l175-175q5-5 5-11t-5-11q-5-5-11-5t-11 5L279-365q-5 5-12 8t-17 3q-17 0-29-11T210-393q0-8 3-15t9-13l204-204q8-8 20-8T465-624l107 107q11 11 25 19T629-491q32 0 54-21t22-56q0-14-6-28T681-621L540-762q-14-14-16-33t12-32q11-10 24-15t27-5q23 0 47 11t43 30l169 170q18 18 27 40t9 51q0 20-9 41T845-466L512-132q-8 8-14 10t-14 2ZM122-442q-23-20-35-46T76-542q0-26 10-50T115-635l169-170q17-17 38-26t44-9q25 0 49 9t41 26l205 205q7 7 12 15t5 18q0 19-14 33T629-521q-11 0-20-5t-17-13L486-645q-17-17-42-17t-42 17L195-438q-14 14-35 12t-38-16Z"/></symbol>
+<symbol id="i-pin" viewBox="0 -960 960 960"><path d="M459-104Q448-107 440-115q-42-38-91-88T258-309q-42-57-70-119t-28-124q0-150 97-239T480-880q127 0 224 89T800-552q0 62-28 124t-70 119q-42 57-91 107T520-115q-8 8-19 12T480-100q-11 0-22-4Zm71-407Q550-531 550-560t-21-50Q509-630 480-630t-50 21Q410-589 410-560t21 50Q451-490 480-490t50-21Z"/></symbol>
+<symbol id="i-tag" viewBox="0 -960 960 960"><path d="M863-404 557-97q-9 9-20 13T514-80Q503-80 492-85T472-97L98-472q-8-8-13-19-5-11-5-23v-306q0-25 18-42Q115-880 140-880h307q12 0 23 5Q482-870 490-862l373 373q9 9 14 20 4 11 4 23t-5 23Q872-412 863-404ZM245-664q21 0 37-16T297-716q0-21-16-37T245-768q-21 0-37 16T193-716q0 21 16 37T245-664Z"/></symbol>
+<symbol id="i-search" viewBox="0 -960 960 960"><path d="M378-329q-108 0-183-75Q120-479 120-585t75-181q75-75 182-75t181 75Q632-691 632-585 632-542 618-502q-14 40-42 75l242 240q9 9 9 22T818-143q-9 9-22 9-13 0-22-9L533-384q-30 26-70 41Q423-329 378-329Zm-1-60q81 0 138-58Q572-504 572-585t-57-139Q458-781 377-781q-82 0-140 58Q180-666 180-585t57 139Q295-389 377-389Z"/></symbol>
+<symbol id="i-cal" viewBox="0 -960 960 960"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-14 9-23 9-9 23-9t24 9Q310-862 310-848v28h340v-28q0-14 9-23 9-9 23-9t24 9Q715-862 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm300-260q-17 0-29-12T440-440q0-17 12-29T480-480q17 0 29 12T520-440q0 17-12 29T480-400Zm-189-12Q280-423 280-440t12-29Q303-480 320-480t29 12Q360-457 360-440t-12 29Q337-400 320-400t-29-12ZM640-400q-17 0-29-12T600-440q0-17 12-29T640-480q17 0 29 12T680-440q0 17-12 29T640-400ZM480-240q-17 0-29-12T440-280q0-17 12-29T480-320q17 0 29 12T520-280q0 17-12 29T480-240Zm-189-12Q280-263 280-280t12-29Q303-320 320-320t29 12Q360-297 360-280t-12 29Q337-240 320-240t-29-12ZM640-240q-17 0-29-12T600-280q0-17 12-29T640-320q17 0 29 12T680-280q0 17-12 29T640-240Z"/></symbol>
+<symbol id="i-edit" viewBox="0 -960 960 960"><path d="M150-120q-13 0-22-9T120-150v-73q0-12 5-24t13-20l557-556q8-8 19-13t23-5q11 0 22 5t20 13l44 44q9 9 13 20t4 22q0 11-5 23T823-694L266-138q-8 8-20 13t-24 5h-73Zm589-577 40-40-41-41-40 40 41 41Z"/></symbol>
+<symbol id="i-trash" viewBox="0 -960 960 960"><path d="M261-120q-25 0-42-18Q201-155 201-180v-570h-11q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h158q0-13 9-22 9-9 21-9h204q13 0 21 9Q612-823 612-810h158q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9h-11v570q0 25-18 42Q724-120 699-120H261Zm158-155q9-9 9-21v-339q0-13-9-21-9-9-22-9-13 0-21 9-9 9-9 21v339q0 13 9 21 9 9 22 9 13 0 21-9Zm166 0q9-9 9-21v-339q0-13-9-21-9-9-22-9-13 0-21 9-9 9-9 21v339q0 13 9 21 9 9 22 9 13 0 21-9Z"/></symbol>
+<symbol id="i-share" viewBox="0 -960 960 960"><path d="M686-80q-48 0-81-33T572-194q0-8 5-34L278-403q-16 17-38 27Q219-366 194-366q-48 0-81-33T80-480q0-48 33-81T194-594q24 0 45 9 21 9 37 26l301-173q-2-8-4-17T572-766q0-48 33-81T686-880q48 0 81 33T800-766q0 48-33 81T686-652q-23 0-44-9Q622-670 606-685L302-516q3 8 5 18t2 18q0 9-1 16t-3 16l303 173q16-15 36-24 20-9 43-9Q734-308 767-275T800-194q0 48-33 81T686-80Z"/></symbol>
+<symbol id="i-moon" viewBox="0 -960 960 960"><path d="M480-120q-150 0-255-105T120-480q0-135 80-229T408-830q20-5 34-1t22 15q8 10 8 25t-9 35q-9 23-14 47t-5 49q0 90 63 153t153 63q25 0 49-5T754-461q22-8 38-7t26 9q10 8 13 23t-2 36q-27 121-121 201T480-120Z"/></symbol>
+<symbol id="i-sun" viewBox="0 -960 960 960"><path d="M339-339Q280-397 280-480t59-142Q397-680 480-680t142 59Q680-563 680-480t-59 142Q563-280 480-280t-142-59ZM70-450q-13 0-21-9-9-9-9-22 0-13 9-21Q57-510 70-510h100q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H70Zm720 0q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h100q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H790ZM459-769Q450-777 450-790v-100q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v100q0 13-9 21-9 9-22 9-13 0-21-9Zm0 720Q450-57 450-70v-100q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v100q0 13-9 21-9 9-22 9-13 0-21-9ZM240-678l-57-56q-9-9-9-22 0-13 9-22 9-9 22-9 13 0 22 9l56 57q8 9 8 21t-8 21q-8 9-21 9t-22-8Zm494 495-56-57q-8-9-8-21 0-12 9-21 9-9 21-9t21 9l57 56q9 9 9 22 0 13-9 22-9 9-22 9-13 0-22-9Zm-56-495q-9-9-9-21t9-21l56-57q9-9 22-9 13 0 22 9 9 9 9 22 0 13-9 22l-57 56q-8 8-20 8-12 0-22-8ZM183-183q-9-9-9-22 0-13 9-22l57-56q9-9 21-9 12 0 21 9 9 9 9 21t-9 21l-56 57q-9 9-22 9-13 0-22-9Z"/></symbol>
+<symbol id="i-x" viewBox="0 -960 960 960"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></symbol>
+<symbol id="i-check" viewBox="0 -960 960 960"><path d="m378-332 363-363q9-9 22-9t22 9q9 9 9 22t-9 22L399-267q-9 9-21 9t-21-9L175-449q-9-9-9-22T176-492q9-9 22-9t22 9l159 160Z"/></symbol>
+<symbol id="i-refresh" viewBox="0 -960 960 960"><path d="M480-160q-133 0-227-94T160-480q0-133 94-227T480-800q85 0 149 35T740-671v-99q0-13 9-22T770-800q13 0 22 9T800-770v194q0 13-9 22T770-546H576q-13 0-22-9T546-576q0-13 9-22T576-606h138q-38-60-97-97t-137-37q-109 0-185 76T220-480q0 109 76 185T480-220q75 0 140-40T717-366q5-11 17-17t23-1q12 5 16 17t-1 24q-39 84-118 134T480-160Z"/></symbol>
+<symbol id="i-alert" viewBox="0 -960 960 960"><path d="M92-120q-9 0-16-4T66-135q-4-7-5-15T66-165l388-670q5-8 12-12T480-850q8 0 15 4T506-835l388 670q5 8 5 16T894-135q-4 7-11 11t-16 4H92Zm414-126Q514-254 514-267t-9-22Q497-297 484-297t-22 9Q454-280 454-267t9 22Q471-237 484-237t22-9Zm0-111Q514-365 514-378v-164q0-13-9-22T484-572q-13 0-22 9T454-542v164q0 13 9 22T484-348q13 0 22-9Z"/></symbol>
+<symbol id="i-download" viewBox="0 -960 960 960"><path d="M469-327q-5-2-10-7L308-485q-9-9-9-22 1-12 9-21 9-9 22-9t22 9l98 99v-341q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v341l99-99q9-9 21-9 12 1 21 10 9 9 9 22t-9 22L501-334q-5 5-10 7-5 2-11 2-6 0-11-2ZM220-160q-24 0-42-18t-18-42v-113q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v113h520v-113q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v113q0 24-18 42t-42 18H220Z"/></symbol>
+<symbol id="i-list" viewBox="0 -960 960 960"><path d="M380-160q-13 0-21-9Q350-177 350-190v-114q0-13 9-21Q367-334 380-334h470q13 0 21 9Q880-317 880-304v114q0 13-9 21Q863-160 850-160H380ZM110-626q-13 0-21-9Q80-643 80-656v-114q0-13 9-21Q97-800 110-800h150q13 0 21 9Q290-783 290-770v114q0 13-9 21Q273-626 260-626H110Zm0 233q-13 0-21-9Q80-410 80-423v-113q0-13 9-21Q97-566 110-566h150q13 0 21 9Q290-549 290-536v113q0 13-9 21Q273-393 260-393H110Zm0 233q-13 0-21-9Q80-177 80-190v-114q0-13 9-21Q97-334 110-334h150q13 0 21 9Q290-317 290-304v114q0 13-9 21Q273-160 260-160H110Zm270-233q-13 0-21-9Q350-410 350-423v-113q0-13 9-21Q367-566 380-566h470q13 0 21 9Q880-549 880-536v113q0 13-9 21Q863-393 850-393H380Zm0-233q-13 0-21-9Q350-643 350-656v-114q0-13 9-21Q367-800 380-800h470q13 0 21 9Q880-783 880-770v114q0 13-9 21Q863-626 850-626H380Z"/></symbol>
+<symbol id="i-table" viewBox="0 -960 960 960"><path d="M450-340H120v160q0 25 18 42Q155-120 180-120h270v-220Zm60 0v220h270q25 0 42-18Q840-155 840-180v-160H510Zm-60-60v-220H120v220h330Zm60 0h330v-220H510v220ZM120-680h720v-100q0-25-18-42Q805-840 780-840H180q-25 0-42 18Q120-805 120-780v100Z"/></symbol>
+<symbol id="i-reset" viewBox="0 -960 960 960"><path d="M418-126q-111-21-185-109T160-439q0-71 30-134t85-107q8-6 19-6t19 9q10 10 9 23t-13 23q-42 35-66 86T220-439q0 94 58 164T425-186q11 2 19 11t8 20q0 14-10 23t-23 7Zm126 0q-13 2-23-7T511-155q0-11 8-20t19-11q90-20 147-90T741-439q0-109-76-185T481-699h-20l39 39q8 8 8 21t-8 21q-9 9-22 9t-21-9l-91-90q-5-5-7-10t-2-11q0-6 2-11t7-10l91-91q8-8 21-8t22 8q8 9 8 22t-8 21l-39 39h20q134 0 227 94T801-439q0 116-73 204T544-126Z"/></symbol>
+<symbol id="i-play" viewBox="0 -960 960 960"><path d="M320-258v-450q0-14 9-22t21-8q4 0 8 1t8 3l354 226q7 5 11 11t4 14q0 8-4 14T720-458L366-232q-4 2-8 3t-8 1q-12 0-21-8t-9-22Z"/></symbol>
+<symbol id="i-wait" viewBox="0 -960 960 960"><path d="M190-80q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h58v-127q0-71 40-129t106-84q-66-27-106-85t-40-129v-126h-58q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h580q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9h-58v126q0 71-40 129t-106 85q66 26 106 84t40 129v127h58q13 0 21 9 9 9 9 22 0 13-9 21Q783-80 770-80H190Z"/></symbol>
+<symbol id="i-more" viewBox="0 -960 960 960"><path d="M208-432Q188-432 174-446t-14-34Q160-500 174-514t34-14Q228-528 242-514t14 34Q256-460 242-446t-34 14Zm272 0Q460-432 446-446t-14-34Q432-500 446-514t34-14Q500-528 514-514t14 34Q528-460 514-446t-34 14Zm272 0Q732-432 718-446t-14-34Q704-500 718-514t34-14Q772-528 786-514t14 34Q800-460 786-446t-34 14Z"/></symbol>
+<symbol id="i-filter" viewBox="0 -960 960 960"><path d="M430-240q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h100q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H430ZM270-450q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h420q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H270ZM150-660q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h660q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H150Z"/></symbol>
+<symbol id="i-chev" viewBox="0 -960 960 960"><path d="M530-481 353-658q-9-9-9-21t10-21q9-9 22-9t22 9l198 198q5 5 7 10t2 11q0 6-2 11t-7 10L396-261q-9 9-21 9t-21-10q-9-9-9-22t9-22l176-176Z"/></symbol>
+<symbol id="i-down" viewBox="0 -960 960 960"><path d="M464-376 306-533q-2-2-4-5-2-3-2-6 0-6 4-11 4-5 11-5h328q7 0 11 5 4 5 4 11 0 2-5 11L496-376q-3 3-7 5t-9 2q-5 0-9-2-4-2-7-5Z"/></symbol>
+<symbol id="i-user" viewBox="0 -960 960 960"><path d="M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM160-220v-34q0-38 19-65t49-41q67-30 129-45T480-420q62 0 123 16T731-360q31 14 50 41t19 65v34q0 25-18 43T740-160H220q-25 0-43-18T160-220Z"/></symbol>
+<symbol id="i-logout" viewBox="0 -960 960 960"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h269q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H180v600h269q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H180Zm545-330H390q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h333l-81-81q-9-9-9-21t10-21q9-9 22-9t22 9l133 133q9 9 9 21t-9 21L687-326q-9 9-21 9-12-1-21-10-9-9-9-22t9-22l80-80Z"/></symbol>
+<symbol id="i-link" viewBox="0 -960 960 960"><path d="M280-280q-83 0-142-59T80-480q0-83 59-142T280-680h140q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H280q-58 0-99 41-41 41-41 99Q140-422 181-381q41 41 99 41h140q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H280Zm75-170q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h250q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H355Zm185 170q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h140q58 0 99-41 41-41 41-99Q820-538 779-579q-41-41-99-41H540q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h140q83 0 142 59T880-480q0 83-59 142T680-280H540Z"/></symbol>
+<symbol id="i-copy" viewBox="0 -960 960 960"><path d="M300-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h440q24 0 42 18t18 42v560q0 24-18 42t-42 18H300ZM180-80q-24 0-42-18t-18-42v-590q0-13 9-22T150-760q13 0 22 9T180-730v590h470q13 0 22 9T680-110q0 13-9 22T650-80H180Z"/></symbol>
+<symbol id="i-bulb" viewBox="0 -960 960 960"><path d="M480-80q-27 0-48-13T406-129h-14q-24 0-42-18t-18-42v-143q-66-43-104-110t-38-148q0-121 85-206T480-880q121 0 206 85T770-590q0 81-38 148T628-332v143q0 24-18 42t-42 18h-14q-6 23-27 36T480-80Zm-88-109h176v-44H392v44Zm0-84h176v-40H392v40Zm111-100v-137l77-77q7-7 7-16T579-618q-7-7-15-7t-15 7l-69 69-69-69q-7-7-15-7t-15 8q-7 7-7 15t7 15l76 77v137h46Z"/></symbol>
+<symbol id="i-sparkle" viewBox="0 -960 960 960"><path d="m480-362 122 93q9 7 18 1T625-286l-49-151 121-86q9-7 6-17t-14-10H541l-47-156q-3-11-14-11T466-706l-48 156H270q-11 0-14 10t6 17l121 86-48 152q-3 11 6 17t18-1l122-93Zm0 282q-85 0-158-31T195-195q-54-54-85-127T80-480q0-84 31-157T195-764q54-54 127-85t158-31q84 0 157 31t127 85q54 54 85 127t31 157q0 85-31 158t-85 127q-54 54-127 85T480-80Z"/></symbol>
+<symbol id="k-maison" viewBox="0 -960 960 960"><path d="M160-180v-390q0-14 6-27 6-13 18-21l260-195q16-12 36-12Q500-825 516-813l260 195q11 8 18 21 6 13 6 27v390q0 25-18 42Q765-120 740-120H590q-13 0-21-9Q560-137 560-150v-220q0-13-9-21Q543-400 530-400H430q-13 0-21 9Q400-383 400-370v220q0 13-9 21Q383-120 370-120H220q-25 0-42-18Q160-155 160-180Z"/></symbol>
+<symbol id="k-salon" viewBox="0 -960 960 960"><path d="M193-119q-13 0-22-9T163-149v-43h-19q-45 0-75-33T40-302v-242q0-31 21-54T111-620q30 0 51 23T182-544v173h596v-173q0-31 21-54T849-620q30 0 51 23T920-544v242q0 45-30 78T817-192h-20v43q0 13-9 22T767-119q-13 0-22-9T737-149v-43H223v43q0 13-9 22T193-119Zm49-312v-113q0-48-27-86T144-677v-60q0-42 28-73t70-31h476q42 0 71 31T817-737v60q-45 11-72 49T718-544v113H242Z"/></symbol>
+<symbol id="k-cuisine" viewBox="0 -960 960 960"><path d="M200-160q-51 0-86-35T80-280v-169q0-13 9-22t22-9h549q0-32 16-59t45-37l161-54q12-4 23 2t15 18q4 12-2 23T901-572l-161 53q-11 4-16 16T720-480v200q0 50-35 85T600-160H200Zm-60-532q-21-31-31-59T101-810q0-13 9-22T131-840q11 0 19 9t8 21q1 26 10 49t31 54q21 31 31 59t8 62q-1 12-10 21t-22 9q-11 0-19-9T180-589q0-26-10-49T140-692Zm170 0q-21-31-31-59t-9-60q0-13 9-22t22-9q11 0 19 9t8 21q1 26 10 49t31 54q21 31 31 59T407-589q-1 12-10 21T376-560q-11 0-19-9T350-589q0-26-10-49T310-692Zm170 0q-21-31-31-59t-9-60q0-13 9-22t22-9q11 0 19 9t8 21q1 26 10 49t31 54q21 31 31 59T577-589q-1 12-10 21T546-560q-11 0-19-9T520-589q0-26-10-49T480-692Z"/></symbol>
+<symbol id="k-chambre" viewBox="0 -960 960 960"><path d="M80-230v-225q0-25 10-47t30-36v-116q0-45 31-76T226-760h180q22 0 41 10t33 27q14-17 33-27t41-10h180q45 0 76 31t31 76v116q20 14 30 36t10 47v225q0 13-9 22T850-200q-13 0-22-9T820-230v-50H140v50q0 13-9 22T110-200q-13 0-22-9T80-230Zm430-325h270v-99q0-20-14-33T733-700H550q-17 0-29 14T510-654v99Zm-330 0h270v-99q0-18-12-32T410-700H226q-19 0-33 14T180-654v99Z"/></symbol>
+<symbol id="k-sdb" viewBox="0 -960 960 960"><path d="M222-621Q200-642 200-672t22-52Q243-745 273-745t52 22Q346-702 346-672t-22 52Q303-599 273-599t-52-22ZM186-80q-18 0-32-12T140-120q-25 0-43-18T80-180v-230q0-13 9-22T110-440h90v-28q0-35 25-60t60-25q19 0 36 7t30 21l52 59q7 8 15 15T433-440h307v-334q0-19-13-33T696-820q-10 0-19 2t-16 9l-52 52q5 17 2 35T598-689l-102-97q16-11 35-14t37 4l52-51q15-15 35-24t42-9q44 0 74 31t30 75v334h50q13 0 22 9T880-410v230q0 25-18 43T820-120q0 17-14 29T773-80H186Z"/></symbol>
+<symbol id="k-garage" viewBox="0 -960 960 960"><path d="M190-120q-13 0-21-9Q160-137 160-150v-420q0-14 6-27 6-13 18-21l260-195q8-6 17-9 9-3 19-3 10 0 19 3 9 3 17 9l260 195q11 8 18 21 6 13 6 27v420q0 13-9 21Q783-120 770-120h-60q-13 0-21-9Q680-137 680-150v-340q0-13-9-21Q663-520 650-520H310q-13 0-21 9Q280-503 280-490v340q0 13-9 21Q263-120 250-120h-60Zm180-60q-13 0-21-9Q340-197 340-210v-50q0-13 9-21Q357-290 370-290h220q13 0 21 9Q620-273 620-260v50q0 13-9 21Q603-180 590-180H370Zm0-170q-13 0-21-9Q340-367 340-380v-50q0-13 9-21Q357-460 370-460h220q13 0 21 9Q620-443 620-430v50q0 13-9 21Q603-350 590-350H370Z"/></symbol>
+<symbol id="k-jardin" viewBox="0 -960 960 960"><path d="M317-80q-20 0-37-13T259-125l-52-205h546l-52 205q-5 20-22 33T643-80H317Zm163-561q5-88 67-150t149-83q4-1 8-1t7 4q3 3 4 7t0 8q-17 79-71 138t-133 74v95h300q13 0 22 9T840-520v100q0 25-18 43T780-360H180q-25 0-43-18T120-420v-100q0-13 9-22T150-550h300v-95q-79-15-133-74t-71-138q-1-4 0-8t4-7q3-3 7-4t8 0q88 20 150 83t66 151Z"/></symbol>
+<symbol id="k-porte" viewBox="0 -960 960 960"><path d="M150-120q-13 0-22-9T120-150q0-13 9-22T150-180h50v-600q0-24 18-42t42-18h440q24 0 42 18t18 42v600h50q13 0 22 9T840-150q0 13-9 22T810-120H150Zm441-339q10-10 10-24t-10-24q-10-10-24-10t-24 10q-10 10-10 24t10 24q10 10 24 10t24-10Z"/></symbol>
+<symbol id="k-armoire" viewBox="0 -960 960 960"><path d="M129-49Q120-57 120-70v-820q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v50h600v-50q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v820q0 13-9 21-9 9-22 9-13 0-21-9Q780-57 780-70v-50H180v50q0 13-9 21-9 9-22 9-13 0-21-9ZM180-509h110v-130q0-13 9-21Q307-669 320-669h160q13 0 21 9Q510-652 510-639v130h270v-271H180v271Zm0 329h270v-130q0-13 9-21Q467-340 480-340h160q13 0 21 9Q670-323 670-310v130h110v-269H180v269Z"/></symbol>
+<symbol id="k-tiroir" viewBox="0 -960 960 960"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm300-173q35 0 64-18t47-48q6-11 18-14t24-3h147v-404H180v404h147q12 0 24 3t18 14q18 30 47 48t64 18Z"/></symbol>
+<symbol id="k-etagere" viewBox="0 -960 960 960"><path d="M467-173q-6-2-11-6-44-29-94-46T260-240q-42 0-83 11T100-198q-21 11-41-1T40-234v-482q0-11 6-21T62-752q46-24 96-36t102-12q58 0 114 15T480-740v506q51-33 107-50T700-300q36 0 79 7t82 29v-505q10 4 20 8t19 9q10 6 16 16t6 21v482q0 23-20 35t-41 1q-37-20-78-31T700-240q-53 0-103 17T504-178q-5 4-11 6t-13 2q-7 0-13-2ZM565-349q-8 6-17 3T540-360v-314q0-3 1-6t3-5l230-230q7-7 17-4T800-904v344q0 3-2 6t-4 5L565-349Z"/></symbol>
+<symbol id="k-carton" viewBox="0 -960 960 960"><path d="M450-85v-378L120-654v344q0 16 8 30t22 22L450-85Zm60 0 300-173q14-8 22-22t8-30v-345L510-463v378Zm164-542 133-77-297-171q-14-8-30-8t-30 8l-104 60 328 188ZM480-514l133-78-328-188-132 77 327 189Z"/></symbol>
+<symbol id="k-outil" viewBox="0 -960 960 960"><path d="M354-370q-97 0-165-68T121-602q0-20 3-38t11-37q3-8 9-12t13-6q7-2 14 0t13 8l113 113 92-86-118-118q-6-6-8-13t0-14q2-7 6-13t12-9q19-8 36-12t37-4q99 0 169 70T592-602q0 24-5 47t-13 46l221 221q27 26 27 64T793-161q-26 24-62 24T670-164L447-388q-23 8-46 13t-47 5Z"/></symbol>
+<symbol id="k-bricolage" viewBox="0 -960 960 960"><path d="M394-120q-16 0-25-14t-9-31v-253h240v253q0 18-13 31t-31 13H394Zm-34-357v-163H196q-14 0-23-11t-6-25q14-71 68-118T360-840h196q18 0 31 13t13 31v98l127-129q6-7 15-10t18-3h11q13 0 22 9T800-810v284q0 13-9 22T770-496h-11q-9 0-18-3T727-509L600-638v161H360Z"/></symbol>
+<symbol id="k-caisse" viewBox="0 -960 960 960"><path d="M340-640h280v-100H340v100ZM110-160q-13 0-21-9Q80-177 80-190v-180h160v30q0 13 9 21 9 9 22 9 13 0 21-9 9-9 9-21v-30h360v30q0 13 9 21 9 9 22 9 13 0 21-9 9-9 9-21v-30h160v180q0 13-9 21Q863-160 850-160H110ZM80-430v-150q0-24 18-42t42-18h140v-100q0-24 18-42t42-18h280q24 0 42 18t18 42v100h140q24 0 42 18t18 42v150H720v-30q0-13-9-21-9-9-22-9-13 0-21 9-9 9-9 21v30H300v-30q0-13-9-21-9-9-22-9-13 0-21 9-9 9-9 21v30H80Z"/></symbol>
+<symbol id="k-elec" viewBox="0 -960 960 960"><path d="M382-150v-88L256-377q-8-8-12-18Q240-406 240-417v-192q0-25 18-42Q275-669 300-669h72l-30 30v-171q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v141h156v-141q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v171l-30-30h72q25 0 42 18Q720-634 720-609v192q0 11-4 22Q712-385 704-377L578-238v88q0 13-9 21Q561-120 548-120H412q-13 0-21-9Q382-137 382-150Z"/></symbol>
+<symbol id="k-idee" viewBox="0 -960 960 960"><path d="M423-104Q399-127 399-161h162q0 34-24 58T480-80q-34 0-58-24ZM348-223q-13 0-22-9T318-253q0-13 9-22T348-283h264q13 0 22 9T642-253q0 13-9 22T612-223H348Zm-25-121q-66-43-105-108T180-597q0-122 89-211t211-89q122 0 211 89t89 211q0 81-38 146T637-344H323Z"/></symbol>
+<symbol id="k-facture" viewBox="0 -960 960 960"><path d="M222-80q-44 0-74-31Q117-141 117-185v-95q0-13 9-21Q134-310 147-310h97v-552q0-5 5-7Q253-871 257-867l36 36q5 5 11 5 6 0 11-5l38-38q5-5 11-5 6 0 11 5l37 38q5 5 11 5 6 0 11-5l38-38q5-5 11-5 6 0 11 5l38 38q5 5 11 5 6 0 11-5l38-38q5-5 11-5 6 0 11 5l38 38q5 5 11 5 6 0 11-5l38-38q5-5 11-5 6 0 11 5l38 38q5 5 11 5 6 0 11-5l36-36q4-4 9-2 5 2 5 7v677q0 44-31 74Q782-80 738-80H222Zm515-60q20 0 32-13t12-33v-611H307v536h360q13 0 21 9Q697-243 697-230v45q0 20 10 33t30 13ZM390-702h180q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H390q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9Zm0 134h180q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H390q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9Zm303-74q-12 0-21-9t-9-21q0-12 9-21t21-9q12 0 21 9t9 21q0 12-9 21t-21 9Zm0 129q-12 0-21-9t-9-21q0-12 9-21t21-9q12 0 21 9t9 21q0 12-9 21t-21 9Z"/></symbol>
+<symbol id="k-papier" viewBox="0 -960 960 960"><path d="M349-250h262q13 0 22-9T641-280q0-13-9-22T611-310H349q-13 0-22 9T319-280q0 13 9 22T349-250Zm0-170h262q13 0 22-9T641-450q0-13-9-22T611-480H349q-13 0-22 9T319-450q0 13 9 22T349-420ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12 0 24 5t20 13l183 183q8 8 13 20t5 24v496q0 24-18 42t-42 18H220Zm331-584q0 13 9 22T581-634h159L551-820v156Z"/></symbol>
+<symbol id="k-contrat" viewBox="0 -960 960 960"><path d="M225-80q-44 0-74-31Q120-141 120-185v-75q0-25 18-42Q155-320 180-320h60v-500q0-25 18-42Q275-880 300-880h480q25 0 42 18Q840-845 840-820v635q0 44-31 74Q779-80 735-80H225Zm510-60Q754-140 767-153q13-13 13-32v-635H300v500h330q25 0 42 18Q690-285 690-260v75q0 19 13 32 13 13 32 13ZM390-640q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h300q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H390Zm0 120q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h300q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H390Z"/></symbol>
+<symbol id="k-dossier" viewBox="0 -960 960 960"><path d="M140-160q-24 0-42-19T80-220v-520q0-23 18-42t42-19h256q12 0 24 5t20 13l42 42h339q23 0 42 19T880-680v460q0 23-19 42T820-160H140Z"/></symbol>
+<symbol id="k-classeur" viewBox="0 -960 960 960"><path d="M100-120q-25 0-42-18Q40-155 40-180v-530q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v530h710q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H100Zm120-120q-25 0-42-18Q160-275 160-300v-520q0-25 18-42Q195-880 220-880h215q12 0 24 5T478-862l62 62h320q25 0 42 18Q920-765 920-740v440q0 25-18 42Q885-240 860-240H220Z"/></symbol>
+<symbol id="k-banque" viewBox="0 -960 960 960"><path d="M212-271v-279q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v279q0 13-9 21-9 9-22 9-13 0-21-9-9-9-9-21Zm242 0v-279q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v279q0 13-9 21-9 9-22 9-13 0-21-9-9-9-9-21ZM110-121q-13 0-21-9-9-9-9-22 0-13 9-21Q97-181 110-181h740q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H110Zm578-150v-279q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v279q0 13-9 21-9 9-22 9-13 0-21-9-9-9-9-21Zm166-369H103q-10 0-16-7Q80-653 80-663v-17q0-6 4-12T92-700l358-204q14-8 30-8t30 8l357 203q6 4 10 10t4 14v10q0 12-7 19Q865-640 854-640Z"/></symbol>
+<symbol id="k-assurance" viewBox="0 -960 960 960"><path d="m439-442-79-79q-9-9-22-9t-22 9q-9 9-9 22t9 22l99 100q9 9 21 9t21-9l186-186q9-9 9-22t-9-21q-8-8-21-8t-21 9L439-442Zm32 357q-5-1-10-3-139-47-220-169T160-523v-196q0-19 11-35t28-23l260-97q11-4 21-4t21 4l260 97q17 7 28 23t11 35v196q0 145-81 267T499-88q-5 2-10 3t-10 1q-5 0-10-1Z"/></symbol>
+<symbol id="k-cle" viewBox="0 -960 960 960"><path d="M189-389Q151-426 151-480t38-92Q226-609 280-609t92 38Q409-534 409-480t-38 92Q334-351 280-351t-92-38ZM280-240q81 0 143-46T503-407h32l50 50q5 5 10 7t11 2q6 0 11-2t10-7l63-63 63 63q5 5 10 7t11 2q6 0 11-2t10-7l104-104q5-5 7-10t2-11q0-6-2-11t-7-10l-43-43q-5-5-10-7t-11-2H503q-23-72-81-119T280-720q-100 0-170 70T40-480q0 100 70 170t170 70Z"/></symbol>
+<symbol id="k-abonnement" viewBox="0 -960 960 960"><path d="M220-478q0 20 3 39t8 36q3 12-2 24T213-362q-11 5-23 0T175-378q-8-25-12-50T160-478q0-131 95-226T480-798h43l-61-61q-8-8-8-19t8-19q8-8 20-8t20 8l109 108q9 9 9 21t-9 21L502-639q-8 8-20 8t-20-8q-8-8-8-20t8-20l59-59h-41q-107 0-184 77T220-478Zm520-1q0-20-3-39t-8-37q-4-12 1-24t16-17q11-5 22 0t15 16q9 25 13 50t4 51q0 131-95 226T480-159h-45l61 61q8 8 8 19t-8 19q-8 8-20 8T457-60L348-168q-9-9-9-21t9-21l109-109q8-8 20-8t20 8q8 8 8 20t-8 20l-61 61h45q107 0 184-77T740-479Z"/></symbol>
+<symbol id="k-immateriel" viewBox="0 -960 960 960"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h478q12 0 24 5t20 13l121 121q8 8 13 20t5 24v478q0 24-18 42t-42 18H180Zm374-156Q584-306 584-349t-31-74Q523-453 480-453t-74 31Q376-392 376-349t31 74Q437-245 480-245t74-31ZM263-584h298q13 0 22-9T591-614v-83q0-13-9-22T561-727H263q-13 0-22 9T233-697v83q0 13 9 22T263-584Z"/></symbol>
+<symbol id="k-ordinateur" viewBox="0 -960 960 960"><path d="M57-160q-24 0-41-18T0-220h141q-24 0-42-18t-18-42v-500q0-24 18-42t42-18h678q24 0 42 18t18 42v500q0 24-18 42t-42 18h141q0 25-18 43T900-160H57Zm447-32q10-10 10-24t-10-24q-10-10-24-10t-24 10q-10 10-10 24t10 24q10 10 24 10t24-10Z"/></symbol>
+<symbol id="k-smartphone" viewBox="0 -960 960 960"><path d="M260-40q-25 0-43-18T200-100v-760q0-24 18-42t42-18h438q25 0 43 18T758-860v150q18 3 30 17t12 32v74q0 19-12 33t-30 17v437q0 25-18 43T698-40H260Zm240-689q9-9 9-21t-9-21q-9-9-21-9t-21 9q-9 9-9 21t9 21q9 9 21 9t21-9Z"/></symbol>
+<symbol id="k-disque" viewBox="0 -960 960 960"><path d="M680-330q20 0 35-15t15-36q0-20-15-35t-35-15q-21 0-36 15T630-380q0 21 15 36T680-330ZM80-570l142-172q8-9 19-14t23-5h431q12 0 23 5t19 14l143 172H80Zm60 370q-26 0-43-17t-17-43v-250h800v250q0 26-18 43T820-200H140Z"/></symbol>
+<symbol id="k-cloud" viewBox="0 -960 960 960"><path d="M251-160q-88 0-150-62T40-371q0-78 50-137t127-71q20-97 94-159T482-799q112 0 189 82T748-522v24q72-2 122 47T920-329q0 69-50 119t-119 50H251Z"/></symbol>
+<symbol id="k-wifi" viewBox="0 -960 960 960"><path d="M417-154q-27-27-27-63t27-63q27-27 63-27t63 27q27 27 27 63t-27 63q-27 27-63 27t-63-27Zm209-379Q694-505 757-451q14 12 15 31T759-388q-14 14-32 13t-33-13q-53-44-107-63T480-470q-54 0-108 19T266-388q-15 12-33 13t-32-13q-14-14-13-33t15-31q63-54 131-82T480-560q78 0 146 28Zm96-219Q835-703 926-622q14 13 16 32T929-558q-14 14-34 14T861-558q-83-70-178-111t-203-41q-108 0-203 41T99-558q-15 13-34 14T32-558q-14-14-13-33T34-622q91-81 205-130T480-800q128 0 242 49Z"/></symbol>
+<symbol id="k-fichiers" viewBox="0 -960 960 960"><path d="M140-160q-23 0-42-19T80-220v-520q0-23 19-42T140-800h256q12 0 24 5t20 13l42 42h369q13 0 22 9T880-710q0 13-9 22T850-680H289q-57 0-103 28t-46 79v353l90-355q5-20 22-33t37-13h574q29 0 48 23t11 52l-88 339q-6 24-22 35t-41 11H140Z"/></symbol>
+<symbol id="k-info" viewBox="0 -960 960 960"><path d="M505-289q9-9 9-21v-180q0-13-9-21-9-9-22-9-13 0-21 9-9 9-9 21v180q0 13 9 21 9 9 22 9 13 0 21-9Zm-1-315q10-9 10-23 0-14-9-24-9-10-24-10t-24 10Q447-640 447-626q0 14 9 23 9 9 24 9t24-9ZM480-80q-83 0-156-32Q252-143 198-198t-86-127Q80-398 80-481t32-156Q143-709 198-763t127-86Q398-880 481-880t156 32Q709-817 763-763t86 127Q880-563 880-480q0 83-32 156Q817-252 763-198q-54 54-127 86Q563-80 480-80Z"/></symbol>
+<symbol id="k-voiture" viewBox="0 -960 960 960"><path d="M200-204v44q0 17-12 28Q177-120 160-120q-17 0-28-12Q120-143 120-160v-304q0-5 1-9 1-5 3-10l78-236q6-19 22-30T258-760h444q20 0 35 11T759-719l78 236q2 5 3 10 1 5 1 9v304q0 17-12 28Q817-120 800-120 783-120 771-132T759-161v-43H200Zm3-330h554l-55-166H258l-55 166Zm83 220q23 0 39-16Q340-346 340-368q0-23-16-40Q309-424 286-424q-23 0-40 16Q230-391 230-368q0 23 16 39 16 16 40 16ZM675-314q23 0 40-16Q731-346 731-368q0-23-16-40Q698-424 675-424q-23 0-39 16-16 16-16 40 0 23 16 39Q653-314 675-314Z"/></symbol>
+<symbol id="k-velo" viewBox="0 -960 960 960"><path d="M194-160q-81 0-138-57T0-355q0-81 57-138T195-549q71 0 125 46T384-388h51l-82-232h-43q-13 0-22-9T280-650q0-13 9-22T310-680h128q13 0 22 9T468-650q0 13-9 22T438-620h-22l26 71h222l-71-191h-75q-13 0-22-9T488-770q0-13 9-22T518-800h69q24 0 41 11t25 33l76 207h38q81 0 138 56T960-357q0 81-57 139T766-160q-72 0-126-48t-66-120H384q-11 72-65 120T194-160Zm131-168v-60h-89q-13 0-22 9T206-358q0 13 9 22T236-328h89Zm174-60h76q4-23 16-51t32-50H463l36 101Zm191-81 33 86q5 11 16 16t23 1q12-4 17-16t1-23l-29-85-60 20Z"/></symbol>
+<symbol id="k-voyage" viewBox="0 -960 960 960"><path d="M409-421 137-311q-20 8-39-4T80-350v-18q0-11 5-20T98-402l311-219v-188q0-29 21-50t50-21q29 0 50 21t21 50v188l311 219q8 6 13 15t5 20v18q0 23-19 35t-39 4L551-421v172l109 76q7 5 11 13t4 16v19q0 17-14 28T631-93l-151-46-151 46q-17 5-31-6T285-126v-19q0-8 4-16t11-13l109-76v-172Z"/></symbol>
+<symbol id="k-photos" viewBox="0 -960 960 960"><path d="M480-267q72 0 121-49t49-121q0-73-49-122T480-607q-73 0-122 49T310-437q0 72 49 121T480-267Zm0-60q-48 0-79-32T370-437q0-48 31-79t79-31q47 0 79 31t32 79q0 47-32 79T480-327ZM140-120q-24 0-42-18t-18-42v-513q0-23 18-42t42-19h147l55-66q8-11 20-16t26-5h184q14 0 26 5t20 16l55 66h147q23 0 42 19T880-693v513q0 24-19 42T820-120H140Z"/></symbol>
+<symbol id="k-video" viewBox="0 -960 960 960"><path d="m140-800 58 119q8 15 22 24t31 9q32 0 49-28t3-57l-33-68h89l58 119q8 15 22 24t31 9q32 0 49-28t3-57l-33-68h89l58 119q8 15 22 24t31 9q32 0 49-28t3-57l-33-68h112q24 0 42 18t18 42v520q0 24-18 42t-42 18H140q-24 0-42-18t-18-42v-520q0-24 18-42t42-18Z"/></symbol>
+<symbol id="k-musique" viewBox="0 -960 960 960"><path d="M287-164Q243-207 243-270t44-107Q330-420 393-420q28 0 51 8t40 22v-420q0-13 9-22T513-840h174q13 0 22 9T717-810v75q0 13-9 22T687-705H543v435q0 63-44 107T393-120q-63 0-107-44Z"/></symbol>
+<symbol id="k-fete" viewBox="0 -960 960 960"><path d="m101-140 149-416q4-10 12-15t17-5q5 0 11 2t11 7l270 266q5 5 7 11t2 12q0 9-5 17T558-251L140-101q-9 3-18 1t-15-8q-6-6-8-15t1-18Zm824-546q-7 7-17 7t-17-7l-2-2q-19-19-44-20T800-688L574-462q-7 7-17 7t-17-7q-7-7-7-17t7-17l223-223q32-32 81-33t81 32q7 7 7 17t-7 17ZM383-811q7-7 17-7t17 7l9 9q35 35 35 88T425-627l-10 10q-7 7-17 7t-17-7q-7-7-7-17t7-17l13-13q23-23 22-53T394-766l-11-11q-7-7-7-17t7-17Zm169-73q7-7 17-7t17 7l46 46q31 32 32 81T633-677L496-540q-7 7-17 7t-17-7q-7-7-7-17t7-17l135-135q19-19 19-49T596-806l-44-44q-7-7-7-17t7-17Zm300 505q-7 7-17 7t-17-7l-35-35q-23-23-48-23t-48 23l-33 33q-7 7-17 7t-17-7q-7-7-7-17t7-17l30-30q35-35 84-36t84 34l34 34q7 7 7 17t-7 17Z"/></symbol>
+<symbol id="k-jouet" viewBox="0 -960 960 960"><path d="M276-160q-45 0-80-34T159-275q-37-23-58-59T81-411q0-52 31-94T192-557l-81-85-19 20q-9 10-22 10T49-622q-9-9-9-21t9-22l81-84q9-9 22-9t22 9q9 10 9 22t-9 21l-19 21 72 77 39-117q11-33 39-54t62-21h232q34 0 62 21t38 54l50 166q57 5 95 47T880-411q0 42-21 78T802-275q-3 48-38 82T685-160q-42 0-74-29T572-260H389q-8 42-40 71T276-160Zm-2-401h175v-179h-84q-15 0-26 10T323-707l-49 146Zm235 0h175l-45-146q-5-14-16-24t-26-10h-88v179ZM319-237q17-17 17-43t-17-43q-17-17-43-17t-43 17q-17 17-17 43t17 43q17 17 43 17t43-17Zm409 0q17-17 17-43t-17-43q-17-17-43-17t-43 17q-17 17-17 43t17 43q17 17 43 17t43-17Z"/></symbol>
+<symbol id="k-vetement" viewBox="0 -960 960 960"><path d="M200-220h560L480-443 200-220Zm206-472q-3 8-10 14t-17 6q-13 0-22-9T349-703v-6q0-3 2-6 17-38 52-62t77-24q58 0 99 41t41 99q0 49-31 87T510-523v28l358 281q6 5 9 11t3 13q0 13-9 22T850-160H110q-13 0-22-9T80-190q0-7 3-13t9-11l358-281v-55q0-12 9-21t21-9q34 0 58-24T560-661q0-33-24-56T480-740q-24 0-44 13t-30 35Z"/></symbol>
+<symbol id="k-livre" viewBox="0 -960 960 960"><path d="M512-250q50-25 98-38T712-300q38 0 79 6t70 16v-429q-34-17-72-25t-76-8q-54 0-105 17T512-677v427Zm-45 78Q461-174 456-178q-47-29-100-45t-108-16q-37 0-72 9t-70 22q-23 11-45-3T40-251v-463q0-15 7-28T68-761q42-20 88-30T248-800q63 0 123 17T482-731q51-35 110-52T712-800q47 0 92 10t87 30q14 7 22 20T920-714v463q0 28-23 43t-45 1q-34-14-69-23t-72-9q-54 0-106 16t-98 45q-5 4-12 6T482-171q-8 0-15-2ZM560-608q0-6 4-12t9-8q30-11 62-17t66-6q22 0 43 3t41 8q6 2 11 8t5 13q0 11-8 17t-19 3q-17-5-36-8T700-610q-29 0-56 6T591-588q-14 5-23-1T560-608Zm0 220q0-6 4-12t9-8q30-11 62-17T700-430q22 0 43 3t41 8q6 2 11 8t5 13q0 11-8 17t-19 3q-17-5-36-8T700-390q-29 0-56 5t-53 16q-14 5-23 0t-9-19Zm0-110q0-6 4-12t9-8q30-11 62-17t66-6q22 0 43 3t41 8q6 2 11 8t5 13q0 11-8 17t-19 3q-17-5-36-8T700-500q-29 0-56 6T591-478q-14 5-23-1T560-498Z"/></symbol>
+<symbol id="k-favori" viewBox="0 -960 960 960"><path d="M480-269 294-157q-8 5-17 5t-16-6q-7-5-11-13t-2-18l49-212-164-143q-8-7-10-16t1-17q2-8 9-14t17-7l217-19 84-200q4-9 12-14t16-5q8 0 16 5t12 14l84 200 217 19q10 1 17 7t9 14q2 8 1 17T826-544L662-401l49 212q2 10-2 18T699-158q-7 5-16 6t-17-5L480-269Z"/></symbol>
+<symbol id="k-coeur" viewBox="0 -960 960 960"><path d="M458-144q-11-4-19-12l-53-49Q262-320 171-425T80-643q0-90 61-151T290-854q51 0 101 25t89 81q44-56 91-81t99-25q89 0 150 61T880-643q0 114-91 219T574-205l-53 49q-8 8-19 12t-22 4q-11 0-22-4Z"/></symbol>
+<symbol id="k-physique" viewBox="0 -960 960 960"><path d="m289-572 167-267q5-7 11-11t14-4q8 0 14 4t11 11l167 267q5 8 5 16t-5 15q-4 7-11 11t-15 4H315q-9 0-15-4T289-541q-4-7-5-15t5-16ZM706-80q-73 0-123-51T532-254q0-73 51-123T706-428q73 0 123 51T880-254q0 73-51 123T706-80Zm-586-55v-244q0-13 9-21Q137-409 150-409h244q13 0 21 9Q424-392 424-379v244q0 13-9 21Q407-105 394-105H150q-13 0-21-9Q120-122 120-135Z"/></symbol>
+<symbol id="ko-maison" viewBox="0 -960 960 960"><path d="M220-180h150v-220q0-13 9-21Q387-430 400-430h160q13 0 21 9Q590-413 590-400v220h150v-390L480-765 220-570v390Zm-60 0v-390q0-14 6-27 6-13 18-21l260-195q16-12 36-12Q500-825 516-813l260 195q11 8 18 21 6 13 6 27v390q0 25-18 42Q765-120 740-120H560q-13 0-21-9Q530-137 530-150v-220H430v220q0 13-9 21Q413-120 400-120H220q-25 0-42-18Q160-155 160-180Zm320-293Z"/></symbol>
+<symbol id="ko-salon" viewBox="0 -960 960 960"><path d="M193-120q-12 0-21-9t-9-21v-42h-13q-46 0-78-32Q40-256 40-302v-244q0-51 31-78t73-27v-86q0-46 29-75t75-29h465q46 0 75 29t29 75v86q42 0 73 27t31 78v244q0 46-32 78Q856-192 810-192h-13v42q0 12-9 21t-21 9q-12 0-21-9t-9-21v-42H223v42q0 12-9 21t-21 9Zm-43-132h660q20 0 35-15t15-35v-244q0-20-12-32t-32-12q-20 0-32 12t-12 32v176H188v-176q0-20-12-32t-32-12q-20 0-32 12t-12 32v244q0 20 15 35t35 15Zm98-178h464v-116q0-31 14-52t30-33v-106q0-20-12-32t-32-12H248Q228-780 216-768t-12 32v106q16 12 30 33t14 52v116Zm232 0Zm0 178Zm0-118Z"/></symbol>
+<symbol id="ko-cuisine" viewBox="0 -960 960 960"><path d="M140-692q-21-31-31-59T101-810q0-13 9-22T131-840q11 0 19 9t8 21q1 26 10 49t31 54q21 31 31 59t8 62q-1 12-10 21t-22 9q-11 0-19-9T180-589q0-26-10-49T140-692Zm170 0q-21-31-31-59t-9-60q0-13 9-22t22-9q11 0 19 9t8 21q1 26 10 49t31 54q21 31 31 59T407-589q-1 12-10 21T376-560q-11 0-19-9T350-589q0-26-10-49T310-692Zm170 0q-21-31-31-59t-9-60q0-13 9-22t22-9q11 0 19 9t8 21q1 26 10 49t31 54q21 31 31 59T577-589q-1 12-10 21T546-560q-11 0-19-9T520-589q0-26-10-49T480-692ZM200-160q-51 0-86-35T80-280v-169q0-13 9-22t22-9h549q0-32 16-59t45-37l161-54q12-4 23 2t15 18q4 12-2 23T901-572l-161 53q-11 4-16 16T720-480v200q0 50-35 85T600-160H200Zm0-60h400q26 0 43-18t17-43v-140H140v140q0 26 17 43t43 17Zm200-100Z"/></symbol>
+<symbol id="ko-chambre" viewBox="0 -960 960 960"><path d="M80-230v-225q0-25 10-47t30-36v-116q0-45 31-76T226-760h180q22 0 41 10t33 27q14-17 33-27t41-10h180q45 0 76 31t31 76v116q20 14 30 36t10 47v225q0 13-9 22T850-200q-13 0-22-9T820-230v-50H140v50q0 13-9 22T110-200q-13 0-22-9T80-230Zm430-325h270v-99q0-20-14-33T733-700H550q-17 0-29 14T510-654v99Zm-330 0h270v-99q0-18-12-32T410-700H226q-19 0-33 14T180-654v99Zm-40 215h680v-115q0-17-12-29T780-495H180q-17 0-29 12T140-455v115Zm680 0H140h680Z"/></symbol>
+<symbol id="ko-sdb" viewBox="0 -960 960 960"><path d="M222-620q-22-21-22-52t21-52q21-22 52-22t52 21q22 21 22 52t-21 52q-21 22-52 22t-52-21ZM186-80Q168-80 154-92T140-120q-25 0-42-18Q80-155 80-180v-230q0-13 9-21Q97-440 110-440h90v-28Q200-503 225-528t60-25q19 0 36 7 17 7 30 21l52 59q7 8 15 15T433-440h307v-334q0-19-13-32Q715-820 696-820q-10 0-19 2T661-809l-52 52q5 17 2 35T598-689l-102-97q16-11 35-14Q550-803 568-796l52-51q15-15 35-24t41-9q44 0 74 31Q800-818 800-774v334h50q13 0 21 9Q880-423 880-410v230q0 25-18 42Q845-120 820-120q0 17-14 29T773-80H186ZM140-180h680v-200H140v200Zm0 0h680-680Z"/></symbol>
+<symbol id="ko-garage" viewBox="0 -960 960 960"><path d="M499-822q9 3 17 9l260 195q11 8 18 21 6 13 6 27v420q0 13-9 21-9 9-22 9-13 0-21-9-9-9-9-21v-420L480-765 220-570v420q0 13-9 21-9 9-22 9-13 0-21-9-9-9-9-21v-420q0-14 6-27 6-13 18-21l260-195q8-6 17-9 9-3 19-3 10 0 19 3ZM340-180h280v-110H340v110Zm0-170h280v-110H340v110Zm-30 230q-13 0-21-9Q280-137 280-150v-340q0-13 9-21Q297-520 310-520h340q13 0 21 9Q680-503 680-490v340q0 13-9 21Q663-120 650-120H310Z"/></symbol>
+<symbol id="ko-jardin" viewBox="0 -960 960 960"><path d="M317-140h326l48-190H269l48 190Zm0 60q-20 0-36-13Q264-105 259-125l-52-205h546l-52 205q-5 20-22 32Q663-80 643-80H317ZM180-390h600v-100H180v100Zm300-251q5-88 67-150t149-83q4-1 8-1 3 1 6 4t4 7q1 4 0 7-17 79-71 138t-133 74V-550h300q13 0 21 9Q840-533 840-520v130q0 25-18 42Q805-330 780-330H180q-25 0-42-18Q120-365 120-390v-130q0-13 9-21Q137-550 150-550h300v-95q-79-15-133-74t-71-138q-1-4 0-7 1-4 4-7t6-4q3-1 8 0 88 20 150 83t66 151Z"/></symbol>
+<symbol id="ko-porte" viewBox="0 -960 960 960"><path d="M150-120q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h50v-600q0-24 18-42t42-18h440q24 0 42 18t18 42v600h50q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H150Zm110-60h440v-600H260v600Zm307-269q14 0 24-10Q601-469 601-483q0-14-10-24Q581-517 567-517t-24 10Q533-497 533-483q0 14 10 24Q553-449 567-449ZM260-780v600-600Z"/></symbol>
+<symbol id="ko-armoire" viewBox="0 -960 960 960"><path d="M129-49Q120-57 120-70v-820q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v50h600v-50q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v820q0 13-9 21-9 9-22 9-13 0-21-9Q780-57 780-70v-50H180v50q0 13-9 21-9 9-22 9-13 0-21-9ZM180-509h110v-130q0-13 9-21Q307-669 320-669h160q13 0 21 9Q510-652 510-639v130h270v-271H180v271Zm0 329h270v-130q0-13 9-21Q467-340 480-340h160q13 0 21 9Q670-323 670-310v130h110v-269H180v269Zm170-329h100v-100H350v100Zm160 329h100v-100H510v100ZM350-509h100-100Zm160 329h100-100Z"/></symbol>
+<symbol id="ko-tiroir" viewBox="0 -960 960 960"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-136H634q-26 40-68 62T480-233q-45 0-87-22T326-316H180v136Zm300-113q35 0 64-18Q574-328 591-359q7-10 19-14T633-376h147v-404H180v404h147q12 0 24 4T369-359q17 31 47 49 30 18 65 18ZM180-180h600-600Z"/></symbol>
+<symbol id="ko-etagere" viewBox="0 -960 960 960"><path d="M467-173q-6-2-11-6-44-29-94-46Q313-240 260-240q-42 0-83 11T100-198q-21 11-41-1T40-234v-482q0-11 6-21T62-752q46-24 96-36t102-12q58 0 114 15T480-740v506q51-33 107-50T700-300q36 0 79 7t82 29v-505q10 4 19 8Q889-757 898-752q10 6 16 16 6 10 6 20v482q0 23-20 35t-41 1q-37-20-78-31T700-240q-53 0-102 17Q548-207 504-178q-5 4-11 6t-13 2q-7 0-13-2ZM565-349q-8 6-17 3T540-360v-314q0-3 1-5 1-3 3-5l230-230q7-7 17-3T800-904v344q0 3-1 6T795-549L565-349Zm-145 85v-439q-34-19-79-28t-81-9q-47 0-88 10T100-704V-264q35-17 76-27t85-10q45 0 85 10t75 27Zm0 0v-439 439Z"/></symbol>
+<symbol id="ko-carton" viewBox="0 -960 960 960"><path d="M450-154v-309L180-619v309l270 156Zm60 0 270-156v-310L510-463v309Zm-60 69L150-258q-14-8-22-22t-8-30v-340q0-16 8-30t22-22l300-173q14-8 30-8t30 8l300 173q14 8 22 22t8 30v340q0 16-8 30t-22 22L510-85q-14 8-30 8t-30-8Zm194-525 102-59-266-154-102 59 266 154Zm-164 96 104-61-267-154-104 60 267 155Z"/></symbol>
+<symbol id="ko-outil" viewBox="0 -960 960 960"><path d="M354-370q-97 0-165-68Q121-505 121-602q0-20 3-38t11-37q3-8 9-12t13-6q7-2 14 0t13 8l113 113 92-86-118-118q-6-6-8-13Q261-797 263-804q2-7 6-12t12-9q19-8 36-12t37-4q99 0 169 69Q592-701 592-602q0 24-5 47t-13 46l221 221q27 26 27 64T793-161q-26 24-62 24T670-164L447-388q-23 8-46 13t-47 5Zm0-60q25 0 53-8t49-24l257 257q8 8 20 8t20-8q8-8 8-20t-8-20L500-498q16-21 24-50t8-55q0-75-56-127T350-782l102 104q9 9 9 22T451-635L318-510q-9 8-22 8-12 0-20-8l-98-97q3 77 55 127T354-430Zm117-58Z"/></symbol>
+<symbol id="ko-bricolage" viewBox="0 -960 960 960"><path d="M394-120q-16 0-25-14t-9-31v-476H196q-14 0-23-11t-6-25q14-71 68-118T360-840h196q18 0 31 13t13 31v98l127-129q6-7 15-10t18-3h11q13 0 22 9T800-810v284q0 13-9 22T770-496h-11q-9 0-18-3T727-509L600-638v474q0 18-13 31t-31 13H394Zm26-60h120v-237H420v237Zm0-297h120v-303H360q-39 0-75 22t-51 58h186v223Zm60-3Z"/></symbol>
+<symbol id="ko-caisse" viewBox="0 -960 960 960"><path d="M480-400ZM80-190v-390q0-24 18-42t42-18h140v-100q0-24 18-42t42-18h280q24 0 42 18t18 42v100h140q24 0 42 18t18 42v390q0 13-9 21Q863-160 850-160H110q-13 0-21-9Q80-177 80-190Zm220-180v30q0 13-9 21-9 9-22 9-13 0-21-9-9-9-9-21v-30H140v150h680v-150H720v30q0 13-9 21-9 9-22 9-13 0-21-9-9-9-9-21v-30H300ZM140-580v150h100v-30q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v30h360v-30q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v30h100v-150H140Zm200-60h280v-100H340v100Z"/></symbol>
+<symbol id="ko-elec" viewBox="0 -960 960 960"><path d="M442-180h76v-82l142-156v-191H300v191l142 156v82Zm-60 30v-88L256-377q-8-8-12-18Q240-406 240-417v-192q0-25 18-42Q275-669 300-669h72l-30 30v-171q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v141h156v-141q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v171l-30-30h72q25 0 42 18Q720-634 720-609v192q0 11-4 22Q712-385 704-377L578-238v88q0 13-9 21Q561-120 548-120H412q-13 0-21-9Q382-137 382-150Zm98-245Z"/></symbol>
+<symbol id="ko-idee" viewBox="0 -960 960 960"><path d="M423-104Q399-127 399-161h162q0 34-24 58T480-80q-34 0-58-24ZM348-223q-13 0-22-9T318-253q0-13 9-22T348-283h264q13 0 22 9T642-253q0 13-9 22T612-223H348Zm-25-121q-66-43-105-108T180-597q0-122 89-211t211-89q122 0 211 89t89 211q0 81-38 146T637-344H323Zm22-60h271q48-32 76-83t28-110q0-99-71-170T480-837q-99 0-170 71T240-597q0 59 28 110t77 83Zm135 0Z"/></symbol>
+<symbol id="ko-facture" viewBox="0 -960 960 960"><path d="M222-80q-44 0-74-31Q117-141 117-185v-95q0-13 9-21Q134-310 147-310h97v-552q0-5 5-7Q253-871 257-867l36 36q5 5 11 5 6 0 11-5l38-38q5-5 11-5 6 0 11 5l37 38q5 5 11 5 6 0 11-5l38-38q5-5 11-5 6 0 11 5l38 38q5 5 11 5 6 0 11-5l38-38q5-5 11-5 6 0 11 5l38 38q5 5 11 5 6 0 11-5l38-38q5-5 11-5 6 0 11 5l38 38q5 5 11 5 6 0 11-5l36-36q4-4 9-2 5 2 5 7v677q0 44-31 74Q782-80 738-80H222Zm516-60q20 0 33-13T783-185v-595H304v470h359q13 0 21 9Q693-293 693-280v95q0 20 13 33T738-140ZM387-682h180q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H387q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9Zm0 134h180q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H387q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9Zm303-74q-12 0-21-9t-9-21q0-12 9-21t21-9q12 0 21 9t9 21q0 12-9 21t-21 9Zm0 129q-12 0-21-9t-9-21q0-12 9-21t21-9q12 0 21 9t9 21q0 12-9 21t-21 9ZM221-140h412v-110H177v65q0 20 13 33T221-140Zm-44 0v-110 110Z"/></symbol>
+<symbol id="ko-papier" viewBox="0 -960 960 960"><path d="M349-250h262q13 0 21-9 9-9 9-22 0-13-9-21-9-9-21-9H349q-13 0-21 9-9 9-9 22 0 13 9 21 9 9 21 9Zm0-170h262q13 0 21-9 9-9 9-22 0-13-9-21-9-9-21-9H349q-13 0-21 9-9 9-9 22 0 13 9 21 9 9 21 9ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12 0 24 5T599-862l183 183q8 8 13 19 5 11 5 24v496q0 24-18 42t-42 18H220Zm331-584v-156H220v680h520v-494H581q-13 0-21-9Q551-651 551-664ZM220-820v186-186 680-680Z"/></symbol>
+<symbol id="ko-contrat" viewBox="0 -960 960 960"><path d="M225-80q-44 0-74-31Q120-141 120-185v-75q0-25 18-42Q155-320 180-320h60v-500q0-25 18-42Q275-880 300-880h480q25 0 42 18Q840-845 840-820v635q0 44-31 74Q779-80 735-80H225Zm510-60Q754-140 767-153q13-13 13-32v-635H300v500h330q25 0 42 18Q690-285 690-260v75q0 19 13 32 13 13 32 13ZM390-640q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h300q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H390Zm0 120q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h300q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H390ZM224-140h406v-120H180v75q0 19 13 32Q206-140 224-140Zm0 0h-44 450-406Z"/></symbol>
+<symbol id="ko-dossier" viewBox="0 -960 960 960"><path d="M140-160q-24 0-42-19T80-220v-520q0-23 18-42t42-19h256q12 0 24 5t19 13L481-740h339q23 0 42 19T880-680v460q0 23-19 42T820-160H140Zm0-60h680v-460H456l-60-60H140v520Zm0 0v-520 520Z"/></symbol>
+<symbol id="ko-classeur" viewBox="0 -960 960 960"><path d="M100-120q-25 0-42-18Q40-155 40-180v-530q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v530h710q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H100Zm120-120q-25 0-42-18Q160-275 160-300v-520q0-25 18-42Q195-880 220-880h215q12 0 24 5T478-862l62 62h320q25 0 42 18Q920-765 920-740v440q0 25-18 42Q885-240 860-240H220Zm0-60h640v-440H515l-80-80H220v520Zm0 0v-520 520Z"/></symbol>
+<symbol id="ko-banque" viewBox="0 -960 960 960"><path d="M212-271v-279q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v279q0 13-9 21-9 9-22 9-13 0-21-9-9-9-9-21Zm242 0v-279q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v279q0 13-9 21-9 9-22 9-13 0-21-9-9-9-9-21ZM110-121q-13 0-21-9-9-9-9-22 0-13 9-21Q97-181 110-181h740q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H110Zm578-150v-279q0-13 9-21 9-9 22-9 13 0 21 9 9 9 9 21v279q0 13-9 21-9 9-22 9-13 0-21-9-9-9-9-21Zm166-369H103q-10 0-16-7Q80-653 80-663v-17q0-6 4-12T92-700l358-204q14-8 30-8t30 8l357 203q6 4 10 10t4 14v10q0 12-7 19Q865-640 854-640Zm-640-60h532-532Zm0 0h532L480-852 214-700Z"/></symbol>
+<symbol id="ko-assurance" viewBox="0 -960 960 960"><path d="m439-433-79-79q-9-9-22-9t-22 9q-9 9-9 22 0 13 9 22l99 100q9 9 21 9t21-9l186-186q9-9 9-22 0-12-9-20-9-8-22-8t-21 9L439-433Zm31 348q-5-1-9-3-139-47-220-169t-81-267V-719q0-19 11-35Q182-769 199-776l260-97q11-4 21-4t21 4l260 97q17 7 28 22Q800-738 800-719v196Q800-378 719-257T499-88q-5 2-9 3T480-84q-5 0-10-1Zm10-58q115-38 188-144T740-523v-196l-260-98-260 98v196q0 131 73 237T480-143Zm0-337Z"/></symbol>
+<symbol id="ko-cle" viewBox="0 -960 960 960"><path d="M232-432q-20-20-20-48t20-48q20-20 48-20t48 20q20 20 20 48t-20 48q-20 20-48 20t-48-20Zm48 192q-100 0-170-70T40-480q0-100 70-170t170-70q72 0 126 34t85 103h344q6 0 11 2t10 7l82 82q5 5 7 11t2 12q0 6-3 11t-8 10L812-334q-4 4-9 6t-10 2q-5 0-10-1t-10-4l-69-50-70 51q-4 3-9 4t-10 1q-5 0-10-2T599-331l-57-46h-51q-25 60-79 99T280-240Zm0-60q58 0 107-39t63-99h114l54 45q-1 0 0 0h1-1l88-63 82 62h-1 1l85-79 1 1-1-1h1-1l-51-51H450q-12-56-60-97T280-660q-75 0-128 53T100-480q0 75 53 128T280-300Z"/></symbol>
+<symbol id="ko-abonnement" viewBox="0 -960 960 960"><path d="M220-478q0 20 3 39t8 36q3 12-2 24T213-362q-11 5-23 0T175-378q-8-25-12-50T160-478q0-131 95-226T480-798h43l-61-61q-8-8-8-19t8-19q8-8 20-8t20 8l109 108q9 9 9 21t-9 21L502-639q-8 8-20 8t-20-8q-8-8-8-20t8-20l59-59h-41q-107 0-184 77T220-478Zm520-1q0-20-3-39t-8-37q-4-12 1-24t16-17q11-5 22 0t15 16q9 25 13 50t4 51q0 131-95 226T480-159h-45l61 61q8 8 8 19t-8 19q-8 8-20 8T457-60L348-168q-9-9-9-21t9-21l109-109q8-8 20-8t20 8q8 8 8 20t-8 20l-61 61h45q107 0 184-77T740-479Z"/></symbol>
+<symbol id="ko-immateriel" viewBox="0 -960 960 960"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h478q12 0 24 5T701-822l121 121q8 8 13 19 5 11 5 24v478q0 24-18 42t-42 18H180Zm600-536L656-780H180v600h600v-476ZM554-275q31-30 31-74 0-43-30-74-30-31-74-31-43 0-74 30-31 30-31 74 0 43 30 74 30 31 74 31 43 0 74-30ZM263-584h298q13 0 21-9Q591-601 591-614v-83q0-13-9-21Q574-727 561-727H263q-13 0-21 9Q233-710 233-697v83q0 13 9 21Q250-584 263-584Zm-83-72v476-600 124Z"/></symbol>
+<symbol id="ko-ordinateur" viewBox="0 -960 960 960"><path d="M57-160q-24 0-40-18Q0-195 0-220h141q-24 0-42-18t-18-42v-500q0-24 18-42t42-18h678q24 0 42 18t18 42v500q0 24-18 42t-42 18h141q0 25-18 43Q925-160 900-160H57Zm447-32q10-10 10-24t-10-24q-10-10-24-10t-24 10q-10 10-10 24t10 24q10 10 24 10t24-10Zm-363-88h678v-500H141v500Zm0 0v-500 500Z"/></symbol>
+<symbol id="ko-smartphone" viewBox="0 -960 960 960"><path d="M260-40q-25 0-42-18Q200-75 200-100v-760q0-24 18-42t42-18h438q25 0 42 18Q758-885 758-860v150q18 3 30 17 12 14 12 32V-587q0 19-12 33t-30 17v437q0 25-18 42Q723-40 698-40H260Zm0-60h438v-760H260v760Zm0 0v-760 760Zm240-629q9-9 9-21t-9-21q-9-9-21-9t-21 9q-9 9-9 21t9 21q9 9 21 9t21-9Z"/></symbol>
+<symbol id="ko-disque" viewBox="0 -960 960 960"><path d="M140-260h680v-280H140v280Zm576-105q15-15 15-36 0-21-15-35-15-15-36-15-21 0-35 15-15 15-15 36 0 21 15 35 15 15 36 15 21 0 35-15ZM880-600h-85L695-700H265L165-600H80l142-142q8-8 19-13 11-5 24-5h430q12 0 24 5T738-742l142 142ZM140-200q-25 0-42-18Q80-235 80-260v-340h800v340q0 25-18 42Q845-200 820-200H140Z"/></symbol>
+<symbol id="ko-cloud" viewBox="0 -960 960 960"><path d="M251-160q-88 0-150-62T40-371q0-78 50-137t127-71q20-97 94-159T482-799q112 0 189 82T748-522v24q72-2 122 47T920-329q0 69-50 119t-119 50H251Zm0-60h500q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-91-61-154t-149-63q-88 0-150 63T267-522h-19q-62 0-105 44T100-371q0 63 44 107t107 44Zm229-260Z"/></symbol>
+<symbol id="ko-wifi" viewBox="0 -960 960 960"><path d="M417-154q-27-27-27-63t27-63q27-27 63-27t63 27q27 27 27 63t-27 63q-27 27-63 27t-63-27Zm209-379Q694-505 757-451q14 12 15 31T759-388q-14 14-32 13t-33-13q-53-44-107-63T480-470q-54 0-108 19T266-388q-15 12-33 13t-32-13q-14-14-13-33t15-31q63-54 131-82T480-560q78 0 146 28Zm96-219Q835-703 926-622q14 13 16 32T929-558q-14 14-34 14T861-558q-83-70-178-111t-203-41q-108 0-203 41T99-558q-15 13-34 14T32-558q-14-14-13-33T34-622q91-81 205-130T480-800q128 0 242 49Z"/></symbol>
+<symbol id="ko-fichiers" viewBox="0 -960 960 960"><path d="M140-160q-23 0-42-19T80-220v-520q0-23 19-42T140-800h256q12 0 24 5t19 13L481-740h369q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9H455l-60-60H140v520l90-355q5-20 22-33Q269-620 289-620h574q29 0 48 23t11 52l-88 339q-6 24-22 35t-41 11H140Zm63-60h572l84-340H287l-84 340Zm-63-353v-167 167Zm63 353 84-340-84 340Z"/></symbol>
+<symbol id="ko-info" viewBox="0 -960 960 960"><path d="M505-289q9-9 9-21v-180q0-13-9-21-9-9-22-9-13 0-21 9-9 9-9 21v180q0 13 9 21 9 9 22 9 13 0 21-9Zm-1-315q10-9 10-23 0-14-9-24-9-10-24-10t-24 10Q447-640 447-626q0 14 9 23 9 9 24 9t24-9ZM480-80q-83 0-156-32Q252-143 198-198t-86-127Q80-398 80-481t32-156Q143-709 198-763t127-86Q398-880 481-880t156 32Q709-817 763-763t86 127Q880-563 880-480q0 83-32 156Q817-252 763-198q-54 54-127 86Q563-80 480-80Zm0-60Q622-140 721-240t99-241Q820-622 721-721T480-820q-141 0-241 99T140-480q0 141 100 241t241 100Zm-1-340Z"/></symbol>
+<symbol id="ko-voiture" viewBox="0 -960 960 960"><path d="M200-204v44q0 17-12 28Q177-120 160-120q-17 0-28-12Q120-143 120-160v-304q0-5 1-9 1-5 3-10l78-236q6-19 22-30T258-760h444q20 0 35 11T759-719l78 236q2 5 3 10 1 5 1 9v304q0 17-12 28Q817-120 800-120q-17 0-28-12Q760-143 760-160v-44H200Zm3-330h554l-55-166H258l-55 166Zm-23 60v210-210Zm106 160q23 0 39-16Q340-346 340-368q0-23-16-40Q309-424 286-424q-23 0-40 16Q230-391 230-368q0 23 16 39 16 16 40 16ZM675-314q23 0 40-16Q731-346 731-368q0-23-16-40Q698-424 675-424q-23 0-39 16-16 16-16 40 0 23 16 39Q653-314 675-314Zm-495 50h600v-210H180v210Z"/></symbol>
+<symbol id="ko-velo" viewBox="0 -960 960 960"><path d="M194-160q-81 0-138-57T0-355q0-81 57-138T195-549q71 0 125 46T384-388h51l-82-232h-43q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h128q13 0 21 9 9 9 9 22 0 13-9 21-9 9-21 9h-22l26 71h222l-71-191h-75q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h69q24 0 41 11t25 33l76 207h38q81 0 137 56Q960-437 960-357 960-276 904-218T766-160q-72 0-126-48T574-328H384q-11 72-65 120T194-160Zm0-60q48 0 84-31t48-77h-89q-13 0-21-9-9-9-9-22 0-13 9-21 9-9 21-9h89q-12-45-48-73t-82-28q-56 0-96 39T60-355q0 56 39 96Q138-220 194-220Zm305-168h76q4-23 16-51t32-50H463l36 101Zm267 168q56 0 95-39 39-39 39-96 0-56-39-95t-95-39h-16l29 85q4 11-1 22t-18 16q-11 4-22-2T723-384l-33-85q-29 17-44 48T632-355q0 56 39 96Q710-220 766-220ZM193-355Zm573 0Z"/></symbol>
+<symbol id="ko-voyage" viewBox="0 -960 960 960"><path d="M409-421 137-311q-20 8-39-4T80-350v-18q0-11 5-20T98-402l311-219v-188q0-29 21-50t50-21q29 0 50 21t21 50v188l311 219q8 6 13 15t5 20v18q0 23-19 35t-39 4L551-421v172l109 76q7 5 11 13t4 16v19q0 17-14 28T631-93l-151-46-151 46q-17 5-31-6T285-126v-19q0-8 4-16t11-13l109-76v-172Z"/></symbol>
+<symbol id="ko-photos" viewBox="0 -960 960 960"><path d="M480-267q73 0 122-49t49-122q0-73-49-121T480-607q-73 0-121 49t-49 121q0 73 49 122t121 49Zm0-60q-48 0-79-32t-31-79q0-48 31-79t79-31q48 0 79 31t32 79q0 48-32 79t-79 32ZM140-120q-24 0-42-18t-18-42v-513q0-23 18-42t42-19h147l55-66q8-11 20-16t26-5h184q14 0 26 5t20 16l55 66h147q23 0 42 19T880-693v513q0 24-19 42T820-120H140Zm0-60h680v-513H645l-73-87H388l-73 87H140v513Zm340-257Z"/></symbol>
+<symbol id="ko-video" viewBox="0 -960 960 960"><path d="m140-800 58 119q8 15 22 24Q234-648 251-648q33 0 49-27T303-732l-33-68h89l58 119q8 15 22 24Q453-648 470-648q33 0 49-27T522-732l-33-68h89l58 119q8 15 22 24Q672-648 689-648q33 0 49-27T741-732l-33-68h112q24 0 42 18t18 42v520q0 24-18 42t-42 18H140q-24 0-42-18t-18-42v-520q0-24 18-42t42-18Zm0 212v368h680v-368H140Zm0 0v368-368Z"/></symbol>
+<symbol id="ko-musique" viewBox="0 -960 960 960"><path d="M287-164Q243-207 243-270t44-107Q330-420 393-420q28 0 51 8t40 22v-420q0-13 9-22T513-840h174q13 0 22 9T717-810v75q0 13-9 22T687-705H543v435q0 63-44 107T393-120q-63 0-107-44Z"/></symbol>
+<symbol id="ko-fete" viewBox="0 -960 960 960"><path d="m181-181 314-112-203-204-111 316Zm744-505q-7 7-17 7t-17-7l-2-2q-19-19-44-20T800-688L574-462q-7 7-17 7t-17-7q-7-7-7-17t7-17l223-223q32-32 81-33t81 32q7 7 7 17t-7 17ZM383-811q7-7 17-7t17 7l9 9q35 35 35 88T425-627l-10 10q-7 7-17 7t-17-7q-7-7-7-17t7-17l13-13q23-23 22-53T394-766l-11-11q-7-7-7-17t7-17Zm169-73q7-7 17-7t17 7l46 46q31 32 32 81T633-677L496-540q-7 7-17 7t-17-7q-7-7-7-17t7-17l135-135q19-19 19-49T596-806l-44-44q-7-7-7-17t7-17Zm300 505q-7 7-17 7t-17-7l-35-35q-23-23-48-23t-48 23l-33 33q-7 7-17 7t-17-7q-7-7-7-17t7-17l30-30q35-35 84-36t84 34l34 34q7 7 7 17t-7 17ZM181-181Zm-80 41 149-416q4-10 12-15t17-5q5 0 11 2t11 7l270 266q5 5 7 11t2 12q0 9-5 17T558-251L140-101q-9 3-18 1t-15-8q-6-6-8-15t1-18Z"/></symbol>
+<symbol id="ko-jouet" viewBox="0 -960 960 960"><path d="M276-160q-45 0-80-34T159-275q-37-23-58-59T81-411q0-52 31-94T192-557l-81-85-19 20q-9 10-22 10T49-622q-9-9-9-21t9-22l81-84q9-9 22-9t22 9q9 10 9 22t-9 21l-19 21 72 77 39-117q11-33 39-54t62-21h232q34 0 62 21t38 54l50 166q57 5 95 47T880-411q0 42-21 78T802-275q-3 48-38 82T685-160q-42 0-74-29T572-260H389q-8 42-40 71T276-160Zm-2-401h175v-179h-84q-15 0-26 10T323-707l-49 146Zm235 0h175l-45-146q-5-14-16-24t-26-10h-88v179ZM389-320h183q11-36 43-58t70-22q32 0 59 17t44 44q17-13 25-33T820-411q0-38-26-64t-64-26H231q-38 0-64 26t-26 64q0 20 8 40t24 33q16-29 44-45t60-16q38 0 70 22t43 58Zm-70 83q17-17 17-43t-17-43q-17-17-43-17t-43 17q-17 17-17 43t17 43q17 17 43 17t43-17Zm409 0q17-17 17-43t-17-43q-17-17-43-17t-43 17q-17 17-17 43t17 43q17 17 43 17t43-17ZM481-411Z"/></symbol>
+<symbol id="ko-vetement" viewBox="0 -960 960 960"><path d="M200-220h560L480-443 200-220Zm206-472q-3 8-10 14t-17 6q-13 0-22-9T349-703v-6q0-3 2-6 17-38 52-62t77-24q58 0 99 41t41 99q0 49-31 87T510-523v28l358 281q6 5 9 11t3 13q0 13-9 22T850-160H110q-13 0-22-9T80-190q0-7 3-13t9-11l358-281v-55q0-12 9-21t21-9q34 0 58-24T560-661q0-33-24-56T480-740q-24 0-44 13t-30 35Z"/></symbol>
+<symbol id="ko-livre" viewBox="0 -960 960 960"><path d="M248-300q54 0 104 13Q403-275 452-250v-427q-45-30-98-47Q302-740 248-740q-38 0-75 10T100-707v434q31-14 71-21T248-300Zm264 50q50-25 98-38T712-300q38 0 79 6t70 16v-429q-34-17-72-25-38-8-76-8-54 0-105 17T512-677v427Zm-45 78Q461-174 456-178q-47-29-100-45-53-16-108-16-37 0-72 9T106-208q-23 11-45-3Q40-225 40-251v-463q0-15 7-28T68-761q42-20 87-30 45-10 93-10 63 0 123 17T482-731q51-35 110-52T712-800q47 0 92 10Q849-781 891-761q14 7 22 20T920-714v463q0 28-23 42Q875-194 853-208q-34-14-69-23Q749-239 712-239q-54 0-106 16Q554-207 508-178q-5 4-12 6T482-171q-8 0-15-2ZM276-489Zm284-119q0-6 4-11 4-6 9-8 30-11 61-17 31-6 66-6 22 0 43 3T784-640q6 2 11 7 5 5 5 12 0 11-8 17-8 6-19 3-17-5-35-8Q720-610 700-610q-29 0-56 6T591-588q-14 5-23-1T560-608Zm0 220q0-6 4-12 4-6 9-8 30-11 61-17 31-6 66-6 22 0 43 3T784-420q6 2 11 7 5 5 5 12 0 11-8 17-8 6-19 3-17-5-35-8Q720-390 700-390q-29 0-56 5t-53 16q-14 5-23 0t-9-19Zm0-110q0-6 4-11 4-6 9-8 30-11 61-17 31-6 66-6 22 0 43 3T784-530q6 2 11 7 5 5 5 12 0 11-8 17-8 6-19 3-17-5-35-8Q720-500 700-500q-29 0-56 6T591-478q-14 5-23-1T560-498Z"/></symbol>
+<symbol id="ko-favori" viewBox="0 -960 960 960"><path d="m323-245 157-94 157 95-42-178 138-120-182-16-71-168-71 167-182 16 138 120-42 178Zm157-24L294-157q-8 5-17 5t-16-6q-7-5-11-13t-2-18l49-212-164-143q-8-7-10-16t1-17q2-8 9-14t17-7l217-19 84-200q4-9 12-14t16-5q8 0 16 5t12 14l84 200 217 19q10 1 17 7t9 14q2 8 1 17T826-544L662-401l49 212q2 10-2 18T699-158q-7 5-16 6t-17-5L480-269Zm0-206Z"/></symbol>
+<symbol id="ko-coeur" viewBox="0 -960 960 960"><path d="M458-144Q447-148 439-156l-53-49Q262-320 171-425T80-643q0-90 61-151Q201-854 290-854q51 0 101 25t89 81q44-56 91-81t99-25q89 0 150 60Q880-733 880-643q0 114-91 219T574-205l-53 49q-8 8-19 12Q491-140 480-140q-11 0-22-4ZM454-683q-27-49-71-80t-93-31q-66 0-108 43t-42 109q0 58 39 121 39 64 93 124Q326-338 384-287q58 52 96 87 38-34 96-86t112-113q54-61 93-124T820-643q0-66-43-109T670-794q-50 0-94 31T504-683q-5 8-11 12t-14 4q-8 0-15-4T454-683Zm26 186Z"/></symbol>
+<symbol id="ko-physique" viewBox="0 -960 960 960"><path d="m289-572 167-267q5-7 11-11t14-4q8 0 14 4t11 11l167 267q5 8 5 16t-5 15q-4 7-11 11t-15 4H315q-9 0-15-4T289-541q-4-7-5-15t5-16ZM706-80q-74 0-124-50t-50-124q0-74 50-124t124-50q74 0 124 50t50 124q0 74-50 124T706-80Zm-586-55v-244q0-13 9-21Q137-409 150-409h244q13 0 21 9Q424-392 424-379v244q0 13-9 21Q407-105 394-105H150q-13 0-21-9Q120-122 120-135Zm586-5Q754-140 787-173q33-33 33-81Q820-302 787-335q-33-33-81-33Q658-368 625-335q-33 33-33 81Q592-206 625-173q33 33 81 33ZM180-165h184v-184H180v184Zm189-421h224L481-767 369-586Zm112 0ZM364-349Zm342 95Z"/></symbol>
+<symbol id="ko-doc" viewBox="0 -960 960 960"><path d="M349-250h262q13 0 21-9 9-9 9-22 0-13-9-21-9-9-21-9H349q-13 0-21 9-9 9-9 22 0 13 9 21 9 9 21 9Zm0-170h262q13 0 21-9 9-9 9-22 0-13-9-21-9-9-21-9H349q-13 0-21 9-9 9-9 22 0 13 9 21 9 9 21 9ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12 0 24 5T599-862l183 183q8 8 13 19 5 11 5 24v496q0 24-18 42t-42 18H220Zm331-584v-156H220v680h520v-494H581q-13 0-21-9Q551-651 551-664ZM220-820v186-186 680-680Z"/></symbol>
+<symbol id="ko-photo" viewBox="0 -960 960 960"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0 0v-600 600Zm86-97h429q9 0 13-8t-1-16L590-457q-5-6-12-6t-12 6L446-302l-81-111q-5-6-12-6t-12 6l-86 112q-6 8-2 16t13 8Z"/></symbol>
+<symbol id="ko-mic" viewBox="0 -960 960 960"><path d="M408-454q-29-31-29-75v-251q0-42 29-71Q438-880 480-880t72 29Q581-822 581-780v251q0 44-29 75Q523-423 480-423t-72-31ZM480-651Zm-30 501v-106q-96-11-167-78T202-498q-2-13 7-22 9-9 22-9 13 0 21 9t11 22q12 81 75 133Q399-314 480-314q81 0 144-52T698-498q2-13 11-22 9-9 22-9 13 0 21 9 9 9 7 22-11 97-81 164t-167 78v106q0 13-9 21-9 9-22 9-13 0-21-9-9-9-9-21Zm60-347Q521-510 521-529v-251q0-17-12-29T480-820q-17 0-29 12T439-780v251q0 19 12 33T480-483q18 0 30-14Z"/></symbol>
+<symbol id="ko-lock" viewBox="0 -960 960 960"><path d="M220-80q-25 0-42-18Q160-115 160-140v-434q0-25 18-42Q195-634 220-634h70v-96q0-79 56-134Q401-920 480-920q79 0 134 56Q670-809 670-730v96h70q25 0 42 18Q800-599 800-574v434q0 25-18 42Q765-80 740-80H220Zm0-60h520v-434H220v434Zm315-162Q557-324 557-355q0-30-23-55t-55-25q-32 0-54 25t-23 55q0 31 23 53t55 22q32 0 54-22ZM350-634h260v-96q0-54-38-92-38-38-92-38T388-822q-38 38-38 92v96ZM220-140v-434 434Z"/></symbol>
+<symbol id="ko-loan" viewBox="0 -960 960 960"><path d="M475-140q5 0 12-3T497-149l337-338q13-13 20-30T860-550q0-17-7-34T834-614L654-794q-13-13-30-20t-34-7q-17 0-34 7T527-794l-18 18 81 82q13 14 23 33t10 41q0 38-30 67T526-525q-25 0-42-8T454-554l-73-73-181 181q-5 5-7 11t-2 12q0 13 9 22T221-394q6 0 12-3t10-7l117-117q9-9 21-9t21 9q9 9 9 21t-9 21L285-363q-5 5-7 11t-2 12q0 12 9 21t21 9q6 0 12-3t10-7l117-117q9-9 21-9t21 9q9 9 9 21t-9 21L370-278q-4 4-7 11T361-255q0 12 9 21t21 9q6 0 11-2t10-7l117-117q9-9 21-9t21 9q9 9 9 21t-9 21L454-192q-5 5-7 11t-2 11q0 14 8 22t22 8Zm0 60q-33 0-59-25T385-165q-34-5-57-28t-28-57q-34-5-57-29T216-335q-37-5-61-30t-24-60q0-17 7-34t20-30l182-182q17-17 42-17t42 17l68 68q8 8 18 13T527-586q13 0 25-12T563-622q0-6-4-14T548-651L405-794q-13-13-30-20t-34-7q-17 0-34 7T278-794L126-642q-20 20-25 49T108-539q5 11 0 23T92-500q-11 5-23 0t-17-16q-17-45-10-90T84-685l151-151q22-22 50-33t57-11q29 0 57 11T448-836l18 18 18-18q22-22 50-33t57-11q29 0 57 11T697-836l179 179q22 22 33 50t11 57q0 29-11 57T876-444L539-107q-13 13-30 20T475-80Zm-97-546Z"/></symbol>
+<symbol id="ko-pin" viewBox="0 -960 960 960"><path d="M480-159q133-121 197-220T740-552q0-118-76-193T480-820q-109 0-185 75T220-552q0 75 65 174T480-159Zm-22 56Q448-107 440-115q-42-38-91-88T258-309q-42-57-70-119t-28-124q0-150 97-239T480-880q127 0 224 89T800-552q0 62-28 124t-70 119q-42 57-91 107T520-115q-8 8-19 12T480-100q-11 0-22-4ZM480-560Zm50 50Q550-531 550-560t-21-50Q509-630 480-630t-50 21Q410-589 410-560t21 50Q451-490 480-490t50-21Z"/></symbol>
+<symbol id="ko-tag" viewBox="0 -960 960 960"><path d="M863-404 557-97q-9 9-20 13T514-80Q503-80 492-85T472-97L98-472q-8-8-13-19-5-11-5-23v-306q0-25 18-42Q115-880 140-880h307q12 0 23 5Q482-870 490-862l373 373q9 9 14 20 4 11 4 23t-5 23Q872-412 863-404ZM516-138l306-307-375-375H140v304l376 378ZM245-664q21 0 37-16T297-716q0-21-16-37T245-768q-21 0-37 16T193-716q0 21 16 37T245-664Zm236 185Z"/></symbol>
+<symbol id="kd-maison" viewBox="0 0 256 256"><path d="M216 116.7V216H152V152H104v64H40V116.7l82.3-82.3a8 8 0 0 1 11.3 0Z" style="opacity:var(--duo,.2)"/><path d="M240 208H224V136l2.3 2.3A8 8 0 0 0 237.7 127L139.3 28.7a16 16 0 0 0-22.6 0L18.3 127a8 8 0 0 0 11.3 11.3L32 136v72H16a8 8 0 0 0 0 16H240a8 8 0 0 0 0-16ZM48 120l80-80 80 80v88H160V152a8 8 0 0 0-8-8H104a8 8 0 0 0-8 8v56H48Zm96 88H112V160h32Z"/></symbol>
+<symbol id="kd-salon" viewBox="0 0 256 256"><path d="M240 120v48a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8V120a8 8 0 0 1 8-8V72a8 8 0 0 1 8-8H224a8 8 0 0 1 8 8v40A8 8 0 0 1 240 120Z" style="opacity:var(--duo,.2)"/><path d="M240 106.2V72a16 16 0 0 0-16-16H32A16 16 0 0 0 16 72v34.2A16 16 0 0 0 8 120v48a16 16 0 0 0 16 16h8v16a8 8 0 0 0 16 0V184H208v16a8 8 0 0 0 16 0V184h8a16 16 0 0 0 16-16V120A16 16 0 0 0 240 106.2ZM224 104h-8a16 16 0 0 0-16 16v16H136V72h88ZM120 72v64H56V120a16 16 0 0 0-16-16H32V72Zm112 96H24V120H40v24a8 8 0 0 0 8 8H208a8 8 0 0 0 8-8V120h16Z"/></symbol>
+<symbol id="kd-cuisine" viewBox="0 0 256 256"><path d="M216 80V184a24 24 0 0 1-24 24H64a24 24 0 0 1-24-24V80Z" style="opacity:var(--duo,.2)"/><path d="M88 48V16a8 8 0 0 1 16 0V48a8 8 0 0 1-16 0Zm40 8a8 8 0 0 0 8-8V16a8 8 0 0 0-16 0V48A8 8 0 0 0 128 56Zm32 0a8 8 0 0 0 8-8V16a8 8 0 0 0-16 0V48A8 8 0 0 0 160 56Zm92.8 46.4L224 124v60a32 32 0 0 1-32 32H64a32 32 0 0 1-32-32V124L3.2 102.4a8 8 0 0 1 9.6-12.8L32 104V80a8 8 0 0 1 8-8H216a8 8 0 0 1 8 8v24l19.2-14.4a8 8 0 0 1 9.6 12.8ZM208 88H48v96a16 16 0 0 0 16 16H192a16 16 0 0 0 16-16Z"/></symbol>
+<symbol id="kd-chambre" viewBox="0 0 256 256"><path d="M248 112v56H112V80H216A32 32 0 0 1 248 112Z" style="opacity:var(--duo,.2)"/><path d="M216 72H32V48a8 8 0 0 0-16 0V208a8 8 0 0 0 16 0V176H240v32a8 8 0 0 0 16 0V112A40 40 0 0 0 216 72ZM32 88h72v72H32Zm88 72V88h96a24 24 0 0 1 24 24v48Z"/></symbol>
+<symbol id="kd-sdb" viewBox="0 0 256 256"><path d="M240 104v40a48 48 0 0 1-48 48H64a48 48 0 0 1-48-48V104H136v40h64V104Z" style="opacity:var(--duo,.2)"/><path d="M240 96H208a8 8 0 0 0-8-8H136a8 8 0 0 0-8 8H64V52A12 12 0 0 1 76 40a12.4 12.4 0 0 1 12.2 9.6 8 8 0 0 0 15.7-3.2A28.3 28.3 0 0 0 76 24 28 28 0 0 0 48 52V96H16a8 8 0 0 0-8 8v40a56.1 56.1 0 0 0 56 56v16a8 8 0 0 0 16 0V200h96v16a8 8 0 0 0 16 0V200a56.1 56.1 0 0 0 56-56V104A8 8 0 0 0 240 96Zm-48 8v32H144V104Zm40 40a40 40 0 0 1-40 40H64a40 40 0 0 1-40-40V112H128v32a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8V112h24Z"/></symbol>
+<symbol id="kd-garage" viewBox="0 0 256 256"><path d="M184 136v64H72V136Z" style="opacity:var(--duo,.2)"/><path d="M240 192h-8V98.7a16 16 0 0 0-7.1-13.3l-88-58.7a16 16 0 0 0-17.8 0l-88 58.7A16 16 0 0 0 24 98.7V192H16a8 8 0 0 0 0 16H240a8 8 0 0 0 0-16ZM40 98.7 128 40l88 58.7V192H192V136a8 8 0 0 0-8-8H72a8 8 0 0 0-8 8v56H40ZM176 144v16H136V144Zm-56 16H80V144h40ZM80 176h40v16H80Zm56 0h40v16H136Z"/></symbol>
+<symbol id="kd-jardin" viewBox="0 0 256 256"><path d="M138.5 149.5C106.6 96.3 149.2 43 239.6 48.4 245 138.8 191.8 181.4 138.5 149.5ZM16.3 88.3c-3.8 64.6 34.2 95 72.2 72.2C111.3 122.5 80.9 84.5 16.3 88.3Z" style="opacity:var(--duo,.2)"/><path d="M247.6 47.9a8 8 0 0 0-7.5-7.5c-51.8-3-93.3 12.7-111.2 42.2-11.8 19.5-11.8 43.2-.2 65.7a71.4 71.4 0 0 0-14.2 26.9L98.3 159c7.8-16.3 7.5-33.4-1-47.5C84.1 89.7 53.6 78 15.8 80.3a8 8 0 0 0-7.5 7.5c-2.2 37.8 9.5 68.3 31.3 81.5A45.8 45.8 0 0 0 63.4 176 54.6 54.6 0 0 0 87 170.3l25 25V224a8 8 0 0 0 16 0V194.5a55.6 55.6 0 0 1 12.3-35 73.9 73.9 0 0 0 33.3 8.4 60.9 60.9 0 0 0 31.8-8.9C234.9 141.2 250.7 99.7 247.6 47.9ZM86.1 146.7l-24.4-24.4a8 8 0 0 0-11.3 11.3l24.4 24.4c-9.6 3.2-18.9 2.4-26.9-2.5C32.5 146.3 23.8 124.3 24 96c28.3-.3 50.3 8.5 59.6 23.8C88.5 127.8 89.2 137.1 86.1 146.7Zm111.1-1.4c-13.4 8.1-29.1 8.7-45.1 2l53.7-53.7a8 8 0 0 0-11.3-11.3L140.7 136c-6.8-16-6.2-31.8 2-45.1 13.9-23 47-35.8 89.3-34.8C232.9 98.3 220.1 131.4 197.1 145.4Z"/></symbol>
+<symbol id="kd-porte" viewBox="0 0 256 256"><path d="M200 40V224H56V40a8 8 0 0 1 8-8H192A8 8 0 0 1 200 40Z" style="opacity:var(--duo,.2)"/><path d="M232 216H208V40a16 16 0 0 0-16-16H64A16 16 0 0 0 48 40V216H24a8 8 0 0 0 0 16H232a8 8 0 0 0 0-16ZM64 40H192V216H64Zm104 92a12 12 0 1 1-12-12A12 12 0 0 1 168 132Z"/></symbol>
+<symbol id="kd-armoire" viewBox="0 0 256 256"><path d="M216 96v96a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8V96Z" style="opacity:var(--duo,.2)"/><path d="M224 48H32A16 16 0 0 0 16 64V88a16 16 0 0 0 16 16v88a16 16 0 0 0 16 16H208a16 16 0 0 0 16-16V104a16 16 0 0 0 16-16V64A16 16 0 0 0 224 48ZM208 192H48V104H208ZM224 88H32V64H224V88ZM96 136a8 8 0 0 1 8-8h48a8 8 0 0 1 0 16H104A8 8 0 0 1 96 136Z"/></symbol>
+<symbol id="kd-tiroir" viewBox="0 0 256 256"><path d="M216 48V160H179.3a8 8 0 0 0-5.7 2.3l-19.3 19.3a8 8 0 0 1-5.7 2.3H107.3a8 8 0 0 1-5.7-2.3L82.3 162.3A8 8 0 0 0 76.7 160H40V48a8 8 0 0 1 8-8H208A8 8 0 0 1 216 48Z" style="opacity:var(--duo,.2)"/><path d="M208 32H48A16 16 0 0 0 32 48V208a16 16 0 0 0 16 16H208a16 16 0 0 0 16-16V48A16 16 0 0 0 208 32Zm0 16V152h-28.7A15.9 15.9 0 0 0 168 156.7L148.7 176H107.3L88 156.7A15.9 15.9 0 0 0 76.7 152H48V48Zm0 160H48V168H76.7L96 187.3A15.9 15.9 0 0 0 107.3 192h41.4A15.9 15.9 0 0 0 160 187.3L179.3 168H208v40Z"/></symbol>
+<symbol id="kd-etagere" viewBox="0 0 256 256"><path d="M48 72h64V184H48ZM190.6 38.4a8 8 0 0 0-9.5-6.2l-46.8 10a8.1 8.1 0 0 0-6.2 9.6L139.8 107l62.5-13.4Z" style="opacity:var(--duo,.2)"/><path d="M231.7 194.6 198.5 36.8a16 16 0 0 0-19-12.4L132.7 34.4a16.1 16.1 0 0 0-12.3 19l33.2 157.8A16 16 0 0 0 169.2 224a16.3 16.3 0 0 0 3.4-.4l46.8-10.1A16.1 16.1 0 0 0 231.7 194.6ZM136 50.1c0-.1 0-.1 0-.1l46.8-10 3.3 15.9L139.3 66Zm6.6 31.5 46.8-10.1 3.3 15.9L146 97.5Zm6.6 31.6 46.8-10.1 13.3 63.2-46.8 10.1ZM216 197.9l-46.8 10-3.3-15.9L212.7 182 216 197.8C216 197.9 216 197.9 216 197.9ZM104 32H56A16 16 0 0 0 40 48V208a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16V48A16 16 0 0 0 104 32ZM56 48h48V64H56Zm0 32h48v96H56Zm48 128H56V192h48v16Z"/></symbol>
+<symbol id="kd-carton" viewBox="0 0 256 256"><path d="M128 129.1V232a8 8 0 0 1-3.8-1l-88-48.2a8 8 0 0 1-4.2-7V80.2a8 8 0 0 1 .7-3.3Z" style="opacity:var(--duo,.2)"/><path d="M223.7 66.2 135.7 18a15.9 15.9 0 0 0-15.4 0l-88 48.2a16 16 0 0 0-8.3 14v95.6a16 16 0 0 0 8.3 14l88 48.2a15.9 15.9 0 0 0 15.4 0l88-48.2a16 16 0 0 0 8.3-14V80.2A16 16 0 0 0 223.7 66.2ZM128 32l80.3 44-29.8 16.3-80.3-44ZM128 120 47.7 76l33.9-18.6 80.3 44ZM40 90l80 43.8v85.8L40 175.8Zm176 85.8h0l-80 43.8V133.8l32-17.5V152a8 8 0 0 0 16 0V107.5L216 90v85.8Z"/></symbol>
+<symbol id="kd-outil" viewBox="0 0 256 256"><path d="M224 96a64 64 0 0 1-94.9 56L73 217A24 24 0 0 1 39 183L104 126.9a64 64 0 0 1 80-90.3L144 80l5.7 26.3L176 112l43.4-40A63.8 63.8 0 0 1 224 96Z" style="opacity:var(--duo,.2)"/><path d="M226.8 69a8 8 0 0 0-12.8-2.9l-40.3 37.2-17.2-3.7-3.7-17.2 37.2-40.3A8 8 0 0 0 187 29.2 72 72 0 0 0 88 96 72.3 72.3 0 0 0 94 124.9L33.8 177c-.1.1-.3.3-.4.4a32 32 0 0 0 45.3 45.3c.1-.1.3-.3.4-.4L131.1 162A72 72 0 0 0 232 96 71.6 71.6 0 0 0 226.8 69ZM160 152a56.1 56.1 0 0 1-27.1-7 8 8 0 0 0-9.9 1.8L67.1 211.5a16 16 0 0 1-22.6-22.6L109.2 133a8 8 0 0 0 1.8-9.9 56 56 0 0 1 58.4-82.3l-31.2 33.8a8 8 0 0 0-1.9 7.1L141.8 108a8 8 0 0 0 6.1 6.1l26.4 5.7a8 8 0 0 0 7.1-1.9l33.8-31.2A56.1 56.1 0 0 1 160 152Z"/></symbol>
+<symbol id="kd-bricolage" viewBox="0 0 256 256"><path d="M245.7 129 217 157.7a8 8 0 0 1-11.3 0L168.1 120l-28 28-32-32 28-28L80 31.8a87.8 87.8 0 0 1 98.3 18l67.3 67.9A8 8 0 0 1 245.7 129Z" style="opacity:var(--duo,.2)"/><path d="M251.3 112 183.9 44.1a96.1 96.1 0 0 0-135.8 0l-.1.1L34.3 58.4A8 8 0 0 0 45.7 69.5L59.5 55.4a79.9 79.9 0 0 1 18.7-13.9L124.7 88l-96 96a16 16 0 0 0 0 22.6l20.7 20.7a16 16 0 0 0 22.6 0l96-96 14.3 14.3h0L200 163.3a16 16 0 0 0 22.6 0l28.7-28.7A16 16 0 0 0 251.3 112ZM60.7 216 40 195.3l68-68L128.7 148ZM162.3 114.3 140 136.7 119.3 116l22.4-22.4a8 8 0 0 0 0-11.3L94.3 35a80 80 0 0 1 78.2 20.4l44.2 44.5L188 128.7l-14.3-14.3A8 8 0 0 0 162.3 114.3Zm49 37.7-12-12L228 111.3l12 12Z"/></symbol>
+<symbol id="kd-caisse" viewBox="0 0 256 256"><path d="M232 120v72a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V120Z" style="opacity:var(--duo,.2)"/><path d="M224 64H176V56a24 24 0 0 0-24-24H104A24 24 0 0 0 80 56v8H32A16 16 0 0 0 16 80V192a16 16 0 0 0 16 16H224a16 16 0 0 0 16-16V80A16 16 0 0 0 224 64ZM96 56a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8v8H96ZM32 80H224v32H192v-8a8 8 0 0 0-16 0v8H80v-8a8 8 0 0 0-16 0v8H32ZM224 192H32V128H64v8a8 8 0 0 0 16 0v-8h96v8a8 8 0 0 0 16 0v-8h32v64Z"/></symbol>
+<symbol id="kd-elec" viewBox="0 0 256 256"><path d="M212 132l-58.6 58.6a32 32 0 0 1-45.3 0L65.4 147.9a32 32 0 0 1 0-45.3L124 44Z" style="opacity:var(--duo,.2)"/><path d="M237.7 66.3a8 8 0 0 0-11.3 0L192 100.7 155.3 64l34.4-34.3a8 8 0 1 0-11.3-11.3L144 52.7 117.7 26.3a8 8 0 0 0-11.3 11.3L112.7 44l-53 53a40 40 0 0 0 0 56.6l15.7 15.7L26.3 218.3a8 8 0 0 0 11.3 11.3l49.1-49.1 15.7 15.7a40 40 0 0 0 56.6 0l53-53 6.3 6.3a8 8 0 0 0 11.3-11.3L203.3 112l34.4-34.3A8 8 0 0 0 237.7 66.3ZM147.7 185a24 24 0 0 1-34 0L71 142.2a24 24 0 0 1 0-34l53-53L200.7 132Z"/></symbol>
+<symbol id="kd-idee" viewBox="0 0 256 256"><path d="M208 104a79.9 79.9 0 0 1-30.6 62.9A24.3 24.3 0 0 0 168 186v6a8 8 0 0 1-8 8H96a8 8 0 0 1-8-8v-6a24.1 24.1 0 0 0-9.3-19A79.9 79.9 0 0 1 48 104.5C47.8 61.1 82.7 25 126.1 24A80 80 0 0 1 208 104Z" style="opacity:var(--duo,.2)"/><path d="M176 232a8 8 0 0 1-8 8H88a8 8 0 0 1 0-16h80A8 8 0 0 1 176 232Zm40-128a87.5 87.5 0 0 1-33.6 69.2A16.2 16.2 0 0 0 176 186v6a16 16 0 0 1-16 16H96a16 16 0 0 1-16-16v-6a16 16 0 0 0-6.2-12.7A87.6 87.6 0 0 1 40 104.5C39.7 56.8 78.3 17.1 125.9 16A88 88 0 0 1 216 104Zm-16 0a72 72 0 0 0-73.7-72c-39 .9-70.5 33.4-70.3 72.4a71.7 71.7 0 0 0 27.6 56.3A32 32 0 0 1 96 186v6h64v-6a32.1 32.1 0 0 1 12.5-25.4A71.7 71.7 0 0 0 200 104Zm-16.1-9.3a57.6 57.6 0 0 0-46.6-46.5 8 8 0 0 0-2.7 15.8c16.6 2.8 30.6 16.9 33.4 33.5A8 8 0 0 0 176 104a9 9 0 0 0 1.4-.1A8 8 0 0 0 183.9 94.7Z"/></symbol>
+<symbol id="kd-facture" viewBox="0 0 256 256"><path d="M224 56V208l-32-16-32 16-32-16L96 208 64 192 32 208V56a8 8 0 0 1 8-8H216A8 8 0 0 1 224 56Z" style="opacity:var(--duo,.2)"/><path d="M72 104a8 8 0 0 1 8-8h96a8 8 0 0 1 0 16H80A8 8 0 0 1 72 104Zm8 40h96a8 8 0 0 0 0-16H80a8 8 0 0 0 0 16ZM232 56V208a8 8 0 0 1-11.6 7.2L192 200.9l-28.4 14.2a8 8 0 0 1-7.2 0L128 200.9 99.6 215.2a8 8 0 0 1-7.2 0L64 200.9 35.6 215.2A8 8 0 0 1 24 208V56A16 16 0 0 1 40 40H216A16 16 0 0 1 232 56Zm-16 0H40V195.1l20.4-10.2a8 8 0 0 1 7.2 0L96 199.1l28.4-14.2a8 8 0 0 1 7.2 0L160 199.1l28.4-14.2a8 8 0 0 1 7.2 0L216 195.1Z"/></symbol>
+<symbol id="kd-papier" viewBox="0 0 256 256"><path d="M208 88H152V32Z" style="opacity:var(--duo,.2)"/><path d="M213.7 82.3l-56-56A8 8 0 0 0 152 24H56A16 16 0 0 0 40 40V216a16 16 0 0 0 16 16H200a16 16 0 0 0 16-16V88A8 8 0 0 0 213.7 82.3ZM160 51.3 188.7 80H160ZM200 216H56V40h88V88a8 8 0 0 0 8 8h48V216Zm-32-80a8 8 0 0 1-8 8H96a8 8 0 0 1 0-16h64A8 8 0 0 1 168 136Zm0 32a8 8 0 0 1-8 8H96a8 8 0 0 1 0-16h64A8 8 0 0 1 168 168Z"/></symbol>
+<symbol id="kd-contrat" viewBox="0 0 256 256"><path d="M67.4 142.6C35.7 129.5 45.4 32.1 78 32 111.8 32 92 90.3 67.4 142.6Z" style="opacity:var(--duo,.2)"/><path d="M232 168H63.9c2.7-5.2 5.3-10.6 8-16.1 14.9 1.6 32.6-8.8 52.7-31.1 5 13.5 14.4 30.9 30.6 31.3 9.1.2 18.1-5.2 27.4-16.4C189.3 143.8 203.3 152 232 152a8 8 0 0 0 0-16c-30.4 0-39.4-10.4-40-16.1a7.7 7.7 0 0 0-5.5-7.8 8.1 8.1 0 0 0-9.3 3.5C165.2 134.2 158 136.1 155.4 136c-8.3-.2-16.7-19.5-19.5-33.4a8 8 0 0 0-14.1-3.4C101.5 124.5 88 133.1 79.6 135.3 88.1 116.4 94.4 99.8 98.5 85.9c6.8-23.4 7.3-39.8 1.5-50.1-3-5.4-9.3-11.8-22.1-11.8C61.9 24 49.2 39.2 43.1 65.7c-3.6 15.7-4.2 33.2-1.6 48s7.9 25.6 15.6 31.9c-3.7 7.7-7.5 15.3-11.2 22.4H24a8 8 0 0 0 0 16H37.4c-11.3 21-20.1 35.6-20.3 35.9a8 8 0 1 0 13.7 8.2c.1-.3 11.3-18.8 24.7-44.1H232a8 8 0 0 0 0-16ZM58.7 69.2C62.7 51.7 70.4 40 77.9 40c5.3 0 7.1 1.9 8.1 3.7 3 5.3 6.5 24.2-21.7 86.4C56.1 118.8 53.3 93 58.7 69.2Z"/></symbol>
+<symbol id="kd-dossier" viewBox="0 0 256 256"><path d="M128 80H32V56a8 8 0 0 1 8-8H92.7a8 8 0 0 1 5.7 2.3Z" style="opacity:var(--duo,.2)"/><path d="M216 72H131.3L104 44.7A15.9 15.9 0 0 0 92.7 40H40A16 16 0 0 0 24 56V200.6A15.4 15.4 0 0 0 39.4 216H216.9A15.1 15.1 0 0 0 232 200.9V88A16 16 0 0 0 216 72ZM92.7 56l16 16H40V56ZM216 200H40V88H216Z"/></symbol>
+<symbol id="kd-classeur" viewBox="0 0 256 256"><path d="M232 80v88.9a7.1 7.1 0 0 1-7.1 7.1H200V112a8 8 0 0 0-8-8H120L90.1 81.6a8 8 0 0 0-4.8-1.6H64V56a8 8 0 0 1 8-8h45.3a8 8 0 0 1 4.8 1.6L152 72h72A8 8 0 0 1 232 80Z" style="opacity:var(--duo,.2)"/><path d="M224 64H154.7L126.9 43.2a16.1 16.1 0 0 0-9.6-3.2H72A16 16 0 0 0 56 56V72H40A16 16 0 0 0 24 88V200a16 16 0 0 0 16 16H192.9A15.1 15.1 0 0 0 208 200.9V184h16.9A15.1 15.1 0 0 0 240 168.9V80A16 16 0 0 0 224 64ZM192 200H40V88H85.3l29.9 22.4A8 8 0 0 0 120 112h72Zm32-32H208V112a16 16 0 0 0-16-16H122.7L94.9 75.2a16.1 16.1 0 0 0-9.6-3.2H72V56h45.3L147.2 78.4A8 8 0 0 0 152 80h72Z"/></symbol>
+<symbol id="kd-banque" viewBox="0 0 256 256"><path d="M232 96H24L128 32Z" style="opacity:var(--duo,.2)"/><path d="M24 104H48v64H32a8 8 0 0 0 0 16H224a8 8 0 0 0 0-16H208V104h24a8 8 0 0 0 4.2-14.8l-104-64a8 8 0 0 0-8.4 0l-104 64A8 8 0 0 0 24 104Zm40 0H96v64H64Zm80 0v64H112V104Zm48 64H160V104h32ZM128 41.4 203.7 88H52.3ZM248 208a8 8 0 0 1-8 8H16a8 8 0 0 1 0-16H240A8 8 0 0 1 248 208Z"/></symbol>
+<symbol id="kd-assurance" viewBox="0 0 256 256"><path d="M216 56v56c0 96-88 120-88 120S40 208 40 112V56a8 8 0 0 1 8-8H208A8 8 0 0 1 216 56Z" style="opacity:var(--duo,.2)"/><path d="M208 40H48A16 16 0 0 0 32 56v56c0 52.7 25.5 84.7 46.9 102.2 23.1 18.9 46 25.3 47 25.5a8 8 0 0 0 4.2 0c1-.3 23.9-6.7 47-25.5C198.5 196.7 224 164.7 224 112V56A16 16 0 0 0 208 40Zm0 72c0 37.1-13.7 67.2-40.6 89.4A129.3 129.3 0 0 1 128 223.6a128.3 128.3 0 0 1-38.9-21.8C61.8 179.5 48 149.3 48 112l0-56 160 0ZM82.3 141.7a8 8 0 0 1 11.3-11.3L112 148.7l50.3-50.4a8 8 0 0 1 11.3 11.3l-56 56a8 8 0 0 1-11.3 0Z"/></symbol>
+<symbol id="kd-cle" viewBox="0 0 256 256"><path d="M232 98.4C230.7 136.9 198.7 168 160.1 168a71.7 71.7 0 0 1-26.9-5.2h0L120 176H96v24H72v24H40a8 8 0 0 1-8-8V187.3a8 8 0 0 1 2.3-5.7l58.8-58.8h0A71.7 71.7 0 0 1 88 95.9c0-38.6 31.1-70.6 69.6-71.9A72 72 0 0 1 232 98.4Z" style="opacity:var(--duo,.2)"/><path d="M216.6 39.4A80 80 0 0 0 83.9 120.8L28.7 176A15.9 15.9 0 0 0 24 187.3V216a16 16 0 0 0 16 16H72a8 8 0 0 0 8-8V208H96a8 8 0 0 0 8-8V184h16a8 8 0 0 0 5.7-2.3l9.6-9.6A79.7 79.7 0 0 0 160 176h.1A80 80 0 0 0 216.6 39.4ZM224 98.1c-1.1 34.1-29.8 61.9-63.9 61.9H160a63.7 63.7 0 0 1-23.6-4.5 8 8 0 0 0-8.8 1.7L116.7 168H96a8 8 0 0 0-8 8v16H72a8 8 0 0 0-8 8v16H40V187.3l58.8-58.8a8 8 0 0 0 1.7-8.8A63.7 63.7 0 0 1 96 95.9c0-34.1 27.8-62.8 61.9-63.9A64 64 0 0 1 224 98.1ZM192 76a12 12 0 1 1-12-12A12 12 0 0 1 192 76Z"/></symbol>
+<symbol id="kd-abonnement" viewBox="0 0 256 256"><path d="M224 64v64a64 64 0 0 1-64 64H32V128A64 64 0 0 1 96 64Z" style="opacity:var(--duo,.2)"/><path d="M24 128A72.1 72.1 0 0 1 96 56H204.7L194.3 45.7a8 8 0 0 1 11.3-11.3l24 24a8 8 0 0 1 0 11.3l-24 24a8 8 0 0 1-11.3-11.3L204.7 72H96a56.1 56.1 0 0 0-56 56 8 8 0 0 1-16 0Zm200-8a8 8 0 0 0-8 8 56.1 56.1 0 0 1-56 56H51.3l10.3-10.3a8 8 0 0 0-11.3-11.3l-24 24a8 8 0 0 0 0 11.3l24 24a8 8 0 0 0 11.3-11.3L51.3 200H160a72.1 72.1 0 0 0 72-72A8 8 0 0 0 224 120Z"/></symbol>
+<symbol id="kd-immateriel" viewBox="0 0 256 256"><path d="M216 83.3V208a8 8 0 0 1-8 8H176V152a8 8 0 0 0-8-8H88a8 8 0 0 0-8 8v64H48a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8H172.7a8 8 0 0 1 5.7 2.3l35.3 35.3A8 8 0 0 1 216 83.3Z" style="opacity:var(--duo,.2)"/><path d="M219.3 72 184 36.7A15.9 15.9 0 0 0 172.7 32H48A16 16 0 0 0 32 48V208a16 16 0 0 0 16 16H208a16 16 0 0 0 16-16V83.3A15.9 15.9 0 0 0 219.3 72ZM168 208H88V152h80Zm40 0H184V152a16 16 0 0 0-16-16H88a16 16 0 0 0-16 16v56H48V48H172.7L208 83.3ZM160 72a8 8 0 0 1-8 8H96a8 8 0 0 1 0-16h56A8 8 0 0 1 160 72Z"/></symbol>
+<symbol id="kd-ordinateur" viewBox="0 0 256 256"><path d="M216 72V176H40V72A16 16 0 0 1 56 56H200A16 16 0 0 1 216 72Z" style="opacity:var(--duo,.2)"/><path d="M232 168h-8V72a24 24 0 0 0-24-24H56A24 24 0 0 0 32 72v96H24a8 8 0 0 0-8 8v16a24 24 0 0 0 24 24H216a24 24 0 0 0 24-24V176A8 8 0 0 0 232 168ZM48 72a8 8 0 0 1 8-8H200a8 8 0 0 1 8 8v96H48ZM224 192a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8v-8H224ZM152 88a8 8 0 0 1-8 8H112a8 8 0 0 1 0-16h32A8 8 0 0 1 152 88Z"/></symbol>
+<symbol id="kd-smartphone" viewBox="0 0 256 256"><path d="M192 56V200H64V56Z" style="opacity:var(--duo,.2)"/><path d="M176 16H80A24 24 0 0 0 56 40V216a24 24 0 0 0 24 24h96a24 24 0 0 0 24-24V40A24 24 0 0 0 176 16ZM72 64H184V192H72Zm8-32h96a8 8 0 0 1 8 8v8H72V40A8 8 0 0 1 80 32Zm96 192H80a8 8 0 0 1-8-8v-8H184v8A8 8 0 0 1 176 224Z"/></symbol>
+<symbol id="kd-disque" viewBox="0 0 256 256"><path d="M216 152v48a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8V152a8 8 0 0 1 8-8H208A8 8 0 0 1 216 152ZM208 48H48a8 8 0 0 0-8 8v48a8 8 0 0 0 8 8H208a8 8 0 0 0 8-8V56A8 8 0 0 0 208 48Z" style="opacity:var(--duo,.2)"/><path d="M208 136H48a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16H208a16 16 0 0 0 16-16V152A16 16 0 0 0 208 136Zm0 64H48V152H208v48Zm0-160H48A16 16 0 0 0 32 56v48a16 16 0 0 0 16 16H208a16 16 0 0 0 16-16V56A16 16 0 0 0 208 40Zm0 64H48V56H208v48ZM192 80a12 12 0 1 1-12-12A12 12 0 0 1 192 80Zm0 96a12 12 0 1 1-12-12A12 12 0 0 1 192 176Z"/></symbol>
+<symbol id="kd-cloud" viewBox="0 0 256 256"><path d="M240 128a80 80 0 0 1-80 80H72A56 56 0 1 1 85.9 97.7l0 .1A80 80 0 0 1 240 128Z" style="opacity:var(--duo,.2)"/><path d="M160 40A88.1 88.1 0 0 0 81.3 88.7 64 64 0 1 0 72 216h88a88 88 0 0 0 0-176Zm0 160H72a48 48 0 0 1 0-96c1.1 0 2.2 0 3.3.1A88 88 0 0 0 72 128a8 8 0 0 0 16 0 72 72 0 1 1 72 72Z"/></symbol>
+<symbol id="kd-wifi" viewBox="0 0 256 256"><path d="M238.2 87.7l-104 125.4a8 8 0 0 1-12.3 0L17.8 87.7a7.8 7.8 0 0 1 1.3-11.2 180.8 180.8 0 0 1 217.8 0A7.8 7.8 0 0 1 238.2 87.7Z" style="opacity:var(--duo,.2)"/><path d="M247.9 80.9a15.9 15.9 0 0 0-6.2-10.8A186.7 186.7 0 0 0 128 32 186.7 186.7 0 0 0 14.3 70.1 15.9 15.9 0 0 0 8.1 80.9 15.7 15.7 0 0 0 11.7 92.8l104 125.4A15.9 15.9 0 0 0 128 224h0a15.9 15.9 0 0 0 12.3-5.8l104-125.4A15.7 15.7 0 0 0 247.9 80.9ZM128 208 24.1 82.7A170.8 170.8 0 0 1 128 48 170.8 170.8 0 0 1 231.9 82.7Z"/></symbol>
+<symbol id="kd-fichiers" viewBox="0 0 256 256"><path d="M208 88v24H69.8a8 8 0 0 0-7.6 5.5L32 208V64a8 8 0 0 1 8-8H93.3a8 8 0 0 1 4.8 1.6L128 80h72A8 8 0 0 1 208 88Z" style="opacity:var(--duo,.2)"/><path d="M245 110.6A16 16 0 0 0 232 104H216V88a16 16 0 0 0-16-16H130.7L102.9 51.2a16.1 16.1 0 0 0-9.6-3.2H40A16 16 0 0 0 24 64V208a8 8 0 0 0 8 8H211.1a8 8 0 0 0 7.6-5.5l28.5-85.5A16.1 16.1 0 0 0 245 110.6ZM93.3 64 123.2 86.4A8 8 0 0 0 128 88h72v16H69.8a16 16 0 0 0-15.2 10.9L40 158.7V64Zm112 136H43.1l26.7-80H232Z"/></symbol>
+<symbol id="kd-info" viewBox="0 0 256 256"><path d="M224 128a96 96 0 1 1-96-96A96 96 0 0 1 224 128Z" style="opacity:var(--duo,.2)"/><path d="M144 176a8 8 0 0 1-8 8 16 16 0 0 1-16-16V128a8 8 0 0 1 0-16 16 16 0 0 1 16 16v40A8 8 0 0 1 144 176Zm88-48A104 104 0 1 1 128 24 104.1 104.1 0 0 1 232 128Zm-16 0a88 88 0 1 0-88 88A88.1 88.1 0 0 0 216 128ZM124 96a12 12 0 1 0-12-12A12 12 0 0 0 124 96Z"/></symbol>
+<symbol id="kd-voiture" viewBox="0 0 256 256"><path d="M184 176h40v24a8 8 0 0 1-8 8H192a8 8 0 0 1-8-8ZM32 200a8 8 0 0 0 8 8H64a8 8 0 0 0 8-8V176H32ZM194.1 44.8A8 8 0 0 0 186.8 40H69.2a8 8 0 0 0-7.3 4.8L32 112H224Z" style="opacity:var(--duo,.2)"/><path d="M240 104H229.2L201.4 41.5A16 16 0 0 0 186.8 32H69.2a16 16 0 0 0-14.6 9.5L26.8 104H16a8 8 0 0 0 0 16h8v80a16 16 0 0 0 16 16H64a16 16 0 0 0 16-16V184h96v16a16 16 0 0 0 16 16h24a16 16 0 0 0 16-16V120h8a8 8 0 0 0 0-16ZM69.2 48H186.8l24.9 56H44.3ZM64 200H40V184H64Zm128 0V184h24v16Zm24-32H40V120H216ZM56 144a8 8 0 0 1 8-8H80a8 8 0 0 1 0 16H64A8 8 0 0 1 56 144Zm112 0a8 8 0 0 1 8-8h16a8 8 0 0 1 0 16H176A8 8 0 0 1 168 144Z"/></symbol>
+<symbol id="kd-velo" viewBox="0 0 256 256"><path d="M248 160a40 40 0 1 1-40-40A40 40 0 0 1 248 160ZM48 120a40 40 0 1 0 40 40A40 40 0 0 0 48 120Z" style="opacity:var(--duo,.2)"/><path d="M208 112a47.8 47.8 0 0 0-16.9 3.1L165.9 72H192a8 8 0 0 1 8 8 8 8 0 0 0 16 0 24 24 0 0 0-24-24H152a8 8 0 0 0-6.9 12l11.7 20H99.3L82.9 60A8 8 0 0 0 76 56H48a8 8 0 0 0 0 16H71.4L85.1 95.5 69.4 117.1a48.1 48.1 0 1 0 12.9 9.4l11.6-15.9L125.1 164A8 8 0 1 0 138.9 156l-30.3-52h57.5l11.2 19.2A48 48 0 1 0 208 112ZM80 160a32 32 0 1 1-20.2-29.7l-18.3 25a8 8 0 1 0 12.9 9.4l18.3-25A31.9 31.9 0 0 1 80 160Zm128 32a32 32 0 0 1-22.5-54.7L201.1 164A8 8 0 1 0 214.9 156L199.3 129.2A32 32 0 1 1 208 192Z"/></symbol>
+<symbol id="kd-voyage" viewBox="0 0 256 256"><path d="M152 152v32l16 16v32l-40-16L88 232V200l16-16V152L24 168V136l80-40V48a24 24 0 0 1 48 0V96l80 40v32Z" style="opacity:var(--duo,.2)"/><path d="M235.6 128.8 160 91.1V48a32 32 0 0 0-64 0V91.1L20.4 128.8A8 8 0 0 0 16 136v32a8 8 0 0 0 9.6 7.8L96 161.8v18.9L82.3 194.3A8 8 0 0 0 80 200v32a8 8 0 0 0 11 7.4l37-14.8 37 14.8A8 8 0 0 0 176 232V200a8 8 0 0 0-2.3-5.7L160 180.7V161.8l70.4 14.1A8 8 0 0 0 240 168V136A8 8 0 0 0 235.6 128.8ZM224 158.2l-70.4-14.1A8 8 0 0 0 144 152v32a8 8 0 0 0 2.3 5.7L160 203.3v16.9l-29-11.6a8 8 0 0 0-5.9 0L96 220.2V203.3l13.7-13.7A8 8 0 0 0 112 184V152a8 8 0 0 0-9.6-7.8L32 158.2v-17.3l75.6-37.8A8 8 0 0 0 112 96V48a16 16 0 0 1 32 0V96a8 8 0 0 0 4.4 7.2L224 140.9Z"/></symbol>
+<symbol id="kd-photos" viewBox="0 0 256 256"><path d="M208 64H176L160 40H96L80 64H48A16 16 0 0 0 32 80V192a16 16 0 0 0 16 16H208a16 16 0 0 0 16-16V80A16 16 0 0 0 208 64ZM128 168a36 36 0 1 1 36-36A36 36 0 0 1 128 168Z" style="opacity:var(--duo,.2)"/><path d="M208 56H180.3L166.7 35.6A8 8 0 0 0 160 32H96a8 8 0 0 0-6.7 3.6L75.7 56H48A24 24 0 0 0 24 80V192a24 24 0 0 0 24 24H208a24 24 0 0 0 24-24V80A24 24 0 0 0 208 56Zm8 136a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8V80a8 8 0 0 1 8-8H80a8 8 0 0 0 6.7-3.6L100.3 48h55.4l13.6 20.4A8 8 0 0 0 176 72h32a8 8 0 0 1 8 8ZM128 88a44 44 0 1 0 44 44A44 44 0 0 0 128 88Zm0 72a28 28 0 1 1 28-28A28 28 0 0 1 128 160Z"/></symbol>
+<symbol id="kd-video" viewBox="0 0 256 256"><path d="M32 176H224v24a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8ZM216 48H40a8 8 0 0 0-8 8V80H224V56A8 8 0 0 0 216 48Z" style="opacity:var(--duo,.2)"/><path d="M216 40H40A16 16 0 0 0 24 56V200a16 16 0 0 0 16 16H216a16 16 0 0 0 16-16V56A16 16 0 0 0 216 40ZM40 88h80v80H40Zm96-16V56h32V72Zm-16 0H88V56h32Zm0 112v16H88V184Zm16 0h32v16H136Zm0-16V88h80v80Zm80-96H184V56h32ZM72 56V72H40V56ZM40 184H72v16H40Zm176 16H184V184h32v16Z"/></symbol>
+<symbol id="kd-musique" viewBox="0 0 256 256"><path d="M208 164a28 28 0 1 1-28-28A28 28 0 0 1 208 164ZM52 168a28 28 0 1 0 28 28A28 28 0 0 0 52 168Z" style="opacity:var(--duo,.2)"/><path d="M212.9 17.7a8 8 0 0 0-6.9-1.4l-128 32A8 8 0 0 0 72 56V166.1A36 36 0 1 0 88 196V110.3l112-28v51.8A36 36 0 1 0 216 164V24A8 8 0 0 0 212.9 17.7ZM52 216a20 20 0 1 1 20-20A20 20 0 0 1 52 216ZM88 93.8V62.3l112-28v31.5ZM180 184a20 20 0 1 1 20-20A20 20 0 0 1 180 184Z"/></symbol>
+<symbol id="kd-fete" viewBox="0 0 256 256"><path d="M58.9 154.9l42.2 42.2-50.6 18.4a7.8 7.8 0 0 1-10-10Zm138.8-4.7L105.8 58.3A7.8 7.8 0 0 0 93 61.1l-14.9 41 75.8 75.8 41-14.9A7.8 7.8 0 0 0 197.7 150.2Z" style="opacity:var(--duo,.2)"/><path d="M111.5 52.6a15.8 15.8 0 0 0-26 5.8L33 202.8A15.8 15.8 0 0 0 47.8 224a16 16 0 0 0 5.5-1l144.4-52.5a15.8 15.8 0 0 0 5.8-26Zm-8.3 135.2-35-35 13.2-36.2 58 58Zm-55 20 14-38.4 24.4 24.4ZM156 168.6 87.4 100l13-35.9 91.4 91.4ZM160 72a37.8 37.8 0 0 1 3.8-15.6C169.1 45.8 179.1 40 192 40c6.7 0 11-2.3 13.7-7.2A22 22 0 0 0 208 23.9 8 8 0 0 1 224 24c0 12.9-8.5 32-32 32-6.7 0-11 2.3-13.7 7.2A22 22 0 0 0 176 72.1 8 8 0 0 1 160 72ZM136 40V16a8 8 0 0 1 16 0V40a8 8 0 0 1-16 0Zm101.7 82.3a8 8 0 1 1-11.3 11.3l-16-16a8 8 0 0 1 11.3-11.3Zm4.9-42.8-24 8a8 8 0 0 1-5.1-15.2l24-8a8 8 0 0 1 5.1 15.2Z"/></symbol>
+<symbol id="kd-jouet" viewBox="0 0 256 256"><path d="M204 168a28 28 0 0 0 12-2.7V208a8 8 0 0 1-8 8H64a8 8 0 0 1-8-8V165.3a28 28 0 1 1 0-50.6V72a8 8 0 0 1 8-8h46.7a28 28 0 1 1 50.6 0H208a8 8 0 0 1 8 8v42.7A28 28 0 1 0 204 168Z" style="opacity:var(--duo,.2)"/><path d="M220.3 158.5a8 8 0 0 0-7.7-.5 20 20 0 1 1 0-36.2A8 8 0 0 0 224 114.7V72a16 16 0 0 0-16-16H171.8a35.4 35.4 0 0 0 .2-4 36.1 36.1 0 0 0-11.4-26.3 36 36 0 0 0-60.5 23.6 36.6 36.6 0 0 0 .1 6.6H64A16 16 0 0 0 48 72v32.2a35.4 35.4 0 0 0-4-.2 36.1 36.1 0 0 0-26.2 11.4 35.7 35.7 0 0 0-9.7 27 36.1 36.1 0 0 0 33.3 33.6 36.6 36.6 0 0 0 6.6-.1V208a16 16 0 0 0 16 16H208a16 16 0 0 0 16-16V165.3A8 8 0 0 0 220.3 158.5ZM208 208H64V165.3a8 8 0 0 0-11.4-7.2 20 20 0 1 1 0-36.2A8 8 0 0 0 64 114.7V72h46.7a8 8 0 0 0 7.2-11.4 20 20 0 1 1 36.2 0A8 8 0 0 0 161.3 72H208v32.2a35.7 35.7 0 0 0-6.6-.1A36 36 0 0 0 204 176a35.4 35.4 0 0 0 4-.2Z"/></symbol>
+<symbol id="kd-vetement" viewBox="0 0 256 256"><path d="M247.1 78.8l-19.3 36.8a8.4 8.4 0 0 1-7.5 4.4H192V40l51.8 28.3A7.8 7.8 0 0 1 247.1 78.8Zm-238.2 0 19.3 36.8a8.4 8.4 0 0 0 7.5 4.4H64V40L12.2 68.3A7.8 7.8 0 0 0 8.9 78.8Z" style="opacity:var(--duo,.2)"/><path d="M247.6 61.2 195.8 33A8 8 0 0 0 192 32H160a8 8 0 0 0-8 8 24 24 0 0 1-48 0 8 8 0 0 0-8-8H64a8 8 0 0 0-3.8 1L8.4 61.2A15.8 15.8 0 0 0 1.8 82.5l19.3 36.8A16.4 16.4 0 0 0 35.7 128H56v80a16 16 0 0 0 16 16H184a16 16 0 0 0 16-16V128h20.3a16.4 16.4 0 0 0 14.6-8.7l19.3-36.8A15.8 15.8 0 0 0 247.6 61.2ZM35.7 112a.6.6 0 0 1-.4-.1L16.1 75.3 56 53.5V112ZM184 208H72V48h16.8a40 40 0 0 0 78.4 0H184Zm36.8-96.1a.6.6 0 0 1-.4.1H200V53.5l39.9 21.8Z"/></symbol>
+<symbol id="kd-livre" viewBox="0 0 256 256"><path d="M232 56V200H160a32 32 0 0 0-32 32 32 32 0 0 0-32-32H24V56H96a32 32 0 0 1 32 32 32 32 0 0 1 32-32Z" style="opacity:var(--duo,.2)"/><path d="M232 48H160a40 40 0 0 0-32 16A40 40 0 0 0 96 48H24a8 8 0 0 0-8 8V200a8 8 0 0 0 8 8H96a24 24 0 0 1 24 24 8 8 0 0 0 16 0 24 24 0 0 1 24-24h72a8 8 0 0 0 8-8V56A8 8 0 0 0 232 48ZM96 192H32V64H96a24 24 0 0 1 24 24V200A39.8 39.8 0 0 0 96 192Zm128 0H160a39.8 39.8 0 0 0-24 8V88a24 24 0 0 1 24-24h64Z"/></symbol>
+<symbol id="kd-favori" viewBox="0 0 256 256"><path d="M229.1 108.8l-48.7 42 14.9 62.8a8.4 8.4 0 0 1-12.5 9.2L128 189.1 73.3 222.7a8.4 8.4 0 0 1-12.5-9.2l14.9-62.8-48.7-42A8.5 8.5 0 0 1 31.7 94L95.6 88.8l24.6-59.6a8.4 8.4 0 0 1 15.5 0l24.6 59.6L224.3 94A8.5 8.5 0 0 1 229.1 108.8Z" style="opacity:var(--duo,.2)"/><path d="M239.2 97.3A16.4 16.4 0 0 0 224.9 86l-59-4.8L143.1 26.1a16.4 16.4 0 0 0-30.3 0L90.1 81.2 31.1 86a16.5 16.5 0 0 0-9.4 28.9l45 38.8L53 211.8a16.4 16.4 0 0 0 24.5 17.8L128 198.5l50.5 31.1A16.4 16.4 0 0 0 203 211.8l-13.8-58.1 45-38.8A16.4 16.4 0 0 0 239.2 97.3Zm-15.3 5.5-48.7 42a8 8 0 0 0-2.6 7.9l14.9 62.8a.4.4 0 0 1-.2.5c-.2.1-.2.1-.4 0l-54.7-33.6a8 8 0 0 0-8.4 0L69.1 215.9c-.1.1-.2.1-.4 0a.4.4 0 0 1-.2-.5l14.9-62.8a8 8 0 0 0-2.6-7.9l-48.7-42c-.1-.1-.2-.2-.1-.5s.2-.3.3-.3l63.9-5.2A8 8 0 0 0 103 91.9l24.6-59.6c.1-.2.1-.3.3-.3s.3.1.3.3L153 91.9a8 8 0 0 0 6.8 4.9l63.9 5.2c.1 0 .2 0 .3.3S224 102.6 223.8 102.7Z"/></symbol>
+<symbol id="kd-coeur" viewBox="0 0 256 256"><path d="M232 102c0 66-104 122-104 122S24 168 24 102A54 54 0 0 1 78 48c22.6 0 41.9 12.3 50 32 8.1-19.7 27.4-32 50-32A54 54 0 0 1 232 102Z" style="opacity:var(--duo,.2)"/><path d="M178 40c-20.6 0-38.7 8.9-50 23.9C116.7 48.9 98.7 40 78 40a62.1 62.1 0 0 0-62 62c0 70 103.8 126.7 108.2 129a8 8 0 0 0 7.6 0C136.2 228.7 240 172 240 102A62.1 62.1 0 0 0 178 40ZM128 214.8C109.7 204.2 32 155.7 32 102A46.1 46.1 0 0 1 78 56c19.4 0 35.8 10.4 42.6 27a8 8 0 0 0 14.8 0c6.8-16.7 23.1-27 42.6-27a46.1 46.1 0 0 1 46 46C224 155.6 146.2 204.2 128 214.8Z"/></symbol>
+<symbol id="kd-physique" viewBox="0 0 256 256"><path d="M64 64l40 120H24ZM200 76a44 44 0 1 0-44 44A44 44 0 0 0 200 76Zm-64 76v56h88V152Z" style="opacity:var(--duo,.2)"/><path d="M224 144H136a8 8 0 0 0-8 8v56a8 8 0 0 0 8 8h88a8 8 0 0 0 8-8V152A8 8 0 0 0 224 144Zm-8 56H144V160h72ZM71.6 61.5a8 8 0 0 0-15.2 0l-40 120A8 8 0 0 0 24 192h80a8 8 0 0 0 7.6-10.5ZM35.1 176 64 89.3 92.9 176ZM208 76a52 52 0 1 0-52 52A52.1 52.1 0 0 0 208 76Zm-88 0a36 36 0 1 1 36 36A36 36 0 0 1 120 76Z"/></symbol>
 </svg>
 <header>
   <h1 id="appname"><svg aria-hidden="true"><use href="#i-logo"/></svg><span class="nm">dis moi <span class="o">où</span> c'est !<span class="base" id="baseLabel"></span></span></h1>
-  <button class="btn sec" id="refBtn" title="Actualiser" aria-label="Actualiser" style="padding:6px 10px" onclick="recharger()"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button>
-  <button class="sw" data-c="ocean" style="background:#0e7c86" title="Charte Océan" aria-label="Charte Océan" onclick="setCharte('ocean')"></button>
-  <button class="sw" data-c="azur" style="background:#1f6fd1" title="Charte Azur" aria-label="Charte Azur" onclick="setCharte('azur')"></button>
-  <button class="sw" data-c="indigo" style="background:#4338ca" title="Charte Indigo" aria-label="Charte Indigo" onclick="setCharte('indigo')"></button>
-  <button class="btn sec" id="themeBtn" title="Mode clair / sombre" aria-label="Mode clair / sombre" style="padding:6px 10px"></button>
+  <button class="hbtn" id="refBtn" title="Actualiser" aria-label="Actualiser" onclick="recharger()"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+  <button class="hbtn" id="themeBtn" title="Mode clair / sombre" aria-label="Mode clair / sombre"></button>
 </header>
-<main id="view"><div class="card"><h2>Démarrage… <small class="meta">(v10)</small></h2><p class="meta">Si ce message reste affiché, le programme de la page n'a pas démarré.</p></div></main>
+<main id="view"><div class="card"><h2>Démarrage… <small class="meta">(v11)</small></h2><p class="meta">Si ce message reste affiché, le programme de la page n'a pas démarré.</p></div></main>
 <nav id="nav"></nav>
 <div id="modalRoot"></div>
 <div id="viewerRoot"></div>
@@ -236,13 +488,23 @@ async function act(fn) { try { return await fn(); } catch (e) { toast(msg(e), 45
  * État
  * ==================================================================== */
 const ic = (n, c) => '<svg class="ic ' + (c || '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+/* Icônes de catégories et d'emplacements (v11) : on enregistre un identifiant (« outil ») au lieu d'un emoji */
+const ICS = [["Maison",[["maison","Maison"],["salon","Salon"],["cuisine","Cuisine"],["chambre","Chambre"],["sdb","Salle de bain"],["garage","Garage"],["jardin","Jardin"],["porte","Placard"],["armoire","Armoire"],["tiroir","Tiroir"],["etagere","Étagère"],["carton","Carton"]]],["Outils & bricolage",[["outil","Outils"],["bricolage","Bricolage"],["caisse","Caisse à outils"],["elec","Électricité"],["idee","Idées"]]],["Papiers",[["facture","Factures"],["papier","Papiers"],["contrat","Contrat"],["dossier","Dossier"],["classeur","Classeur"],["banque","Banque"],["assurance","Assurance"],["cle","Codes & clés"],["abonnement","Abonnement"]]],["Numérique",[["immateriel","Immatériel"],["ordinateur","Ordinateur"],["smartphone","Smartphone"],["disque","Disque"],["cloud","Cloud"],["wifi","Internet"],["fichiers","Fichiers"],["info","Infos"]]],["Véhicules & voyages",[["voiture","Voiture"],["velo","Vélo"],["voyage","Voyage"]]],["Souvenirs & loisirs",[["photos","Photos"],["video","Vidéos"],["musique","Musique"],["fete","Événements"],["jouet","Jouets"],["vetement","Vêtements"],["livre","Livres"],["favori","Favori"],["coeur","Coup de cœur"],["physique","Physique / divers"]]]];
+const KEYS = new Set(ICS.flatMap(t => t[1].map(x => x[0])));
+const ICLAB = Object.fromEntries(ICS.flatMap(t => t[1]));
+const EMO = { '🏠': 'maison', '🛋': 'salon', '🍳': 'cuisine', '🛏': 'chambre', '🛁': 'sdb', '🚗': 'voiture', '🚪': 'porte', '🗄': 'armoire', '🗃': 'tiroir', '📚': 'etagere', '📦': 'carton', '🧰': 'caisse', '🔧': 'outil', '🔨': 'bricolage', '💡': 'idee', '🔌': 'elec', '🌿': 'jardin', '🧸': 'jouet', '👕': 'vetement', '🧾': 'facture', '📄': 'papier', '📑': 'contrat', '📁': 'dossier', '🗂': 'classeur', '💾': 'immateriel', '💻': 'ordinateur', '📱': 'smartphone', '📸': 'photos', '🎞': 'video', '🎵': 'musique', '✈': 'voyage', '🏦': 'banque', '🛡': 'assurance', '🔑': 'cle', '📶': 'wifi', '🔁': 'abonnement', '☁': 'cloud', '⭐': 'favori', '❤': 'coeur', 'ℹ': 'info', '📅': 'fete', '⬇': 'fichiers' };
+const icKey = v => { v = String(v || ''); if (KEYS.has(v)) return v; return EMO[v.replace(/\uFE0F/g, '')] || ''; };
+const kic = (key, set, c) => '<svg class="ic ' + (c || '') + '" aria-hidden="true"><use href="#' + (set || 'k') + '-' + key + '"/></svg>';
+let CTX = '';
+const KO = new Set(['doc', 'photo', 'mic', 'lock', 'loan', 'pin', 'tag']);
+const icx = (n, c) => CTX === 'home' && KO.has(n) ? kic(n, 'ko', c) : ic(n, c);
 let types = [], emps = [], items = [];
-const S = { view: 'home', base: null, bases: [], email: '', theme: 'light', charte: 'ocean', revealed: {}, sv: {}, loaded: false, error: '', tLoad: 0 };
+const S = { view: 'home', base: null, bases: [], email: '', theme: 'light', revealed: {}, sv: {}, loaded: false, error: '', tLoad: 0 };
 let H = { q: '', done: false };
 const M0 = () => ({ q: '', T: new Set(), E: new Set(), pret: '', sens: '', photo: '', son: '', d1: '', d2: '', sort: 'date', dir: 'desc', mode: 'list', a1: '', a2: '', fopen: false });
 let M = M0();
 const prefs0 = LS.get('dmoc:prefs') || {};
-S.theme = prefs0.theme || S.theme; S.charte = prefs0.charte || S.charte;
+S.theme = prefs0.theme || S.theme;
 
 /* Nettoyage des données reçues (un membre peut modifier le Sheet à la main : on ne fait jamais confiance aux identifiants) */
 const okIc = s => typeof s === 'string' && s.length <= 12 && !/[<>&"'`\\$]/.test(s);
@@ -280,6 +542,17 @@ function setBase(dt) {
   LS.set('dmoc:b:' + S.base.id, { base: S.base, types, emps, items, t: Date.now() });
   savePrefs(true);
   render();
+  migrerIcones();
+}
+/* v11 : les emojis des catégories et emplacements sont remplacés une fois pour toutes par l'identifiant d'icône correspondant */
+const MIG = {};
+async function migrerIcones() {
+  if (!S.base || ro() || MIG[S.base.id]) return; MIG[S.base.id] = 1;
+  for (const k of ['T', 'E']) {
+    const map = {}; L(k).forEach(n => { if (n.ic && !KEYS.has(n.ic)) map[n.id] = icKey(n.ic); });
+    if (!Object.keys(map).length) continue;
+    try { await api('definirIcones', S.base.id, k, map); Object.keys(map).forEach(id => { const n = N(k, id); if (n) n.ic = map[id]; }); cacheSoon(); } catch (e) { }
+  }
 }
 function upsert(el) {
   const s = sane(el); if (!s) return;
@@ -296,9 +569,21 @@ const N = (k, id) => L(k).find(x => x.id === id);
 const kids = (k, id) => { const r = [id]; L(k).filter(x => x.p === id).forEach(c => r.push(...kids(k, c.id))); return r; };
 const root = (k, id) => { let n = N(k, id), i = 0; while (n && n.p && i++ < 60) n = N(k, n.p); return n; };
 const path = (k, id, skip) => { const n = N(k, id); if (!n) return ''; if (!n.p) return skip ? '' : n.nom; const up = path(k, n.p, skip); return up ? up + ' › ' + n.nom : n.nom; };
-const gcol = (k, id) => { const r = root(k, id); if (!r) return 'var(--card)'; const i = L(k).filter(x => !x.p).findIndex(x => x.id === r.id); return `var(--g${i % 4})`; };
-const icOf = (k, id) => { let n = N(k, id), i = 0; while (n && i++ < 60) { if (n.ic) return n.ic; n = n.p ? N(k, n.p) : null; } return ''; };
-const chip = (k, id, pre = '') => id && N(k, id) ? `<span class="tag" style="background:${gcol(k, id)}">${icOf(k, id) ? esc(icOf(k, id)) + ' ' : pre}${esc(path(k, id, k === 'T'))}</span>` : '';
+let GI = null;
+const gidx = (k, id) => {
+  const r = root(k, id); if (!r) return -1;
+  const key = types.length + ':' + emps.length;
+  if (!GI || GI.key !== key) { GI = { key, m: new Map() }; [...types, ...emps].filter(x => !x.p).forEach((x, i) => GI.m.set(x.id, i % 6)); }
+  return GI.m.has(r.id) ? GI.m.get(r.id) : -1;
+};
+const gcol = (k, id) => { const i = gidx(k, id); return i < 0 ? 'var(--card)' : `var(--g${i})`; };
+const gv = (k, id) => { const i = gidx(k, id); return i < 0 ? '' : `--g:var(--g${i});--d:var(--d${i})`; };
+const icOf = (k, id) => { let n = N(k, id), i = 0; while (n && i++ < 60) { const key = icKey(n.ic); if (key) return key; n = n.p ? N(k, n.p) : null; } return ''; };
+const gIcon = (k, id) => { const key = icOf(k, id); return key ? kic(key, CTX === 'home' ? 'ko' : 'k') : icx(k === 'E' ? 'pin' : 'tag'); };
+const chipTxt = (k, id) => { const p = path(k, id, k === 'T').split(' › '), last = p.pop(); return (p.length && p[0] ? '<span class="path">' + esc(p.join(' › ')) + ' › </span>' : '') + esc(last); };
+const chip = (k, id) => id && N(k, id) ? `<span class="tag" style="${gv(k, id)}"><span class="gi">${gIcon(k, id)}</span><span>${chipTxt(k, id)}</span></span>` : '';
+const pretTag = t => `<span class="tag pret"><span class="gi">${icx('loan', 'sm')}</span>${t}</span>`;
+const emptyIll = (t, x) => `<div class="empty"><div class="ill"><span style="--g:var(--g2);--d:var(--d2);width:64px;height:64px;left:28px;top:16px">${ic('search', 'lg')}</span><span style="--g:var(--g0);--d:var(--d0);width:38px;height:38px;left:0;top:4px">${kic('outil', 'k', 'sm')}</span><span style="--g:var(--g1);--d:var(--d1);width:38px;height:38px;right:0;top:50px">${kic('facture', 'k', 'sm')}</span></div><p><b>${t}</b></p><p>${x}</p></div>`;
 const chainPh = (k, id) => { const r = []; let n = N(k, id), i = 0; while (n && i++ < 60) { if (n.ph) r.unshift(n); n = n.p ? N(k, n.p) : null; } return r; };
 const placeList = i => [...chainPh('E', i.e), ...chainPh('E', i.e2)].filter((n, k, a) => a.findIndex(x => x.id === n.id) === k);
 const has = (k, id, i) => { const ks = kids(k, id); return k === 'T' ? ks.includes(i.t) || ks.includes(i.t2) : ks.includes(i.e) || ks.includes(i.e2); };
@@ -308,12 +593,11 @@ const ro = () => !!S.base && S.base.role === 'lecture';
  * Préférences, thème
  * ==================================================================== */
 function savePrefs(withBase) {
-  LS.set('dmoc:prefs', { theme: S.theme, charte: S.charte, baseActive: S.base ? S.base.id : (LS.get('dmoc:prefs') || {}).baseActive });
-  const p = { theme: S.theme, charte: S.charte }; if (withBase && S.base) p.baseActive = S.base.id;
+  LS.set('dmoc:prefs', { theme: S.theme, baseActive: S.base ? S.base.id : (LS.get('dmoc:prefs') || {}).baseActive });
+  const p = { theme: S.theme }; if (withBase && S.base) p.baseActive = S.base.id;
   api('sauverPrefs', p).catch(() => { });
 }
-function applyTheme() { document.documentElement.dataset.theme = S.theme; document.documentElement.dataset.charte = S.charte; document.querySelectorAll('.sw').forEach(b => b.classList.toggle('on', b.dataset.c === S.charte)); const tb = document.getElementById('themeBtn'); if (tb) tb.innerHTML = ic(S.theme === 'light' ? 'moon' : 'sun'); }
-function setCharte(c) { S.charte = c; savePrefs(); applyTheme(); }
+function applyTheme() { document.documentElement.dataset.theme = S.theme; document.documentElement.removeAttribute('data-charte'); const tb = document.getElementById('themeBtn'); if (tb) tb.innerHTML = ic(S.theme === 'light' ? 'moon' : 'sun'); }
 $('#themeBtn').onclick = () => { S.theme = S.theme === 'light' ? 'dark' : 'light'; savePrefs(); applyTheme(); };
 
 /* ====================================================================
@@ -342,7 +626,7 @@ function fillMinis() {
  * ==================================================================== */
 const TUTOS = [
   { i: 'plus', t: 'Bien démarrer : ajouter son premier élément', s: [
-    'Touche « Ajouter & Modifier » dans la barre du bas, puis « Ajouter un élément ».',
+    'Touche « Ajouter » dans la barre du bas, puis « Ajouter un élément ».',
     'Écris un <b>titre</b> court et parlant : « Perceuse », « Facture EDF », « Code du garage ».',
     'Choisis la <b>catégorie principale</b> et l’<b>emplacement principal</b>. Si la bonne case n’existe pas encore, tu peux la créer sur place.',
     'Ajoute une description et des mots-clés si tu veux, mais ce n’est pas obligatoire.',
@@ -356,15 +640,15 @@ const TUTOS = [
     'Touche « Enregistrer » en bas du formulaire.'],
     a: 'Une photo de l’endroit où tu ranges (le fond du placard, l’étagère) vaut mieux qu’une longue explication.' },
   { i: 'layers', t: 'Organiser ses catégories et ses emplacements', s: [
-    'Ouvre « Ajouter & Modifier » dans la barre du bas : les catégories et les emplacements sont sous le bouton « Ajouter un élément ».',
+    'Ouvre « Ajouter » dans la barre du bas : les catégories et les emplacements sont sous le bouton « Ajouter un élément ».',
     'Crée un <b>groupe</b> avec « Nouveau groupe » (par exemple « Garage » ou « Papiers »).',
-    'Touche le « + » à côté d’un groupe pour ajouter un sous-niveau : Armoire, Placard, Tiroir, Étagère, ou un nom libre.',
-    'Touche le crayon pour changer le nom, choisir une icône ou ajouter une photo.',
+    'Touche le « + » à côté d’un groupe (ou les trois points d’une ligne, puis « Ajouter dedans ») pour ajouter un sous-niveau : Armoire, Placard, Tiroir, Étagère, ou un nom libre.',
+    'Touche les trois points, puis « Nom, icône, photo » pour changer le nom, choisir une icône (classées par thème) ou ajouter une photo.',
     'Le bouton « Suggérer des icônes » en propose automatiquement pour les entrées qui n’en ont pas.'],
     a: 'Pour un emplacement, décris le chemin complet : Garage › Armoire › Près du frigo. Quelqu’un qui ne connaît pas la maison s’y retrouvera.' },
   { i: 'search', t: 'Retrouver un objet avec les filtres', s: [
     'Pour une recherche rapide, tape un ou plusieurs mots sur l’accueil. Les accents et les majuscules sont ignorés.',
-    'Pour affiner, va dans « Mes Infos » et ouvre « Filtres multicritères ».',
+    'Pour affiner, va dans « Mes fiches » et ouvre « Filtres multicritères ».',
     'Combine ce que tu veux : texte, catégories, emplacements, prêté ou non, sensible, avec photo, avec son, dates.',
     'Passe d’un affichage à l’autre avec « Liste » et « Tableau ».',
     'Touche « Réinitialiser » pour repartir de zéro, ou « CSV » pour exporter le résultat.'] },
@@ -372,7 +656,7 @@ const TUTOS = [
     'Ouvre l’élément et touche « Modifier ».',
     'Coche « Prêté », puis écris le nom de la personne et la date du prêt.',
     'Enregistre : une pastille orange « Prêté à… » s’affiche dans les listes.',
-    'Pour voir tout ce qui est dehors, ouvre « Tableaux de bord » : le bloc « Actuellement prêtés » les rassemble.',
+    'Pour voir tout ce qui est dehors, ouvre « Synthèse » : le bloc « Actuellement prêtés » les rassemble.',
     'Quand l’objet revient, ouvre l’élément et touche « Marquer comme rendu ».'] },
   { i: 'users', t: 'Partager une base avec sa famille, et rejoindre une base partagée', s: [
     '<b>Pour partager :</b> ouvre « Bases » et touche « Partager » à côté de la base concernée (tu dois en être le propriétaire).',
@@ -394,12 +678,12 @@ const TUTOS = [
     'Confirme le nom proposé. Un raccourci apparaît avec les autres applications.'],
     a: 'C’est un raccourci vers la page : il faut une connexion pour charger les dernières données, mais les dernières données vues s’affichent tout de suite.' }
 ];
-const NAV = [['home', 'home', 'Accueil'], ['dash', 'dash', 'Tableaux de bord'], ['infos', 'infos', 'Mes Infos'], ['add', 'plus', 'Ajouter & Modifier'], ['bases', 'users', 'Bases'], ['aide', 'help', 'Aide']];
-function nav() { $('#nav').innerHTML = NAV.map(([k, i, l]) => `<button class="${S.view === k ? 'on' : ''}" onclick="go('${k}')"><b>${ic(i)}</b>${l}</button>`).join(''); }
+const NAV = [['home', 'home', 'Accueil'], ['add', 'plus', 'Ajouter'], ['infos', 'infos', 'Mes fiches'], ['dash', 'dash', 'Synthèse'], ['bases', 'bases', 'Bases'], ['aide', 'help', 'Aide']];
+function nav() { $('#nav').innerHTML = NAV.map(([k, i, l]) => `<button class="${S.view === k ? 'on' : ''}${k === 'add' ? ' add' : ''}" onclick="go('${k}')"><span class="pill">${ic(i)}</span>${l}</button>`).join(''); }
 S.aide = 'about';
 function setAide(k) { S.aide = k; vAide(); window.scrollTo(0, 0); }
 function vAide() {
-  const tab = (k, l) => `<button class="btn ${S.aide === k ? '' : 'sec'}" style="flex:1;min-width:0;padding:9px 6px;font-size:14px" onclick="setAide('${k}')">${l}</button>`;
+  const tab = (k, l) => `<button class="btn ${S.aide === k ? '' : 'sec'}" onclick="setAide('${k}')">${l}</button>`;
   const li = a => '<ul style="margin:6px 0 0;padding-left:20px">' + a.map(t => '<li style="margin:4px 0">' + t + '</li>').join('') + '</ul>';
   let h = '';
   if (S.aide === 'about') {
@@ -416,30 +700,31 @@ function vAide() {
     <div class="card"><h2>Où sont tes données ?</h2><p>Chaque base est un classeur Google Sheet et un dossier Google Drive dans <b>ton</b> Drive. Rien n'est stocké ailleurs. Une base personnelle est privée ; une base partagée reste dans le Drive de son propriétaire, qui choisit qui peut la lire ou la modifier.</p></div>`;
   } else if (S.aide === 'fonc') {
     const bloc = (t, a) => `<div class="card"><h2>${t}</h2>${li(a)}</div>`;
-    h = bloc('Retrouver', ['Recherche multi-mots sur le titre, la description, les mots-clés, la catégorie et l\u2019emplacement (sans tenir compte des accents ni des majuscules).', 'Les 20 derniers éléments classés sur l\u2019accueil.', 'Mes Infos : filtres multicritères (catégories, emplacements, prêt, sensible, photo, son, dates) et tri.', 'Affichage en liste ou en tableau de tes infos ou affaires, et export CSV.', 'La description est lisible directement dans les listes, sauf pour les informations confidentielles.', 'Tableaux de bord : nombre d\u2019éléments, objets prêtés, éléments sans photo, répartition par catégorie et par lieu.'])
-     + bloc('Classer', ['Catégories et emplacements organisés en arbre (groupes et sous-groupes), avec une couleur par groupe.', 'Une deuxième catégorie et un deuxième emplacement possibles pour un même élément.', 'Une icône et une photo possibles pour chaque catégorie, emplacement et sous-emplacement : un inconnu retrouve le bon endroit grâce aux photos.', 'Sous-emplacements proposés (armoire, placard, tiroir, étagère) à compléter avec tes propres détails, par exemple Garage › Armoire › Près du frigo.', 'Création à la volée pendant l\u2019ajout, et gestion complète (ajout, renommage, suppression) dans « Catégories & emplacements ».'])
+    h = bloc('Retrouver', ['Recherche multi-mots sur le titre, la description, les mots-clés, la catégorie et l\u2019emplacement (sans tenir compte des accents ni des majuscules).', 'Les 20 derniers éléments classés sur l\u2019accueil.', 'Mes fiches : filtres multicritères (catégories, emplacements, prêt, sensible, photo, son, dates) et tri.', 'Affichage en liste ou en tableau de tes infos ou affaires, et export CSV.', 'La description est lisible directement dans les listes, sauf pour les informations confidentielles.', 'Synthèse : nombre d\u2019éléments, objets prêtés, éléments sans photo, répartition par catégorie et par lieu.'])
+     + bloc('Classer', ['Catégories et emplacements organisés en arbre (groupes et sous-groupes), avec une couleur pastel par groupe.', 'Une deuxième catégorie et un deuxième emplacement possibles pour un même élément.', 'Une icône (choisie dans une bibliothèque classée par thème) et une photo possibles pour chaque catégorie, emplacement et sous-emplacement : un inconnu retrouve le bon endroit grâce aux photos.', 'Sous-emplacements proposés (armoire, placard, tiroir, étagère) à compléter avec tes propres détails, par exemple Garage › Armoire › Près du frigo.', 'Création à la volée pendant l\u2019ajout, et gestion complète (ajout, renommage, suppression) dans « Catégories & emplacements ».'])
      + bloc('Documenter', ['Titre, description, mots-clés.', 'Photos et captures d\u2019écran (jusqu\u2019à 12) ajoutées depuis la galerie ou l\u2019ordinateur, envoyées en arrière-plan.', 'Enregistrement sonore ou import d\u2019un fichier son.', 'Date d\u2019achat ou d\u2019inscription, avec l\u2019ancienneté affichée.', 'Icônes sur chaque ligne : ' + ic('doc', 'sm') + ' description, ' + ic('photo', 'sm') + ' photo, ' + ic('mic', 'sm') + ' son.'])
-     + bloc('Prêts', ['Case « Prêté », nom de la personne et date.', 'Bouton « Marquer comme rendu ».', 'Liste des objets actuellement prêtés dans les tableaux de bord.'])
+     + bloc('Prêts', ['Case « Prêté », nom de la personne et date.', 'Bouton « Marquer comme rendu ».', 'Liste des objets actuellement prêtés dans la Synthèse.'])
      + bloc('Sécurité et confidentialité', ['Informations sensibles masquées par défaut, affichées à la demande, jamais exportées en CSV.', 'Bases personnelles privées, isolées entre les comptes.', 'Droits relus à chaque modification : lecture seule ou modification.', 'Suppression définitive avec confirmation.'])
      + bloc('Bases et partage', ['Plusieurs bases par personne (perso, famille, association…).', 'Partage par adresse Gmail avec droits « lecture » ou « modification », retrait d\u2019accès à tout moment.', 'Lien d\u2019invitation joint aux e-mails de partage.', 'Quitter une base sans rien supprimer.'])
-     + bloc('Confort', ['Mode clair ou sombre et trois chartes de couleurs (Océan, Azur, Indigo).', 'Dernières données affichées tout de suite, mises à jour en arrière-plan.', 'Brouillon du formulaire conservé si la page se recharge.', 'Utilisable sur téléphone et sur ordinateur.'])
+     + bloc('Confort', ['Mode clair ou sombre.', 'Dernières données affichées tout de suite, mises à jour en arrière-plan.', 'Brouillon du formulaire conservé si la page se recharge.', 'Utilisable sur téléphone et sur ordinateur.'])
      + bloc('Idées à venir', ['Alertes de fin de garantie ou d\u2019abonnement.', 'Rappel de retour de prêt.', 'Étiquettes QR par emplacement.', 'Remplissage automatique à partir d\u2019une photo.', 'Import CSV, recherche vocale, scan de code-barres.']);
   } else {
-    h = `<div class="card"><h2>Tutos</h2><p class="meta">Touche un titre pour voir les étapes.</p>${TUTOS.map((t, k) => `<details class="tuto"${k === 0 ? ' open' : ''}><summary>${ic(t.i, 'sm')} ${t.t}</summary><ol>${t.s.map(e => '<li>' + e + '</li>').join('')}</ol>${t.a ? '<p class="astuce"><b>Astuce.</b> ' + t.a + '</p>' : ''}</details>`).join('')}</div>`;
+    h = `<div class="card"><h2>Tutos</h2><p class="meta">Touche un titre pour voir les étapes.</p>${TUTOS.map((t, k) => `<details class="tuto"${k === 0 ? ' open' : ''}><summary>${ic(t.i, 'sm')} ${t.t}</summary><ol>${t.s.map(e => '<li>' + e + '</li>').join('')}</ol>${t.a ? '<p class="astuce">' + ic('bulb', 'sm') + ' <b>Astuce.</b> ' + t.a + '</p>' : ''}</details>`).join('')}</div>`;
   }
-  $('#view').innerHTML = `<h2 style="margin:0 0 10px">Aide</h2><div class="row" style="flex-wrap:nowrap;margin-bottom:12px">${tab('about', 'À quoi ça sert')}${tab('fonc', 'Fonctionnalités')}${tab('tuto', 'Tutos')}</div>${h}`;
+  let n = 0; h = h.replace(/<div class="card">/g, () => `<div class="card tint" data-t="${n++ % 6}">`);
+  $('#view').innerHTML = `<h1 class="ttl">Aide</h1><div class="tabs">${tab('about', 'À quoi ça sert')}${tab('fonc', 'Fonctionnalités')}${tab('tuto', 'Tutos')}</div>${h}`;
 }
 function go(v) { S.view = v; render(); }
 function render() { try { render_(); } catch (e) { showFatal(msg(e) + ' [affichage]'); } }
 function render_() {
   applyTheme(); nav();
-  $('#baseLabel').innerHTML = S.base ? `${esc(S.base.nom)}${ro() ? '<span class="badge-ro">lecture seule</span>' : ''}` : '';
+  $('#baseLabel').innerHTML = S.base && ro() ? '<span class="badge-ro" style="margin-left:0">lecture seule</span>' : '';
   const v = $('#view');
   if (!S.loaded && S.view !== 'bases' && S.view !== 'aide') {
     v.className = '';
     v.innerHTML = S.error
       ? `<div class="card"><h2>${ic('alert', 'sm')} Impossible de charger</h2><p>${esc(S.error)}</p><div class="row"><button class="btn" onclick="retry()">Réessayer</button><button class="btn sec" onclick="go('bases')">Mes bases</button></div></div>`
-      : `<div class="card"><h2>⏳ Chargement de ta base…</h2><p class="meta">La première ouverture peut prendre quelques secondes.</p></div>`;
+      : `<div class="card"><h2>${ic('wait', 'sm')} Chargement de ta base…</h2><p class="meta">La première ouverture peut prendre quelques secondes.</p></div>`;
     return;
   }
   v.className = ['home', 'dash', 'infos'].includes(S.view) ? 'soft' : '';
@@ -451,17 +736,16 @@ function render_() {
  * Affichage d'un élément et recherche
  * ==================================================================== */
 function icones(i) {
-  const x = (t, e) => `<span title="${t}" style="margin-left:6px;font-size:13px;white-space:nowrap;color:var(--mute)">${e}</span>`;
-  return (i.desc ? x('A une description', ic('doc', 'sm')) : '') + (i.ph.length ? x(i.ph.length + ' photo(s)', ic('photo', 'sm') + (i.ph.length > 1 ? '<small>' + i.ph.length + '</small>' : '')) : '') + (i.au ? x('A un enregistrement son', ic('mic', 'sm')) : '');
+  const x = (t, e) => `<span class="ico" title="${t}">${e}</span>`;
+  return (i.desc ? x('A une description', icx('doc', 'sm')) : '') + (i.ph.length ? x(i.ph.length + ' photo(s)', icx('photo', 'sm') + (i.ph.length > 1 ? '<small>' + i.ph.length + '</small>' : '')) : '') + (i.au ? x('A un enregistrement son', icx('mic', 'sm')) : '');
 }
-function row(i) {
-  const ico = root('T', i.t)?.nom === 'Immatériel' ? ic('doc', 'lg') : ic('tool', 'lg');
-  const p = i.ph[0];
-  return `<div class="item" onclick="openDetail('${i.id}')"><div class="thumb" ${p ? `data-ph="${p}"` : ''}>${p && TH[p] ? `<img src="${TH[p]}">` : ico}</div>
-  <div style="flex:1;min-width:0"><b>${esc(i.titre)}</b>${i.sens ? ' ' + ic('lock', 'sm') : ''}${icones(i)}
+const thKey = i => icOf('T', i.t) || (root('T', i.t)?.nom === 'Immatériel' ? 'fichiers' : 'outil');
+function row(i, k) {
+  const p = i.ph[0], t = typeof k === 'number' ? ` tint" data-t="${k % 6}` : '';
+  return `<div class="item${t}" onclick="openDetail('${i.id}')"><div class="thumb" style="${gv('T', i.t)}" ${p ? `data-ph="${p}"` : ''}>${p && TH[p] ? `<img src="${TH[p]}">` : kic(thKey(i), CTX === 'home' ? 'kd' : 'k')}</div>
+  <div style="flex:1;min-width:0"><b>${esc(i.titre)}</b>${i.sens ? ' ' + icx('lock', 'sm') : ''}${icones(i)}
   ${!i.sens && i.desc ? `<div class="meta desc">${esc(i.desc)}</div>` : ''}
-  <div>${chip('T', i.t)}${chip('T', i.t2)}${i.pret ? `<span class="tag pret">Prêté à ${esc(i.pa || '?')}</span>` : ''}</div>
-  <div>${chip('E', i.e, ic('pin', 'sm') + ' ')}${chip('E', i.e2, ic('pin', 'sm') + ' ')}</div></div></div>`;
+  <div class="tags">${chip('T', i.t)}${chip('T', i.t2)}${i.pret ? pretTag('Prêté à ' + esc(i.pa || '?')) : ''}${chip('E', i.e)}${chip('E', i.e2)}</div></div></div>`;
 }
 function match(i, q) {
   const terms = norm(q).split(/\s+/).filter(Boolean);
@@ -475,24 +759,29 @@ const recent = (a, b) => (b.dh || b.date).localeCompare(a.dh || a.date);
 function vHome() {
   const dr = LS.get('dmoc:draft');
   const ban = dr && dr.F && S.base && dr.base === S.base.id && !ro() ? `<div class="banner"><span>${ic('doc', 'sm')} Brouillon non enregistré : <b>${esc(dr.F.titre || '(sans titre)')}</b></span><button class="btn" onclick="resumeDraft()">Reprendre</button><button class="btn sec" onclick="clearDraft();vHome()">Supprimer</button></div>` : '';
-  $('#view').innerHTML = `${ban}<div class="card"><h2>Que cherches-tu ?</h2>
-   <form onsubmit="doSearch(event)"><div class="row"><input id="qs" style="flex:3" placeholder="perceuse, facture, code interphone…" value="${esc(H.q)}" autocomplete="off" enterkeyhint="search">
-   <button class="btn" type="submit">${ic('search', 'sm')} Rechercher</button></div></form></div><div id="res"></div>`;
+  const n = items.length;
+  $('#view').innerHTML = `${ban}<div class="hero"><div class="bl">${ic('bases', 'sm')} ${S.base ? esc(S.base.nom) + ' · ' : ''}${n} élément${n > 1 ? 's' : ''}${ro() ? '<span class="badge-ro">lecture seule</span>' : ''}</div>
+   <h1 class="ttl" style="margin:0">Que cherches-tu ?</h1>
+   <form class="sbox" onsubmit="doSearch(event)"><input id="qs" type="search" placeholder="Rechercher…" aria-label="Rechercher" value="${esc(H.q)}" autocomplete="off" enterkeyhint="search"><button class="btn" type="submit" title="Rechercher" aria-label="Rechercher">${ic('search')}</button></form>
+   <div class="meta">Ex. : perceuse, facture, code interphone…</div></div><div id="res" class="hm"></div>`;
   showRes();
 }
 function doSearch(ev) { ev.preventDefault(); H.q = $('#qs').value.trim(); H.done = !!H.q; showRes(); }
 function showRes() {
-  if (H.done) {
-    const r = items.filter(i => match(i, H.q)).sort(recent);
-    $('#res').innerHTML = `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${r.length} résultat${r.length > 1 ? 's' : ''} pour « ${esc(H.q)} »</h2><button class="btn sec" onclick="H={q:'',done:false};vHome()">Effacer</button></div>${r.map(row).join('') || '<p class="meta">Rien trouvé. Essaie un autre mot, ou va dans « Mes Infos » pour filtrer par catégorie.</p>'}</div>`;
-  } else {
-    const last = [...items].sort(recent).slice(0, 20);
-    $('#res').innerHTML = `<div class="card"><h2>Les 20 derniers éléments classés</h2>${last.map(row).join('') || '<div class="empty">' + ic('pin') + '<p><b>Rien de classé pour l’instant.</b></p><p>Touche « Ajouter & Modifier » pour ranger ta première affaire.</p></div>'}</div>`;
-  }
+  CTX = 'home';
+  try {
+    if (H.done) {
+      const r = items.filter(i => match(i, H.q)).sort(recent);
+      $('#res').innerHTML = `<div class="sec-h"><h2>${r.length} résultat${r.length > 1 ? 's' : ''} pour « ${esc(H.q)} »</h2><button class="btn sec" onclick="H={q:'',done:false};vHome()">${ic('x', 'sm')} Effacer</button></div>${r.map(row).join('') || emptyIll('Rien trouvé pour « ' + esc(H.q) + ' »', 'Essaie un autre mot, ou va dans « Mes fiches » pour filtrer par catégorie.')}`;
+    } else {
+      const last = [...items].sort(recent).slice(0, 20);
+      $('#res').innerHTML = `<h2>Derniers éléments classés</h2>${last.map(row).join('') || emptyIll('Rien de classé pour l’instant.', 'Touche « Ajouter » dans la barre du bas pour ranger ta première affaire.')}`;
+    }
+  } finally { CTX = ''; }
   needMinis();
 }
 
-/* ===== TABLEAUX DE BORD ===== */
+/* ===== SYNTHÈSE (ex-tableaux de bord) ===== */
 function vDash() {
   const pretes = items.filter(i => i.pret), sansPhoto = items.filter(i => !i.ph.length).length;
   const lvl1 = k => L(k).filter(n => n.p && !N(k, n.p).p);
@@ -500,18 +789,14 @@ function vDash() {
   const byT = lvl1('T').map(n => [n, cnt('T', n)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
   const byE = L('E').filter(n => !n.p).map(n => [n, cnt('E', n)]);
   const mx = a => Math.max(1, ...a.map(x => x[1]));
-  const bars = (k, a) => a.map(([n, c]) => `<div class="bar"><span style="background:${gcol(k, n.id)}">${esc(n.nom)}</span><i style="width:${c / mx(a) * 50}%"></i><span style="width:auto;padding:0">${c}</span></div>`).join('');
-  $('#view').innerHTML = `<h2 style="margin:0 0 10px">Tableaux de bord</h2>
-  <div class="grid" style="margin-bottom:12px">
-   <div class="kpi"><b>${items.length}</b><span>éléments classés</span></div>
-   <div class="kpi" style="cursor:pointer" onclick="M=M0();M.pret='1';go('infos')"><b>${pretes.length}</b><span>objets prêtés</span></div>
-   <div class="kpi"><b>${items.filter(i => i.sens).length}</b><span>infos sensibles</span></div>
-   <div class="kpi" style="cursor:pointer" onclick="M=M0();M.photo='0';go('infos')"><b>${sansPhoto}</b><span>sans photo</span></div>
-   <div class="kpi"><b>${types.filter(n => n.p).length}</b><span>catégories</span></div>
-   <div class="kpi"><b>${emps.length}</b><span>emplacements</span></div></div>
-  <div class="card"><h2>Par catégorie</h2>${bars('T', byT) || '<p class="meta">Rien à afficher.</p>'}</div>
-  <div class="card"><h2>Par lieu principal</h2>${bars('E', byE)}</div>
-  ${pretes.length ? `<div class="card"><h2>${ic('loan', 'sm')} Actuellement prêtés</h2>${pretes.map(row).join('')}</div>` : ''}`;
+  const bars = (k, a) => a.map(([n, c]) => `<div class="bar" style="${gv(k, n.id)}">${chip(k, n.id)}<span class="track"><i style="width:${c / mx(a) * 100}%"></i></span><b>${c}</b></div>`).join('');
+  const K = [[items.length, 'éléments classés', 'doc', ''], [pretes.length, 'objets prêtés', 'loan', "M=M0();M.pret='1';go('infos')"], [items.filter(i => i.sens).length, 'infos sensibles', 'lock', ''],
+    [sansPhoto, 'sans photo', 'photo', "M=M0();M.photo='0';go('infos')"], [types.filter(n => n.p).length, 'catégories', 'tag', ''], [emps.length, 'emplacements', 'pin', '']];
+  $('#view').innerHTML = `<h1 class="ttl">Synthèse</h1>
+  <div class="grid" style="margin-bottom:14px">${K.map(([v, l, i, o], x) => `<div class="kpi tint" data-t="${x % 6}"${o ? ` style="cursor:pointer" onclick="${o}"` : ''}>${ic(i)}<b>${v}</b><span>${l}</span></div>`).join('')}</div>
+  <div class="card tint" data-t="0"><h2>Par catégorie</h2>${bars('T', byT) || '<p class="meta">Rien à afficher.</p>'}</div>
+  <div class="card tint" data-t="2"><h2>Par lieu principal</h2>${bars('E', byE)}</div>
+  ${pretes.length ? `<h2 style="margin-top:18px">${ic('loan', 'sm')} Actuellement prêtés</h2>${pretes.map(row).join('')}` : ''}`;
 }
 
 /* ===== MES INFOS = base filtrable ===== */
@@ -533,15 +818,15 @@ function mf() {
 }
 const sel3 = (f, lab, yes, no) => `<div><label>${lab}</label><select onchange="M.${f}=this.value;mlist()">${[['', 'Tous'], ['1', yes], ['0', no]].map(([v, l]) => `<option value="${v}" ${M[f] === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>`;
 function chipsFilter(k) {
-  return L(k).filter(n => !n.p).map(r => `<div class="grp" style="background:${gcol(k, r.id)}"><b>${esc(r.nom)}</b><div>${
-    L(k).filter(n => n.p && kids(k, r.id).includes(n.id)).map(n => `<span class="fc ${M[k].has(n.id) ? 'on' : ''}" onclick="tgl(this,'${k}','${n.id}')">${esc(path(k, n.id, true))}</span>`).join('')}</div></div>`).join('');
+  return L(k).filter(n => !n.p).map(r => `<div class="grp" style="${gv(k, r.id)}"><div class="gh" style="min-height:36px"><b style="display:flex;align-items:center;gap:8px"><span class="gi">${gIcon(k, r.id)}</span>${esc(r.nom)}</b></div><div>${
+    L(k).filter(n => n.p && kids(k, r.id).includes(n.id)).map(n => `<span class="fc ${M[k].has(n.id) ? 'on' : ''}" style="${gv(k, n.id)}" onclick="tgl(this,'${k}','${n.id}')"><span class="gi">${gIcon(k, n.id)}</span>${esc(path(k, n.id, true))}</span>`).join('')}</div></div>`).join('');
 }
 function tgl(el, k, id) { const s = M[k]; s.has(id) ? s.delete(id) : s.add(id); el.classList.toggle('on'); mlist(); }
 const nfilt = () => M.T.size + M.E.size + ['q', 'pret', 'sens', 'photo', 'son', 'd1', 'd2', 'a1', 'a2'].filter(f => M[f]).length;
 const fsum = () => 'Filtres multicritères' + (nfilt() ? ' (' + nfilt() + ' actif' + (nfilt() > 1 ? 's' : '') + ')' : '');
 function vInfos() {
-  $('#view').innerHTML = `<h2 style="margin:0 0 10px">Mes Infos</h2>
-  <div class="card"><details ${M.fopen ? 'open' : ''} ontoggle="M.fopen=this.open"><summary id="fsum">${fsum()}</summary>
+  $('#view').innerHTML = `<h1 class="ttl">Mes fiches</h1>
+  <div class="card tint" data-t="3"><details ${M.fopen ? 'open' : ''} ontoggle="M.fopen=this.open"><summary>${ic('filter')}<span id="fsum">${fsum()}</span></summary>
    <label>Texte</label><input value="${esc(M.q)}" placeholder="mot dans le titre, la description, les mots-clés…" oninput="M.q=this.value;mlist()">
    <details style="margin-top:6px"><summary>Catégories ${M.T.size ? '(' + M.T.size + ')' : ''}</summary>${chipsFilter('T')}</details>
    <details style="margin-top:6px"><summary>Emplacements ${M.E.size ? '(' + M.E.size + ')' : ''}</summary>${chipsFilter('E')}</details>
@@ -550,15 +835,15 @@ function vInfos() {
     <div><label>Trier par</label><select onchange="M.sort=this.value;mlist()">${[['date', 'Date de modification'], ['achat', "Date d'achat / inscription"], ['titre', 'Titre'], ['type', 'Catégorie'], ['lieu', 'Emplacement']].map(([v, l]) => `<option value="${v}" ${M.sort === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     <div><label>Ordre</label><select onchange="M.dir=this.value;mlist()"><option value="desc" ${M.dir === 'desc' ? 'selected' : ''}>Décroissant</option><option value="asc" ${M.dir === 'asc' ? 'selected' : ''}>Croissant</option></select></div></div>
    <div class="row"><div><label>Acheté / inscrit du</label><input type="date" value="${M.a1}" onchange="M.a1=this.value;mlist()"></div><div><label>au</label><input type="date" value="${M.a2}" onchange="M.a2=this.value;mlist()"></div></div>
-   <div class="row" style="margin-top:12px"><button class="btn sec" onclick="M=Object.assign(M0(),{mode:M.mode,fopen:M.fopen});vInfos()">↺ Réinitialiser</button></div></details></div>
-  <div class="card"><div class="meta" id="cnt" style="margin-bottom:8px"></div>
-   <div class="tools"><button class="btn sec" id="mL" onclick="M.mode='list';mlist()">☰ Liste</button> <button class="btn sec" id="mT" onclick="M.mode='table';mlist()">▦ Tableau</button> <button class="btn sec" onclick="exportCsv()">${ic('download', 'sm')} CSV</button></div>
+   <div class="row" style="margin-top:12px"><button class="btn sec" onclick="M=Object.assign(M0(),{mode:M.mode,fopen:M.fopen});vInfos()">${ic('reset', 'sm')} Réinitialiser</button></div></details></div>
+  <div><b id="cnt"></b>
+   <div class="tools"><button class="btn" id="mL" onclick="M.mode='list';mlist()">${ic('list', 'sm')} Liste</button><button class="btn" id="mT" onclick="M.mode='table';mlist()">${ic('table', 'sm')} Tableau</button><button class="btn" onclick="exportCsv()">${ic('download', 'sm')} CSV</button></div>
    <div id="lst"></div></div>`;
   mlist();
 }
 function mlist() {
   const r = mf(); $('#fsum').textContent = fsum(); $('#cnt').textContent = r.length + ' élément' + (r.length > 1 ? 's' : '') + ' sur ' + items.length;
-  $('#mL').style.outline = M.mode === 'list' ? '2px solid var(--acc)' : 'none'; $('#mT').style.outline = M.mode === 'table' ? '2px solid var(--acc)' : 'none';
+  $('#mL').classList.toggle('on', M.mode === 'list'); $('#mT').classList.toggle('on', M.mode === 'table');
   $('#lst').innerHTML = !r.length ? '<p class="meta">Aucun élément ne correspond à ces filtres.</p>' : M.mode === 'list' ? r.slice(0, 300).map(row).join('') + (r.length > 300 ? `<p class="meta">300 premiers éléments affichés sur ${r.length} : affine les filtres.</p>` : '') :
    `<div class="tbw"><table class="tb"><thead><tr><th>Titre<th>Description<th>Catégorie<th>Emplacement<th>Prêt<th>Contenu<th>Achat / inscr.<th>Modifié</tr></thead><tbody>${r.slice(0, 500).map(i => `<tr class="r" onclick="openDetail('${i.id}')"><td><b>${esc(i.titre)}</b>${i.sens ? ' ' + ic('lock', 'sm') : ''}<td class="meta" style="min-width:160px">${i.sens ? '' : esc(i.desc.length > 120 ? i.desc.slice(0, 120) + '…' : i.desc)}<td>${chip('T', i.t)}${chip('T', i.t2)}<td>${chip('E', i.e)}${chip('E', i.e2)}<td>${i.pret ? esc(i.pa) : ''}<td>${icones(i)}<td>${fr(i.da)}<td>${esc(i.date)}</tr>`).join('')}</tbody></table></div>`;
   needMinis();
@@ -582,14 +867,14 @@ function openDetail(id) {
   const i = items.find(x => x.id === id); if (!i) return;
   const sh = S.revealed[id];
   modal(`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="margin:0">${esc(i.titre)}</h2><button class="btn sec" title="Fermer" aria-label="Fermer" onclick="closeM()">${ic('x', 'sm')}</button></div>
-  <div>${chip('T', i.t)}${chip('T', i.t2)}${i.pret ? `<span class="tag pret">Prêté</span>` : ''}</div>
+  <div>${chip('T', i.t)}${chip('T', i.t2)}${i.pret ? pretTag('Prêté') : ''}</div>
   <p>${esc(i.desc) || '<span class="meta">Pas de description</span>'}</p>
   ${i.da ? `<div class="card">${ic('cal', 'sm')} Acheté / inscrit le <b>${fr(i.da)}</b> <span class="meta">(${ago(i.da)})</span></div>` : ''}
   <div class="card">${chip('E', i.e, ic('pin', 'sm') + ' ') || '<span class="meta">Sans emplacement</span>'}${chip('E', i.e2, ic('pin', 'sm') + ' ')}${placeHtml(i)}</div>
   ${i.sens ? `<div class="sens"><span>${ic('lock', 'sm')} ${sh ? '<b>' + esc(S.sv[id]) + '</b>' : 'Information masquée'}</span><button class="btn sec" onclick="togSens('${id}')">${sh ? 'Masquer' : 'Afficher'}</button></div>` : ''}
   ${i.pret ? `<div class="card">${ic('loan', 'sm')} Prêté à <b>${esc(i.pa)}</b> depuis le ${esc(i.dp)}<br><button class="btn sec" style="margin-top:8px" ${ro() ? 'disabled' : ''} onclick="retour('${id}')">Marquer comme rendu</button></div>` : ''}
   ${i.ph.length ? `<div class="photos">${i.ph.map((p, k) => `<div class="slot" data-ph="${p}" onclick="openViewer('${id}',${k})">${TH[p] ? `<img src="${TH[p]}">` : '…'}</div>`).join('')}</div>` : ''}
-  ${i.au ? `<div class="card"><button class="btn sec" onclick="playSon('${id}')">▶ Écouter le son</button><div id="sonBox" style="margin-top:8px"></div></div>` : ''}
+  ${i.au ? `<div class="card"><button class="btn sec" onclick="playSon('${id}')">${ic('play', 'sm')} Écouter le son</button><div id="sonBox" style="margin-top:8px"></div></div>` : ''}
   <div class="meta">Dernière modification : ${esc(i.date)}${i.par ? ' par ' + esc(i.par) : ''}</div>
   ${ro() ? '' : `<div class="row" style="margin-top:12px"><button class="btn" onclick="openForm('${id}')">${ic('edit', 'sm')} Modifier</button><button class="btn del" onclick="askDel('${id}')">${ic('trash', 'sm')} Supprimer</button></div>`}`);
   fillMinis(); needMinis();
@@ -649,7 +934,7 @@ function openViewerNodes(itemId, k) {
 async function drawViewer() {
   if (!VW) return;
   const cur = VW.list[VW.k], id = cur.id;
-  $('#viewerRoot').innerHTML = `<div class="viewer"><div id="vwImg" style="color:#fff">⏳ Chargement de la photo…</div>${cur.cap ? `<div style="color:#fff;margin-top:8px"><b>${esc(cur.cap)}</b></div>` : ''}
+  $('#viewerRoot').innerHTML = `<div class="viewer"><div id="vwImg" style="color:#fff">${ic('wait', 'sm')} Chargement de la photo…</div>${cur.cap ? `<div style="color:#fff;margin-top:8px"><b>${esc(cur.cap)}</b></div>` : ''}
    <div class="bar2">${VW.list.length > 1 ? '<button class="btn sec" onclick="vwGo(-1)">‹</button>' : ''}<span>${VW.k + 1} / ${VW.list.length}</span>${VW.list.length > 1 ? '<button class="btn sec" onclick="vwGo(1)">›</button>' : ''}<button class="btn" onclick="closeViewer()">Fermer</button></div></div>`;
   let u = FULL[id];
   if (!u) {
@@ -690,7 +975,7 @@ async function loadSv(f) {
     const el = $('#f_sv'); if (el) { el.value = v; el.disabled = false; el.placeholder = ''; }
   } catch (e) { if (F === f) { f.svState = 'err'; const el = $('#f_sv'); if (el) { el.placeholder = 'Valeur non chargée (elle sera conservée)'; } } }
 }
-const pickBtn = (k, f, ph) => `<button type="button" class="pickbtn" style="background:${F[f] ? gcol(k, F[f]) : 'var(--card)'}" onclick="openPicker('${k}','${f}')">${F[f] && N(k, F[f]) ? esc((icOf(k, F[f]) || '') + ' ' + path(k, F[f], k === 'T')).trim() : '<span class="meta">' + ph + '</span>'}</button>`;
+const pickBtn = (k, f, ph) => `<button type="button" class="pickbtn" onclick="openPicker('${k}','${f}')">${F[f] && N(k, F[f]) ? chip(k, F[f]) : '<span class="meta">' + ph + '</span>'}<span style="flex:1"></span>${ic('chev', 'sm')}</button>`;
 function drawForm() {
   modal(`<h2>${F.neu ? 'Nouvel élément' : 'Modifier'}</h2>
   <label>Titre *</label><input id="f_titre" value="${esc(F.titre)}" maxlength="200" placeholder="Ex. Perceuse, Facture EDF, Code garage…">
@@ -812,20 +1097,20 @@ async function saveForm() {
 let P = null;
 function openPicker(k, f) { sync(); P = { k, f, add: null }; drawPicker(); }
 const TYPES_EMP = ['Armoire', 'Placard', 'Tiroir', 'Étagère'];
-const lbl = n => (n.ic ? esc(n.ic) + ' ' : '') + esc(n.nom) + (n.ph ? ' ' + ic('photo', 'sm') : '');
+const lbl = n => `<span class="gi" style="${gv(P.k, n.id)}">${gIcon(P.k, n.id)}</span>` + esc(n.nom) + (n.ph ? ' ' + ic('photo', 'sm') : '');
 function suggestOk(k, pid) { const n = pid ? N(k, pid) : null; return k === 'E' && !!n && !!n.p && !TYPES_EMP.map(norm).includes(norm(n.nom)); }
-const sugHtml = id => `<div style="margin:4px 0">${TYPES_EMP.map(t => `<span class="fc" onclick="fillIn('${id}','${t}')">${t}</span>`).join('')}<div class="meta">Ex. : Garage › Armoire › Près du frigo</div></div>`;
+const sugHtml = id => `<div style="margin:4px 0">${TYPES_EMP.map(t => `<span class="fc s" onclick="fillIn('${id}','${t}')">${t}</span>`).join('')}<div class="meta">Ex. : Garage › Armoire › Près du frigo</div></div>`;
 function fillIn(id, v) { const el = document.getElementById(id); if (el) { el.value = v; el.focus(); } }
-function addRow(id) { return P.add === id ? `<div style="margin:6px 0">${suggestOk(P.k, id) ? sugHtml('pn') : ''}<div class="row"><input id="pn" maxlength="80" placeholder="Nom de la nouvelle ${P.k === 'T' ? 'catégorie' : 'entrée'}…" onkeydown="if(event.key==='Enter')pcreate()"><button class="btn" onclick="pcreate()">Créer et choisir</button><button class="btn sec" onclick="P.add=null;drawPicker()">✕</button></div></div>` : ''; }
-function pnodes(id, dp) { return L(P.k).filter(x => x.p === id).map(c => `<div class="pr" style="padding-left:${dp * 14}px"><span class="${F[P.f] === c.id ? 'sel' : ''}" onclick="pick('${c.id}')">${lbl(c)}</span><button class="mini" title="Ajouter une sous-catégorie" onclick="padd('${c.id}')">＋</button></div>${addRow(c.id)}${pnodes(c.id, dp + 1)}`).join(''); }
+function addRow(id) { return P.add === id ? `<div style="margin:6px 0">${suggestOk(P.k, id) ? sugHtml('pn') : ''}<div class="row"><input id="pn" maxlength="80" placeholder="Nom de la nouvelle ${P.k === 'T' ? 'catégorie' : 'entrée'}…" onkeydown="if(event.key==='Enter')pcreate()"><button class="btn" onclick="pcreate()">Créer et choisir</button><button class="btn sec" title="Annuler" aria-label="Annuler" onclick="P.add=null;drawPicker()">${ic('x', 'sm')}</button></div></div>` : ''; }
+function pnodes(id, dp) { return L(P.k).filter(x => x.p === id).map(c => `<div class="pr" style="margin-left:${dp * 14}px"><span class="${F[P.f] === c.id ? 'sel' : ''}" onclick="pick('${c.id}')">${lbl(c)}</span><button class="mini" title="Ajouter une sous-catégorie" aria-label="Ajouter une sous-catégorie" onclick="padd('${c.id}')">${ic('plus')}</button></div>${addRow(c.id)}${pnodes(c.id, dp + 1)}`).join(''); }
 function drawPicker() {
   const k = P.k, roots = L(k).filter(x => !x.p), opt = P.f === 't2' || P.f === 'e2';
-  modal(`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="margin:0">${k === 'T' ? 'Choisir une catégorie' : 'Choisir un emplacement'}</h2><button class="btn sec" onclick="drawForm()">← Retour</button></div>
-  <p class="meta">Touche un nom pour le choisir. Le bouton ＋ crée une sous-catégorie (ou un sous-emplacement) à l'endroit voulu.</p>
+  modal(`<div class="pk"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="margin:0">${k === 'T' ? 'Choisir une catégorie' : 'Choisir un emplacement'}</h2><button class="btn sec" onclick="drawForm()">← Retour</button></div>
+  <p class="meta">Touche un nom pour le choisir. Le bouton « + » crée une sous-catégorie (ou un sous-emplacement) à l'endroit voulu.</p>
   ${opt && F[P.f] ? `<button class="btn del" style="margin-bottom:10px" onclick="pick('')">Retirer ce choix</button>` : ''}
-  ${roots.map(r => `<div class="grp" style="background:${gcol(k, r.id)}"><div class="gh"><b>${lbl(r)}</b><button class="mini" onclick="padd('${r.id}')">＋ Ajouter ici</button></div>${addRow(r.id)}${pnodes(r.id, 0)}</div>`).join('')}
+  ${roots.map(r => `<div class="grp" style="${gv(k, r.id)}"><div class="gh"><b>${lbl(r)}</b><button class="mini t" onclick="padd('${r.id}')">${ic('plus', 'sm')} Ajouter ici</button></div>${addRow(r.id)}${pnodes(r.id, 0)}</div>`).join('')}
   <div class="card"><b>Nouveau groupe</b><span class="meta"> (ex. « Voiture », « Jardin »)</span>
-   <div class="row" style="margin-top:6px"><input id="pg" maxlength="80" placeholder="Nom du groupe" onkeydown="if(event.key==='Enter')pgroup()"><button class="btn" onclick="pgroup()">Créer</button></div></div>`, true);
+   <div class="row" style="margin-top:6px"><input id="pg" maxlength="80" placeholder="Nom du groupe" onkeydown="if(event.key==='Enter')pgroup()"><button class="btn" onclick="pgroup()">Créer</button></div></div></div>`, true);
   if (P.add) setTimeout(() => $('#pn')?.focus(), 50);
 }
 function padd(id) { P.add = id; drawPicker(); }
@@ -849,12 +1134,20 @@ function nameM(t, init, cb) { CB = cb; modal(`<h2>${t}</h2><input id="nm" maxlen
 function nmOk() { const v = $('#nm').value.trim(); if (!v) return; closeM(); CB(v); }
 function vManage() {
   const dis = ro() ? 'disabled' : '';
-  const btns = (k, id) => `<span style="white-space:nowrap;flex:none;padding:0;background:none"><button class="mini" ${dis} title="Ajouter dedans" onclick="addNode('${k}','${id}')">＋</button> <button class="mini" ${dis} title="Nom, icône, photo" onclick="editNode('${k}','${id}')">${ic('edit', 'sm')}</button> <button class="mini" ${dis} title="Supprimer" onclick="askDelNode('${k}','${id}')">${ic('trash', 'sm')}</button></span>`;
-  const nom = (k, c, gras) => `<span class="node">${c.ph ? `<span class="thumb" data-ph="${c.ph}">${TH[c.ph] ? `<img src="${TH[c.ph]}">` : '…'}</span>` : ''}<span style="cursor:default;min-width:0">${c.ic ? esc(c.ic) + ' ' : ''}${gras ? '<b>' + esc(c.nom) + '</b>' : esc(c.nom) + ' <small class="meta">(' + items.filter(i => has(k, c.id, i)).length + ')</small>'}</span></span>`;
-  const rows = (k, id, dp) => L(k).filter(x => x.p === id).map(c => `<div class="pr" style="padding-left:${dp * 14}px">${nom(k, c, false)}${btns(k, c.id)}</div>${rows(k, c.id, dp + 1)}`).join('');
-  const tree = (k, title) => `<div class="card"><h2>${title}</h2>${L(k).filter(x => !x.p).map(r => `<div class="grp" style="background:${gcol(k, r.id)}"><div class="gh">${nom(k, r, true)}${btns(k, r.id)}</div>${rows(k, r.id, 0)}</div>`).join('')}<div class="row"><button class="btn" ${dis} onclick="addNode('${k}','')">＋ Nouveau groupe</button><button class="btn sec" ${dis} onclick="suggereIcones('${k}')">Suggérer des icônes</button></div></div>`;
-  $('#view').innerHTML = `<h2 style="margin:0 0 10px">Ajouter & Modifier</h2><div class="card"><button class="btn" style="width:100%" onclick="openForm()">${ic('plus', 'sm')} Ajouter un élément</button><p class="meta" style="margin:10px 0 0">Pour modifier un élément, ouvre-le depuis l’accueil ou « Mes Infos », puis touche « Modifier ».</p></div><h2 style="margin:14px 0 6px">Catégories & emplacements</h2><p class="meta" style="margin:0 0 12px">Ajoute, modifie ou supprime ici tes catégories et tes emplacements. Avec le crayon (${ic('edit', 'sm')}), tu peux changer le nom, choisir une icône et ajouter une photo : pour un emplacement, la photo aide quelqu’un qui ne connaît pas les lieux à trouver le bon endroit. Tu peux aussi créer des entrées directement en ajoutant un élément.</p>${tree('T', 'Catégories')}${tree('E', 'Emplacements')}`;
+  const more = (k, id) => `<button class="mini" ${dis} title="Actions" aria-label="Actions" onclick="nodeMenu('${k}','${id}')">${ic('more')}</button>`;
+  const plus = (k, id) => `<button class="mini" ${dis} title="Ajouter dedans" aria-label="Ajouter dedans" onclick="addNode('${k}','${id}')">${ic('plus')}</button>`;
+  const nom = (k, c, gras) => `<span class="node">${c.ph ? `<span class="thumb" data-ph="${c.ph}">${TH[c.ph] ? `<img src="${TH[c.ph]}">` : '…'}</span>` : ''}<span class="gi${gras ? ' big' : ''}">${gIcon(k, c.id)}</span><span style="cursor:default;min-width:0">${gras ? '<b>' + esc(c.nom) + '</b>' : esc(c.nom) + ' <small class="meta">(' + items.filter(i => has(k, c.id, i)).length + ')</small>'}</span></span>`;
+  const rows = (k, id, dp) => L(k).filter(x => x.p === id).map(c => `<div class="pr" style="margin-left:${dp * 14}px">${nom(k, c, false)}<span class="acts">${more(k, c.id)}</span></div>${rows(k, c.id, dp + 1)}`).join('');
+  const tree = (k, title) => `<div class="card"><h2>${title}</h2>${L(k).filter(x => !x.p).map(r => `<div class="grp" style="${gv(k, r.id)}"><div class="gh">${nom(k, r, true)}<span class="acts">${plus(k, r.id)}${more(k, r.id)}</span></div>${rows(k, r.id, 0)}</div>`).join('')}<div class="row" style="margin-top:10px"><button class="btn sec" ${dis} onclick="addNode('${k}','')">${ic('plus', 'sm')} Nouveau groupe</button><button class="btn sec" ${dis} onclick="suggereIcones('${k}')">${ic('sparkle', 'sm')} Suggérer des icônes</button></div></div>`;
+  $('#view').innerHTML = `<h1 class="ttl">Ajouter & Modifier</h1><button class="addhero" onclick="openForm()"><span class="ib">${ic('plus', 'lg')}</span><span><b>Ajouter un élément</b><span>Un objet, un papier, un fichier, une info…</span></span></button><p class="meta" style="margin:12px 0 0">Pour modifier un élément, ouvre-le depuis l’accueil ou « Mes fiches », puis touche « Modifier ».</p><h2 style="margin:20px 0 6px">Catégories & emplacements</h2><p class="meta" style="margin:0 0 12px">Touche ${ic('more', 'sm')} sur une ligne pour ajouter un sous-niveau, changer le nom, l’icône ou la photo, ou supprimer. Pour un emplacement, la photo aide quelqu’un qui ne connaît pas les lieux à trouver le bon endroit. Tu peux aussi créer des entrées directement en ajoutant un élément.</p>${tree('T', 'Catégories')}${tree('E', 'Emplacements')}`;
   needMinis();
+}
+function nodeMenu(k, id) {
+  const n = N(k, id); if (!n || ro()) return;
+  modal(`<div class="shd"><h2 style="display:flex;gap:10px;align-items:center;margin:0"><span class="gi big" style="${gv(k, id)}">${gIcon(k, id)}</span>${esc(n.nom)}</h2><button class="hbtn" title="Fermer" aria-label="Fermer" onclick="closeM()">${ic('x')}</button></div>
+  <button class="mbtn" onclick="addNode('${k}','${id}')">${ic('plus')}<span>Ajouter dedans</span></button>
+  <button class="mbtn" onclick="editNode('${k}','${id}')">${ic('edit')}<span>Nom, icône, photo</span></button>
+  <button class="mbtn" style="color:var(--warn)" onclick="askDelNode('${k}','${id}')">${ic('trash')}<span>Supprimer</span></button>`);
 }
 function addNode(k, pid) {
   const par = pid ? N(k, pid) : null;
@@ -862,31 +1155,38 @@ function addNode(k, pid) {
   modal(`<h2>${par ? 'Ajouter dans « ' + esc(par.nom) + ' »' : 'Nouveau groupe'}</h2>${suggestOk(k, pid) ? sugHtml('nm') : (k === 'E' && par ? '<div class="meta">Ex. : Garage › Armoire › Près du frigo</div>' : '')}<input id="nm" maxlength="80" placeholder="Nom" onkeydown="if(event.key==='Enter')nmOk()"><div class="row" style="margin-top:12px"><button class="btn sec" onclick="closeM()">Annuler</button><button class="btn" onclick="nmOk()">OK</button></div>`);
   setTimeout(() => $('#nm') && $('#nm').focus(), 50);
 }
-const ICONES = ['🏠', '🛋️', '🍳', '🛏️', '🛁', '🚗', '🚪', '🗄️', '🗃️', '📚', '📦', '🧰', '🔧', '🔨', '💡', '🔌', '🌿', '🧸', '👕', '🧾', '📄', '📑', '📁', '🗂️', '💾', '💻', '📱', '📸', '🎞️', '🎵', '✈️', '🏦', '🛡️', '🔑', '📶', '🔁', '☁️', '⭐', '❤️', 'ℹ️'];
-const MOTS_ICONES = [['outil', '🔧'], ['bricol', '🔨'], ['voiture', '🚗'], ['auto', '🚗'], ['facture', '🧾'], ['papier', '📄'], ['contrat', '📑'], ['assurance', '🛡️'], ['banque', '🏦'], ['photo', '📸'], ['evenement', '📅'], ['fichier', '🗂️'], ['idee', '💡'], ['info', 'ℹ️'], ['physique', '🧰'], ['immateriel', '💾'], ['voyage', '✈️'], ['jardin', '🌿'], ['cuisine', '🍳'], ['salon', '🛋️'], ['chambre', '🛏️'], ['sdb', '🛁'], ['garage', '🚗'], ['cellier', '📦'], ['sous-sol', '📦'], ['dressing', '👕'], ['maison', '🏠'], ['ordinateur', '💻'], ['smartphone', '📱'], ['video', '🎞️'], ['musique', '🎵'], ['telechargement', '⬇️'], ['armoire', '🗄️'], ['placard', '🚪'], ['tiroir', '🗃️'], ['etagere', '📚'], ['cloud', '☁️'], ['drive', '☁️'], ['wifi', '📶'], ['abonnement', '🔁'], ['autre', '📦']];
+const MOTS_ICONES = [['outil', 'outil'], ['bricol', 'bricolage'], ['voiture', 'voiture'], ['auto', 'voiture'], ['facture', 'facture'], ['papier', 'papier'], ['contrat', 'contrat'], ['assurance', 'assurance'], ['banque', 'banque'], ['photo', 'photos'], ['evenement', 'fete'], ['fichier', 'fichiers'], ['idee', 'idee'], ['info', 'info'], ['physique', 'physique'], ['immateriel', 'immateriel'], ['voyage', 'voyage'], ['jardin', 'jardin'], ['cuisine', 'cuisine'], ['salon', 'salon'], ['chambre', 'chambre'], ['sdb', 'sdb'], ['bain', 'sdb'], ['garage', 'garage'], ['cellier', 'carton'], ['sous-sol', 'carton'], ['dressing', 'vetement'], ['maison', 'maison'], ['ordinateur', 'ordinateur'], ['smartphone', 'smartphone'], ['telephone', 'smartphone'], ['video', 'video'], ['musique', 'musique'], ['telechargement', 'fichiers'], ['armoire', 'armoire'], ['placard', 'porte'], ['tiroir', 'tiroir'], ['etagere', 'etagere'], ['cloud', 'cloud'], ['drive', 'cloud'], ['wifi', 'wifi'], ['internet', 'wifi'], ['abonnement', 'abonnement'], ['velo', 'velo'], ['livre', 'livre'], ['jouet', 'jouet'], ['autre', 'carton']];
 async function suggereIcones(k) {
   const map = {};
-  L(k).forEach(n => { if (n.ic) return; const m = MOTS_ICONES.find(x => norm(n.nom).includes(x[0])); if (m) map[n.id] = m[1]; });
+  L(k).forEach(n => { if (icKey(n.ic)) return; const m = MOTS_ICONES.find(x => norm(n.nom).includes(x[0])); if (m) map[n.id] = m[1]; });
   if (!Object.keys(map).length) return toast('Rien à suggérer : toutes les entrées reconnues ont déjà une icône', 3500);
   const r = await act(() => api('definirIcones', S.base.id, k, map)); if (!r) return;
   Object.keys(map).forEach(id => { N(k, id).ic = map[id]; });
-  cacheSoon(); toast(r.modifies + ' icône(s) ajoutée(s) : modifie-les avec le crayon', 3500); vManage();
+  cacheSoon(); toast(r.modifies + ' icône(s) ajoutée(s) : modifie-les avec les trois points', 3500); vManage();
 }
 let EN = null;
-function editNode(k, id) { const n = N(k, id); EN = { k, id, nom: n.nom, ic: n.ic || '', ph: n.ph || '', nouv: null, retire: false }; drawEdit(); }
+function editNode(k, id) { const n = N(k, id); EN = { k, id, nom: n.nom, ic: icKey(n.ic), ph: n.ph || '', nouv: null, retire: false }; drawEdit(); }
 function drawEdit() {
   const e = EN, src = e.nouv ? e.nouv.mini : (!e.retire && e.ph ? TH[e.ph] : ''), a = !!(e.nouv || (!e.retire && e.ph));
   modal(`<h2>Modifier « ${esc(N(e.k, e.id).nom)} »</h2>
   <label>Nom</label><input id="en_nom" maxlength="80" value="${esc(e.nom)}" oninput="EN.nom=this.value">
-  <label>Icône</label><div class="row" style="flex-wrap:nowrap"><input id="en_ic" maxlength="8" value="${esc(e.ic)}" style="max-width:90px;font-size:22px;text-align:center" oninput="EN.ic=this.value"><span class="meta">Choisis ci-dessous ou colle un emoji</span></div>
-  <div style="margin-top:6px">${ICONES.map(x => `<span class="fc" style="font-size:20px" onclick="pickIc('${x}')">${x}</span>`).join('')}<span class="fc" onclick="pickIc('')">aucune</span></div>
+  <label>Icône</label><input type="hidden" id="en_ic" value="${esc(e.ic)}">
+  <div class="prev" style="${gv(e.k, e.id)}"><span class="tile">${e.ic ? kic(e.ic) : ic(e.k === 'E' ? 'pin' : 'tag')}</span><div><b>${e.ic ? 'Icône choisie : ' + esc(ICLAB[e.ic] || e.ic) : 'Aucune icône choisie'}</b><div class="meta">Couleur du groupe « ${esc((root(e.k, e.id) || {}).nom || '')} »</div></div></div>
+  <input id="en_q" type="search" placeholder="Chercher une icône (ex. : outil, voiture)" style="margin-top:10px" oninput="filtIc(this.value)" autocomplete="off">
+  <div id="icPal" style="${gv(e.k, e.id)}">${ICS.map(([th, l]) => `<div class="thm"><div class="theme">${th}</div><div class="icg">${l.map(([key, lab]) => `<button type="button" class="${key === e.ic ? 'on' : ''}" data-l="${esc(norm(lab + ' ' + key + ' ' + th))}" title="${esc(lab)}" aria-label="${esc(lab)}" onclick="pickIc('${key}')">${kic(key)}</button>`).join('')}</div></div>`).join('')}
+  <button type="button" class="btn sec" style="margin-top:12px" onclick="pickIc('')">${ic('x', 'sm')} Aucune icône</button></div>
   <label>Photo (pour aider à reconnaître l’endroit)</label>
   <div class="photos">${a ? `<div class="slot" ${e.nouv ? '' : `data-ph="${e.ph}"`}>${src ? `<img src="${src}">` : '…'}${e.nouv && e.nouv.st === 'envoi' ? '<div class="up">envoi…</div>' : ''}${e.nouv && e.nouv.st === 'err' ? '<div class="up">échec</div>' : ''}</div>` : '<span class="meta">Aucune photo</span>'}</div>
   <div class="row"><label class="btn sec" style="margin:0;font-size:15px;color:var(--acc)">${ic('photo', 'sm')} ${a ? 'Changer' : 'Ajouter'} la photo<input type="file" accept="image/\x2a" hidden onchange="enPhoto(this.files[0]);this.value=''"></label>${a ? '<button class="btn del" onclick="enRetirer()">Retirer la photo</button>' : ''}</div>
   <div class="row" style="margin-top:16px"><button class="btn sec" onclick="EN=null;closeM()">Annuler</button><button class="btn" id="enSave" onclick="enSave()">Enregistrer</button></div>`, true);
   needMinis();
 }
-function pickIc(v) { EN.nom = $('#en_nom').value; EN.ic = v; drawEdit(); }
+function pickIc(v) { EN.nom = $('#en_nom').value; EN.ic = v; const sh = document.querySelector('.sheet'), y = sh ? sh.scrollTop : 0; drawEdit(); const s2 = document.querySelector('.sheet'); if (s2) s2.scrollTop = y; }
+function filtIc(q) {
+  const t = norm(q).trim();
+  document.querySelectorAll('#icPal .icg button').forEach(b => { b.style.display = !t || b.dataset.l.includes(t) ? '' : 'none'; });
+  document.querySelectorAll('#icPal .thm').forEach(g => { g.style.display = [...g.querySelectorAll('button')].some(b => b.style.display !== 'none') ? '' : 'none'; });
+}
 function enRetirer() { EN.nom = $('#en_nom').value; EN.ic = $('#en_ic').value; EN.nouv = null; EN.retire = true; drawEdit(); }
 async function enPhoto(f) {
   if (!f || !EN) return;
@@ -934,12 +1234,12 @@ async function delNode(k, id) {
  * ==================================================================== */
 function vBases() {
   const act1 = b => b.role === 'propriétaire' ? `<button class="btn sec" style="flex:none" onclick="event.stopPropagation();shareM('${b.id}')">Partager</button>` : `<button class="btn del" style="flex:none" onclick="event.stopPropagation();askForget('${b.id}')">${b.role ? 'Quitter' : 'Retirer'}</button>`;
-  $('#view').innerHTML = `<div class="card"><h2>Mes bases de données</h2>
+  $('#view').innerHTML = `<h1 class="ttl">Bases</h1><div class="card tint" data-t="0"><h2>Mes bases de données</h2>
   ${S.bases.map(b => `<div class="item" onclick="switchBase('${b.id}')">
-   <div class="thumb">${b.partage ? ic('users', 'lg') : ic('lock', 'lg')}</div><div style="flex:1;min-width:0"><b>${esc(b.nom)}</b> ${S.base && S.base.id === b.id ? ic('check', 'sm') : ''}
+   <div class="thumb">${b.partage ? ic('users') : ic('lock')}</div><div style="flex:1;min-width:0"><b>${esc(b.nom)}</b> ${S.base && S.base.id === b.id ? ic('check', 'sm') : ''}
    <div class="meta">${b.erreur ? ic('alert', 'sm') + ' ' + esc(b.erreur) : (b.role === 'propriétaire' ? (b.partage ? 'Partagée' : 'Privée — personne d’autre n’y a accès') : 'Base partagée avec toi') + ' · rôle : ' + esc(b.role)}</div></div>${act1(b)}</div>`).join('') || '<p class="meta">Aucune base.</p>'}
   <div class="row" style="margin-top:12px"><button class="btn" onclick="newBase()">${ic('plus', 'sm')} Créer une base</button><button class="btn sec" onclick="joinM()">Rejoindre une base</button></div></div>
-  <div class="card meta">Connecté en tant que <b>${esc(S.email)}</b>.<br><button class="btn sec" style="margin:6px 0" onclick="resetLocal()">${ic('refresh', 'sm')} Effacer les données gardées sur ce téléphone</button><br>Pour inviter quelqu'un : « Partager » (adresse Gmail + droits), puis envoie-lui le lien d'invitation.${S.base && S.base.role === 'propriétaire' ? `<br><br><button class="btn sec" onclick="cleanMedias()">${ic('trash', 'sm')} Nettoyer les fichiers inutilisés de « ${esc(S.base.nom)} »</button>` : ''}</div>`;
+  <div class="card meta tint" data-t="3">Connecté en tant que <b>${esc(S.email)}</b>.<br><button class="btn sec" style="margin:6px 0" onclick="resetLocal()">${ic('refresh', 'sm')} Effacer les données gardées sur ce téléphone</button><br>Pour inviter quelqu'un : « Partager » (adresse Gmail + droits), puis envoie-lui le lien d'invitation.${S.base && S.base.role === 'propriétaire' ? `<br><br><button class="btn sec" onclick="cleanMedias()">${ic('trash', 'sm')} Nettoyer les fichiers inutilisés de « ${esc(S.base.nom)} »</button>` : ''}</div>`;
 }
 async function retry() { S.error = ''; S.loaded = false; render(); try { setBase(await api('chargerBase', S.base ? S.base.id : (LS.get('dmoc:prefs') || {}).baseActive)); } catch (e) { S.error = msg(e); render(); } }
 async function switchBase(id) {
@@ -1036,7 +1336,7 @@ async function start() {
   try { dm = await api('demarrer', INVITE); }
   catch (e) { if (S.loaded) { toast('Hors connexion : données du téléphone', 4000); return; } S.error = msg(e); render(); return; }
   S.email = dm.email; S.bases = dm.bases;
-  if (dm.prefs) { if (dm.prefs.theme) S.theme = dm.prefs.theme; if (dm.prefs.charte) S.charte = dm.prefs.charte; LS.set('dmoc:prefs', { theme: S.theme, charte: S.charte, baseActive: dm.baseActive }); applyTheme(); }
+  if (dm.prefs) { if (dm.prefs.theme) S.theme = dm.prefs.theme; LS.set('dmoc:prefs', { theme: S.theme, baseActive: dm.baseActive }); applyTheme(); }
   if (dm.message) toast(dm.message, 5000);
   if (!dm.baseActive) { S.view = 'bases'; S.loaded = false; render(); return; }
   let dt = null;

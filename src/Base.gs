@@ -66,10 +66,11 @@ function initialiserFeuilles_(ss, dossierId, nom) {
 }
 
 /** Catégories et emplacements de départ (groupe > entrées). */
+// v11 : identifiants d'icônes (bibliothèque de index.html) au lieu des emojis
 const ICONES_GRAINES = {
-  'Physique': '🧰', 'Immatériel': '💾', 'Outils bricolage': '🔧', 'Outils auto': '🚗', 'Factures': '🧾', 'Papiers': '📄',
-  'Autres (physique)': '📦', 'Fichiers informatiques': '🗂️', 'Événements & photos': '📸', 'Idées': '💡', 'Infos': 'ℹ️',
-  'Autres (immatériel)': '🗃️', 'Maison': '🏠', 'Ordinateur': '💻', 'Smartphones': '📱'
+  'Physique': 'physique', 'Immatériel': 'immateriel', 'Outils bricolage': 'outil', 'Outils auto': 'voiture', 'Factures': 'facture', 'Papiers': 'papier',
+  'Autres (physique)': 'carton', 'Fichiers informatiques': 'fichiers', 'Événements & photos': 'photos', 'Idées': 'idee', 'Infos': 'info',
+  'Autres (immatériel)': 'dossier', 'Maison': 'maison', 'Ordinateur': 'ordinateur', 'Smartphones': 'smartphone'
 };
 function graines_() {
   const T = [
